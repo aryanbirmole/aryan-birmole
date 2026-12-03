@@ -14,11 +14,12 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
   const headlineRef = useRef(null)
   const summaryRef = useRef(null)
   const ctaRef = useRef(null)
+  const skipBtnRef = useRef(null)
   const introTlRef = useRef(null)
-  const [introComplete, setIntroComplete] = useState(() =>
+  const [showSkip, setShowSkip] = useState(() =>
     typeof window !== 'undefined'
-      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      : false
+      ? !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : true
   )
   const [raysActive, setRaysActive] = useState(() =>
     typeof window !== 'undefined'
@@ -71,7 +72,7 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
           mask.style.transform = 'none'
           mask.style.willChange = 'auto'
           introTlRef.current = null
-          setIntroComplete(true)
+          setShowSkip(false)
           setRaysActive(true)
           onSequenceComplete?.()
         },
@@ -167,6 +168,26 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
           },
           '-=0.25'
         )
+
+      if (skipBtnRef.current) {
+        gsap.set(skipBtnRef.current, { opacity: 1, y: 0 })
+        tl.to(
+          skipBtnRef.current,
+          {
+            opacity: 0,
+            y: 4,
+            duration: 0.65,
+            ease: 'power2.inOut',
+            onStart: () => {
+              if (skipBtnRef.current) skipBtnRef.current.style.pointerEvents = 'none'
+            },
+            onComplete: () => {
+              setShowSkip(false)
+            },
+          },
+          1.0
+        )
+      }
     }, wrapper)
 
     const onKeyDown = (e) => {
@@ -229,7 +250,7 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
 
         <div
           ref={bottomOuterRef}
-          className="flex flex-wrap items-center gap-3 font-mono text-[11px] font-semibold tracking-[0.18em]"
+          className="flex flex-col items-start gap-1.5 pr-24 font-mono text-[11px] font-semibold tracking-[0.18em] sm:flex-row sm:items-center sm:gap-3 sm:pr-28"
         >
           <span>{PROFILE.role.toUpperCase()}</span>
           <span className="rounded-[2px] bg-[#121316] px-2 py-0.5 text-[#FACC15]">
@@ -238,15 +259,16 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
         </div>
       </div>
 
-      {!introComplete && (
+      {showSkip && (
         <button
+          ref={skipBtnRef}
           type="button"
           onClick={handleSkipIntro}
-          className="fixed z-30 inline-flex h-9 cursor-pointer items-center gap-2 rounded-[2px] border border-white/25 bg-[#121316]/95 px-3.5 font-mono text-[11px] font-semibold tracking-[0.16em] text-[#F5F5F2] shadow-lg backdrop-blur-xs transition-colors hover:border-[#FACC15] hover:text-[#FACC15] [bottom:max(1rem,env(safe-area-inset-bottom))] [right:max(1rem,env(safe-area-inset-right))] landscape:h-8 landscape:px-3 landscape:[bottom:max(0.75rem,env(safe-area-inset-bottom))] sm:[bottom:max(2rem,env(safe-area-inset-bottom))] sm:[right:max(2rem,env(safe-area-inset-right))] sm:landscape:h-9 sm:landscape:px-3.5"
+          className="fixed z-30 inline-flex cursor-pointer items-center gap-1.5 rounded-[2px] border border-white/25 bg-[#121316]/95 px-2.5 py-1 font-mono text-[11px] font-semibold tracking-[0.18em] text-[#F5F5F2] shadow-lg backdrop-blur-xs transition-colors hover:border-[#FACC15] hover:text-[#FACC15] [bottom:max(1.5rem,env(safe-area-inset-bottom))] [right:max(1.5rem,env(safe-area-inset-right))] sm:[bottom:max(2.5rem,env(safe-area-inset-bottom))] sm:[right:max(2.5rem,env(safe-area-inset-right))]"
           aria-label="Skip opening sequence"
         >
           <span>SKIP</span>
-          <SkipForward className="h-3.5 w-3.5 text-[#FACC15]" />
+          <SkipForward className="h-3 w-3 text-[#FACC15]" />
         </button>
       )}
 
