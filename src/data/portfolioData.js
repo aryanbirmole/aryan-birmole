@@ -1,0 +1,173 @@
+export const PROFILE = {
+  name: 'ARYAN BIRMOLE',
+  shortName: 'ARYAN',
+  role: 'Web Developer · B.Sc. IT',
+  location: 'Mumbai, India',
+  headlineLines: ['ENGINEERED FOR', 'ACCURACY &', 'PRECISION'],
+  sublabel: 'TECHNICAL INDEX',
+  summary:
+    'Second Year B.Sc. IT student at Jai Hind College, building responsive web applications with a focus on clean architecture and intuitive user experiences.',
+  email: 'aryanbirmole@gmail.com',
+  github: 'https://github.com/aryanbirmole',
+  linkedin: 'https://www.linkedin.com/in/aryan-birmole-6230612b4/',
+  availability: 'Web Developer Intern @ Prodigy InfoTech',
+  heroImage: null,
+}
+
+export const NAV_LINKS = [
+  { label: 'WORK', href: '#work' },
+  { label: 'EXPERIENCE', href: '#experience' },
+  { label: 'SKILLS', href: '#skills' },
+  { label: 'CONTACT', href: '#contact' },
+]
+
+export const EXPERIENCE = [
+  {
+    id: 'prodigy-intern',
+    period: 'NOV 2026',
+    title: 'Web Developer Intern',
+    org: 'Prodigy InfoTech',
+    detail:
+      'Built responsive web projects with HTML, CSS, and JavaScript, alongside full-stack web applications.',
+    accent: '#E11D48',
+  },
+  {
+    id: 'jai-hind-bsc',
+    period: 'SECOND YEAR',
+    title: 'B.Sc. in Information Technology',
+    org: 'Jai Hind College, Mumbai',
+    detail:
+      'Studying Information Technology subjects including software design, database systems, computer networking, and web development fundamentals.',
+    accent: '#FACC15',
+  },
+]
+
+export const COURSEWORK_AND_FOCUS = {
+  coursework: [
+    'Software Design',
+    'Database Systems',
+    'Computer Networking',
+    'Web Development Fundamentals',
+  ],
+  exploring: [
+    'Full-Stack Architecture',
+    'REST API Security',
+    'Web Development & Career Opportunities',
+  ],
+}
+
+export const SKILL_GROUPS = [
+  {
+    category: 'FRONTEND & UI',
+    items: [
+      'React (Vite)',
+      'JavaScript',
+      'HTML5 & Semantic Markup',
+      'CSS3 · Flexbox · Grid',
+      'Tailwind CSS',
+      'Responsive Layouts & Media Queries',
+      'DOM & State Logic',
+    ],
+  },
+  {
+    category: 'BACKEND & DATABASE',
+    items: [
+      'Node.js',
+      'Express.js',
+      'REST APIs',
+      'MySQL',
+      'JWT Authentication',
+    ],
+  },
+  {
+    category: 'DEPLOYMENT & TOOLS',
+    items: [
+      'Vercel & Render',
+      'Git & GitHub',
+      'Chrome DevTools',
+      'VS Code',
+      'Cross-Browser Testing',
+    ],
+  },
+]
+
+export const PROJECTS = [
+  {
+    id: 'easeacad',
+    index: '01',
+    title: 'EASEACAD',
+    subtitle: 'Smart Study Planner & Notes System',
+    role: 'Full-Stack Web App',
+    year: '2026',
+    stack: ['MYSQL', 'NODE.JS', 'EXPRESS', 'REACT', 'JWT'],
+    summary:
+      'A full-stack centralized academic workspace that ties notes, tasks, and deadlines together by subject—eliminating the need to juggle multiple apps.',
+    highlights: [
+      'Subject-first dashboard surfacing overdue tasks, upcoming deadlines, and weekly workload',
+      'Unified search across subjects, notes, tasks, and dates with link-based resource attachments',
+      'JWT-authenticated Express API deployed on Render, React frontend on Vercel, and MySQL on Aiven',
+    ],
+    liveUrl: 'https://easeacad.vercel.app',
+    frontendRepoUrl: 'https://github.com/aryanbirmole/easeacad',
+    backendRepoUrl: 'https://github.com/aryanbirmole/easeacad-backend',
+    repoUrl: null,
+    accent: '#E11D48',
+    image: '/images/easeacad.png',
+    caseStudy: {
+      overview:
+        'Most academic productivity apps treat notes, tasks, and reminders as unrelated—even though for a college student, they all are major parts of a course. EaseAcad organizes every module around subjects so academic life stays in a single place.',
+      architecture: [
+        { layer: 'FRONTEND', tech: 'React (Vite)', host: 'Vercel' },
+        { layer: 'API & AUTH', tech: 'Node.js / Express + JWT', host: 'Render' },
+        { layer: 'DATABASE', tech: 'MySQL', host: 'Aiven' },
+      ],
+      modulesShipped: [
+        'JWT Authentication & Protected Routes',
+        'Subject-Linked Notes & Tasks',
+        'Important Deadlines & Weekly Dashboard',
+        'Lightweight Link-Based Resource Attachments (PDFs, Videos, Links)',
+      ],
+      intentionalScope:
+        'Focused on getting a student’s daily planning and workflow right first—intentionally deferring multi-account note sharing, heavy file uploads, attendance tracking, and native mobile builds.',
+    },
+  },
+  {
+    id: 'studio-nord',
+    index: '02',
+    title: 'STUDIO NORD',
+    subtitle: 'PRODIGY_WD_01 · Editorial Landing Page',
+    role: 'Prodigy InfoTech · Intern',
+    year: '2026',
+    stack: ['HTML5', 'CSS3', 'JAVASCRIPT'],
+    summary:
+      'A minimalist multi-page showcase for crafted home goods featuring a sticky navigation bar that switches color schemes when scrolling past 40px.',
+    highlights: [
+      'Scroll-threshold sticky header',
+      'Multi-page responsive layout built from scratch with Flexbox and CSS Grid',
+    ],
+    liveUrl: 'https://abprodigywd01.vercel.app/',
+    repoUrl: 'https://github.com/aryanbirmole/PRODIGY_WD_01',
+    accent: '#FACC15',
+    image: '/images/studio-nord.png',
+  },
+  {
+    id: 'prodigy-wd-03',
+    index: '03',
+    title: 'TIC-TAC-TOE',
+    subtitle: 'PRODIGY_WD_03 · Interactive Grid Game',
+    role: 'Prodigy InfoTech · Intern',
+    year: '2026',
+    stack: ['JAVASCRIPT', 'DOM', 'CSS GRID'],
+    summary:
+      'An interactive 3×3 grid game supporting local 2-player and vs. Computer modes with deterministic win/draw detection, score tracking, and an automated restart timer.',
+    highlights: [
+      'Dual game modes: Local 2-Player and vs. Computer opponent',
+      'Win/draw state evaluation with persistent Ties & Total Games counters',
+      'Automated post-round restart timer using JavaScript timing functions',
+    ],
+    liveUrl: 'https://abprodigywd03.vercel.app/',
+    repoUrl: 'https://github.com/aryanbirmole/PRODIGY_WD_03',
+    accent: '#E11D48',
+    image: '/images/tic-tac-toe.png',
+  },
+]

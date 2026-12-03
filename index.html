@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta id="meta-theme-color" name="theme-color" content="#0E0E10" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Aryan Birmole" />
+    <title>Aryan Birmole — Web Developer | Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Aryan Birmole — Mumbai-based Web Developer and B.Sc. IT student at Jai Hind College building full-stack and responsive web apps with React, Node.js, Express, MySQL, and JavaScript."
+    />
+    <link rel="canonical" href="https://aryanbirmole.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Aryan Birmole" />
+    <meta property="og:url" content="https://aryanbirmole.vercel.app/" />
+    <meta property="og:title" content="Aryan Birmole — Web Developer | Portfolio" />
+    <meta
+      property="og:description"
+      content="Full-stack & frontend projects by Aryan Birmole including EaseAcad, Studio Nord, and interactive JavaScript builds."
+    />
+    <meta property="og:image" content="https://aryanbirmole.vercel.app/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Aryan Birmole — Web Developer | Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Full-stack & frontend projects by Aryan Birmole including EaseAcad, Studio Nord, and interactive JavaScript builds."
+    />
+    <meta name="twitter:image" content="https://aryanbirmole.vercel.app/og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="/ab-favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://aryanbirmole.vercel.app/#person",
+            "name": "Aryan Birmole",
+            "url": "https://aryanbirmole.vercel.app/",
+            "email": "mailto:aryanbirmole@gmail.com",
+            "jobTitle": "Web Developer",
+            "description": "Web Developer based in Mumbai, India, 2nd-year B.Sc. IT student at Jai Hind College and Web Developer Intern at Prodigy InfoTech.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Mumbai",
+              "addressCountry": "IN"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Jai Hind College, Mumbai"
+            },
+            "worksFor": {
+              "@type": "Organization",
+              "name": "Prodigy InfoTech"
+            },
+            "sameAs": [
+              "https://github.com/aryanbirmole",
+              "https://www.linkedin.com/in/aryan-birmole-6230612b4/"
+            ],
+            "knowsAbout": [
+              "React",
+              "JavaScript",
+              "Node.js",
+              "Express.js",
+              "MySQL",
+              "HTML5",
+              "CSS3",
+              "Tailwind CSS"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://aryanbirmole.vercel.app/#website",
+            "url": "https://aryanbirmole.vercel.app/",
+            "name": "Aryan Birmole — Web Developer Portfolio",
+            "author": {
+              "@id": "https://aryanbirmole.vercel.app/#person"
+            }
+          }
+        ]
+      }
+    </script>
+    <script>
+      try {
+        var savedTheme = localStorage.getItem('aryan-portfolio-theme');
+        var activeTheme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark';
+        document.documentElement.setAttribute('data-theme', activeTheme);
+        var themeMeta = document.getElementById('meta-theme-color');
+        if (themeMeta) {
+          themeMeta.setAttribute('content', activeTheme === 'light' ? '#F3F3F5' : '#0E0E10');
+        }
+      } catch (e) {}
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      window.scrollTo(0, 0);
+    </script>
+    <style>
+      #root:empty {
+        min-height: 100vh;
+        background-color: #e11d48;
+      }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="antialiased selection:bg-[#E11D48] selection:text-[#F7F7F5]">
+    <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>Aryan Birmole — Web Developer</h1>
+        <p>
+          2nd-year B.Sc. IT student at Jai Hind College, Mumbai, and Web Developer Intern at Prodigy InfoTech.
+          Projects: EaseAcad, Studio Nord, and Tic-Tac-Toe.
+        </p>
+        <p>
+          Contact: aryanbirmole@gmail.com |
+          GitHub: https://github.com/aryanbirmole |
+          LinkedIn: https://www.linkedin.com/in/aryan-birmole-6230612b4/
+        </p>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
