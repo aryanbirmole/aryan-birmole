@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import Lenis from 'lenis'
-import { ArrowRight, ArrowUpRight, X } from 'lucide-react'
+import { ArrowUpRight, X } from 'lucide-react'
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
@@ -183,17 +183,17 @@ export default function CaseStudyModal({ project, onClose }) {
       <div
         ref={panelRef}
         data-lenis-prevent
-        className="max-h-[90vh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-t-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] shadow-2xl sm:rounded-[2px]"
+        className="max-h-[90dvh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-t-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] shadow-2xl sm:max-h-[90vh] sm:rounded-[2px]"
         onClick={(e) => e.stopPropagation()}
       >
         <div ref={contentRef}>
-          <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[var(--hairline)] bg-[var(--bg-canvas)]/95 px-5 py-4 backdrop-blur-xs sm:px-7">
-            <div className="flex items-center gap-3">
+          <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-[var(--hairline)] bg-[var(--bg-canvas)]/95 px-5 py-3.5 backdrop-blur-xs sm:px-7">
+            <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1">
               <span className="font-mono text-xs font-semibold text-[var(--crimson-ink)]">
-                {project.index} // CASE STUDY
+                CASE STUDY
               </span>
-              <span className="hidden font-mono text-[11px] text-[var(--ink-muted)] sm:inline">
-                {project.role} · {project.year}
+              <span className="font-mono text-xs text-[var(--ink-muted)]">
+                {project.role} ({project.year})
               </span>
             </div>
 
@@ -201,14 +201,14 @@ export default function CaseStudyModal({ project, onClose }) {
               ref={closeBtnRef}
               type="button"
               onClick={handleClose}
-              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)]"
+              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)]"
               aria-label="Close case study"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
-          <div className="space-y-7 p-5 sm:p-8">
+          <div className="space-y-8 p-5 sm:p-8">
             <div>
               <h2
                 id="case-study-title"
@@ -222,20 +222,14 @@ export default function CaseStudyModal({ project, onClose }) {
             </div>
 
             <div>
-              <p className="font-mono text-[11px] tracking-[0.2em] text-[var(--signal-yellow)]">
+              <h3 className="font-mono text-xs font-semibold tracking-[0.16em] text-[var(--signal-yellow)]">
                 SYSTEM ARCHITECTURE
-              </p>
-              <div className="mt-3 grid gap-3 sm:grid-cols-3">
-                {caseStudy.architecture.map((node, idx) => (
-                  <div
-                    key={node.layer}
-                    className="relative rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] p-4"
-                  >
-                    <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.18em] text-[var(--ink-muted)]">
-                      <span>{node.layer}</span>
-                      {idx < caseStudy.architecture.length - 1 && (
-                        <ArrowRight className="hidden h-3 w-3 text-[var(--crimson-ink)] sm:inline" />
-                      )}
+              </h3>
+              <div className="mt-3 grid divide-y divide-[var(--hairline)] border-y border-[var(--hairline)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                {caseStudy.architecture.map((node) => (
+                  <div key={node.layer} className="py-4 sm:px-5 sm:first:pl-0 sm:last:pr-0">
+                    <div className="font-mono text-[11px] tracking-[0.16em] text-[var(--ink-muted)]">
+                      {node.layer}
                     </div>
                     <p className="mt-2 font-mono text-xs font-semibold text-[var(--ink-primary)]">
                       {node.tech}
@@ -248,23 +242,23 @@ export default function CaseStudyModal({ project, onClose }) {
               </div>
             </div>
 
-            <div className="grid gap-6 border-t border-[var(--hairline)] pt-6 lg:grid-cols-[1.618fr_1fr]">
+            <div className="grid gap-8 pt-2 lg:grid-cols-[1.618fr_1fr]">
               <div>
-                <p className="font-mono text-[11px] tracking-[0.2em] text-[var(--crimson-ink)]">
+                <h3 className="font-mono text-xs font-semibold tracking-[0.16em] text-[var(--crimson-ink)]">
                   SHIPPED MODULES
-                </p>
-                <ul className="mt-3 space-y-2 border-l border-[var(--hairline-strong)] pl-4 text-sm text-[var(--ink-primary)]/90">
+                </h3>
+                <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-[var(--ink-primary)]/90">
                   {caseStudy.modulesShipped.map((mod) => (
                     <li key={mod}>{mod}</li>
                   ))}
                 </ul>
               </div>
 
-              <div className="rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] p-4">
-                <p className="font-mono text-[11px] tracking-[0.18em] text-[var(--ink-primary)]">
+              <div>
+                <h3 className="font-mono text-xs font-semibold tracking-[0.16em] text-[var(--ink-primary)]">
                   SCOPE DISCIPLINE
-                </p>
-                <p className="mt-2 text-xs leading-[1.618] text-[var(--ink-muted)] sm:text-sm">
+                </h3>
+                <p className="mt-3 text-xs leading-[1.618] text-[var(--ink-muted)] sm:text-sm">
                   {caseStudy.intentionalScope}
                 </p>
               </div>
@@ -275,13 +269,13 @@ export default function CaseStudyModal({ project, onClose }) {
                 {project.stack.join(' / ')}
               </span>
 
-              <div className="flex flex-wrap gap-2.5">
+              <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap">
                 {project.liveUrl && (
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex h-10 items-center gap-2 rounded-[2px] bg-[var(--crimson)] px-4 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#F5F5F2] transition-colors hover:bg-[#BE123C]"
+                    className="group inline-flex h-11 w-full items-center justify-between gap-2 rounded-[2px] bg-[var(--crimson)] px-4 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#F5F5F2] transition-colors hover:bg-[#BE123C] sm:w-auto sm:justify-center"
                   >
                     <span>LIVE DEMO</span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-[#FACC15] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -292,7 +286,7 @@ export default function CaseStudyModal({ project, onClose }) {
                     href={project.frontendRepoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex h-10 items-center gap-2 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-4 font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)]"
+                    className="group inline-flex h-11 w-full items-center justify-between gap-2 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-4 font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)] sm:w-auto sm:justify-center"
                   >
                     <span>FRONTEND REPO</span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-[var(--crimson)]" />
@@ -303,7 +297,7 @@ export default function CaseStudyModal({ project, onClose }) {
                     href={project.backendRepoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex h-10 items-center gap-2 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-4 font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)]"
+                    className="group inline-flex h-11 w-full items-center justify-between gap-2 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-4 font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)] sm:w-auto sm:justify-center"
                   >
                     <span>BACKEND REPO</span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-[var(--signal-yellow)]" />
@@ -314,7 +308,7 @@ export default function CaseStudyModal({ project, onClose }) {
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex h-10 items-center gap-2 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-4 font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)]"
+                    className="group inline-flex h-11 w-full items-center justify-between gap-2 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-4 font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)] sm:w-auto sm:justify-center"
                   >
                     <span>VIEW ON GITHUB</span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-[var(--crimson-ink)]" />

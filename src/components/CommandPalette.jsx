@@ -18,7 +18,7 @@ export default function CommandPalette({
 }) {
   const [query, setQuery] = useState('')
   const [activeIndex, setActiveIndex] = useState(0)
-  const [copiedEmail, setCopiedEmail] = useState(false)
+  const [copyFeedback, setCopyFeedback] = useState(null)
   const backdropRef = useRef(null)
   const dialogRef = useRef(null)
   const inputRef = useRef(null)
@@ -111,16 +111,31 @@ export default function CommandPalette({
           handleClose(onToggleTheme)
           break
         case 'copy-email':
-          navigator.clipboard
-            ?.writeText(PROFILE.email)
-            .then(() => {
-              setCopiedEmail(true)
-              setTimeout(() => {
-                setCopiedEmail(false)
-                handleClose()
-              }, 550)
+          if (!navigator.clipboard?.writeText) {
+            setCopyFeedback({
+              status: 'error',
+              message: `Clipboard blocked. Reach out at ${PROFILE.email}`,
             })
-            .catch(() => handleClose())
+            break
+          }
+          navigator.clipboard
+            .writeText(PROFILE.email)
+            .then(() => {
+              setCopyFeedback({
+                status: 'success',
+                message: `Copied ${PROFILE.email} to clipboard.`,
+              })
+              setTimeout(() => {
+                setCopyFeedback(null)
+                handleClose()
+              }, 700)
+            })
+            .catch(() => {
+              setCopyFeedback({
+                status: 'error',
+                message: `Clipboard blocked. Reach out at ${PROFILE.email}`,
+              })
+            })
           break
         case 'replay':
           handleClose(onReplay)
@@ -144,22 +159,22 @@ export default function CommandPalette({
         type: 'project',
         projectId: p.id,
         group: 'PROJECTS',
-        label: `${p.index} — ${p.title}`,
-        hint: `${p.subtitle} · ${p.stack.join(' ')}`,
+        label: p.title,
+        hint: `${p.subtitle} (${p.stack.join(', ')})`,
       })),
       {
         id: 'easeacad-case-study',
         type: 'case-study',
         group: 'CASE STUDY',
         label: 'Read EaseAcad Architecture & Scope',
-        hint: 'React · Express · MySQL · JWT · Vercel · Render · Aiven',
+        hint: 'React, Express, MySQL, JWT, Vercel, Render, Aiven',
       },
       {
         id: 'nav-work',
         type: 'section',
         target: '#work',
         group: 'SECTIONS',
-        label: '01 — Project Index',
+        label: 'Project Index',
         hint: '#work',
       },
       {
@@ -167,8 +182,8 @@ export default function CommandPalette({
         type: 'section',
         target: '#experience',
         group: 'SECTIONS',
-        label: '02 — Experience, Education & Coursework',
-        hint: '#experience · Prodigy InfoTech · Jai Hind College',
+        label: 'Experience, Education & Coursework',
+        hint: '#experience — Prodigy InfoTech, Jai Hind College',
         keywords: [
           ...COURSEWORK_AND_FOCUS.coursework,
           ...COURSEWORK_AND_FOCUS.exploring,
@@ -179,8 +194,8 @@ export default function CommandPalette({
         type: 'section',
         target: '#skills',
         group: 'SECTIONS',
-        label: '03 — Skills & Toolkit',
-        hint: '#skills · React · Node.js · MySQL · CSS3',
+        label: 'Skills & Toolkit',
+        hint: '#skills — React, Node.js, MySQL, CSS3',
         keywords: SKILL_GROUPS.flatMap((g) => g.items).join(' '),
       },
       {
@@ -188,7 +203,7 @@ export default function CommandPalette({
         type: 'section',
         target: '#contact',
         group: 'SECTIONS',
-        label: '04 — Contact & Direct Email',
+        label: 'Contact & Direct Email',
         hint: '#contact',
       },
       {
@@ -202,7 +217,10 @@ export default function CommandPalette({
         id: 'action-copy-email',
         type: 'copy-email',
         group: 'ACTIONS',
-        label: copiedEmail ? `Copied ${PROFILE.email}` : `Copy Email (${PROFILE.email})`,
+        label:
+          copyFeedback?.status === 'success'
+            ? `Copied ${PROFILE.email}`
+            : `Copy Email (${PROFILE.email})`,
         hint: 'CLIPBOARD',
       },
       {
@@ -229,7 +247,7 @@ export default function CommandPalette({
         hint: 'EXTERNAL',
       },
     ],
-    [copiedEmail, theme]
+    [copyFeedback, theme]
   )
 
   const filtered = useMemo(() => {
@@ -338,7 +356,7 @@ export default function CommandPalette({
   return (
     <div
       ref={backdropRef}
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-16 backdrop-blur-xs sm:pt-24"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-4 backdrop-blur-xs sm:pt-24"
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
@@ -359,22 +377,36 @@ export default function CommandPalette({
               setQuery(e.target.value)
               setActiveIndex(0)
             }}
-            placeholder="Search projects, skills, sections, or actions..."
+            placeholder="Search projects, skills, sections..."
             className="w-full bg-transparent text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
           />
           <button
             type="button"
             onClick={() => handleClose()}
-            className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
             aria-label="Close command palette"
           >
-            <X className="h-3.5 w-3.5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
+        {copyFeedback && (
+          <div
+            role="status"
+            aria-live="polite"
+            className={`border-b border-[var(--hairline)] px-4 py-2 font-mono text-xs ${
+              copyFeedback.status === 'success'
+                ? 'bg-[var(--bg-surface)] text-[var(--ink-primary)]'
+                : 'bg-[var(--bg-surface)] text-[var(--crimson-ink)]'
+            }`}
+          >
+            {copyFeedback.message}
+          </div>
+        )}
+
         <div
           data-lenis-prevent
-          className="max-h-80 overflow-y-auto overscroll-contain"
+          className="max-h-[55dvh] overflow-y-auto overscroll-contain sm:max-h-80"
         >
           <div className="divide-y divide-[var(--hairline)]">
             {filtered.length === 0 ? (
@@ -393,17 +425,17 @@ export default function CommandPalette({
                     type="button"
                     onMouseEnter={() => setActiveIndex(idx)}
                     onClick={() => executeCommand(cmd)}
-                    className={`flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-3 text-left transition-colors ${
+                    className={`flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-4 px-4 py-3 text-left transition-colors ${
                       isSelected
                         ? 'bg-[var(--bg-surface-hover)] text-[var(--ink-primary)]'
                         : 'bg-transparent text-[var(--ink-muted)] hover:bg-[var(--bg-surface)]'
                     }`}
                   >
-                    <div className="min-w-0 truncate">
-                      <span className="mr-2.5 font-mono text-[11px] tracking-[0.14em] text-[var(--crimson-ink)]">
+                    <div className="flex min-w-0 flex-col items-start gap-0.5 sm:flex-row sm:items-center sm:gap-2.5 sm:truncate">
+                      <span className="font-mono text-[11px] tracking-[0.14em] text-[var(--crimson-ink)]">
                         {cmd.group}
                       </span>
-                      <span className="text-sm font-medium text-[var(--ink-primary)]">
+                      <span className="text-sm font-medium text-[var(--ink-primary)] sm:truncate">
                         {cmd.label}
                       </span>
                     </div>
@@ -420,7 +452,8 @@ export default function CommandPalette({
         </div>
 
         <div className="flex items-center justify-between border-t border-[var(--hairline)] bg-[var(--bg-surface)] px-4 py-2 font-mono text-[11px] tracking-wider text-[var(--ink-muted)]">
-          <span>↑↓ NAVIGATE · ↵ SELECT</span>
+          <span className="sm:hidden">TAP AN ITEM TO OPEN</span>
+          <span className="hidden sm:inline">↑↓ NAVIGATE / ↵ SELECT</span>
           <span>ESC CLOSE</span>
         </div>
       </div>
