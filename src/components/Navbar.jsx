@@ -180,29 +180,29 @@ export default function Navbar({
         cutReady ? 'opacity-100' : 'pointer-events-none opacity-0'
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-8">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-8">
         <a
-          href="#hero"
+          href="/"
           onClick={(e) => handleNavClick(e, '#hero', drawerMounted)}
-          className="font-display text-lg font-bold tracking-[0.14em] text-[var(--ink-primary)] sm:text-xl"
+          className="font-display min-w-0 truncate text-base font-bold tracking-[0.1em] text-[var(--ink-primary)] sm:text-xl sm:tracking-[0.14em]"
         >
           {PROFILE.name}
         </a>
 
-        <nav className="hidden items-center gap-9 md:flex">
+        <nav className="hidden items-center gap-9 md:flex" aria-label="Primary navigation">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={(e) => handleNavClick(e, link.href)}
-              className="font-mono text-[11px] tracking-[0.18em] text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)]"
+              className="inline-flex min-h-[44px] items-center font-mono text-[11px] tracking-[0.18em] text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)]"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={() => {
@@ -212,30 +212,30 @@ export default function Navbar({
                 onOpenPalette()
               }
             }}
-            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] font-mono text-[11px] tracking-[0.12em] text-[var(--ink-muted)] transition-colors hover:border-[var(--crimson)] hover:text-[var(--ink-primary)] sm:w-auto sm:px-3"
+            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] font-mono text-[11px] tracking-[0.12em] text-[var(--ink-muted)] transition-colors hover:border-[var(--crimson)] hover:text-[var(--ink-primary)] md:w-auto md:px-3"
             title={`Open Command Palette (${shortcutLabel})`}
             aria-label="Open command palette"
           >
-            <Search className="h-3.5 w-3.5 text-[var(--crimson-ink)]" />
-            <span className="hidden sm:inline">{shortcutLabel}</span>
+            <Search className="h-4 w-4 text-[var(--crimson-ink)] md:h-3.5 md:w-3.5" />
+            <span className="hidden md:inline">{shortcutLabel}</span>
           </button>
 
           <button
             type="button"
             onClick={onToggleTheme}
-            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] font-mono text-[11px] tracking-[0.14em] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)] hover:bg-[var(--bg-surface-hover)] sm:w-[116px] sm:px-3"
+            className="hidden h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] px-3 font-mono text-[11px] tracking-[0.14em] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)] hover:bg-[var(--bg-surface-hover)] md:inline-flex md:w-[116px]"
             title="Toggle Charcoal / Quartz theme"
             aria-label="Toggle color theme"
           >
             {theme === 'dark' ? (
               <>
                 <Sun className="h-3.5 w-3.5 shrink-0 text-[var(--signal-yellow)]" />
-                <span className="hidden sm:inline">QUARTZ</span>
+                <span>QUARTZ</span>
               </>
             ) : (
               <>
                 <Moon className="h-3.5 w-3.5 shrink-0 text-[var(--crimson-ink)]" />
-                <span className="hidden sm:inline">CHARCOAL</span>
+                <span>CHARCOAL</span>
               </>
             )}
           </button>
@@ -249,19 +249,18 @@ export default function Navbar({
                 onReplay()
               }
             }}
-            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] font-mono text-[11px] tracking-[0.14em] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)] hover:bg-[var(--bg-surface-hover)] sm:w-[104px] sm:gap-2 sm:px-3"
+            className="hidden h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] px-3 font-mono text-[11px] tracking-[0.14em] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)] hover:bg-[var(--bg-surface-hover)] md:inline-flex md:w-[104px]"
             title="Replay opening sequence"
             aria-label="Replay opening sequence"
           >
-            <span className="hidden h-1.5 w-1.5 bg-[var(--crimson)] sm:inline-block" />
-            <span className="hidden sm:inline">REPLAY</span>
-            <RotateCcw className="h-3.5 w-3.5 text-[var(--signal-yellow)] sm:h-3 sm:w-3" />
+            <span>REPLAY</span>
+            <RotateCcw className="h-3 w-3 text-[var(--signal-yellow)]" />
           </button>
 
           <button
             type="button"
             onClick={handleToggleMobile}
-            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)] md:hidden"
+            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)] md:hidden"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
           >
@@ -289,7 +288,8 @@ export default function Navbar({
           />
           <nav
             ref={layerSurfaceRef}
-            className="relative z-30 border-b border-[var(--hairline)] bg-[var(--bg-canvas)] px-4 py-2"
+            aria-label="Mobile navigation"
+            className="relative z-30 border-b border-[var(--hairline)] bg-[var(--bg-canvas)] px-4 py-3"
             style={{ clipPath: 'inset(0% 0% 100% 0%)' }}
           >
             <div
@@ -301,11 +301,40 @@ export default function Navbar({
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href, true)}
-                  className="flex items-center justify-center py-3 font-mono text-xs font-medium tracking-[0.18em] text-[var(--ink-primary)] transition-colors hover:text-[var(--crimson-ink)]"
+                  className="flex min-h-[44px] items-center justify-center font-mono text-xs font-medium tracking-[0.18em] text-[var(--ink-primary)] transition-colors hover:text-[var(--crimson-ink)]"
                 >
                   {link.label}
                 </a>
               ))}
+
+              <div className="grid grid-cols-2 gap-2.5 pt-3">
+                <button
+                  type="button"
+                  onClick={() => closeDrawer(onToggleTheme)}
+                  className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] px-3 font-mono text-[11px] tracking-[0.14em] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)]"
+                >
+                  {theme === 'dark' ? (
+                    <>
+                      <Sun className="h-3.5 w-3.5 text-[var(--signal-yellow)]" />
+                      <span>QUARTZ</span>
+                    </>
+                  ) : (
+                    <>
+                      <Moon className="h-3.5 w-3.5 text-[var(--crimson-ink)]" />
+                      <span>CHARCOAL</span>
+                    </>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => closeDrawer(onReplay)}
+                  className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] px-3 font-mono text-[11px] tracking-[0.14em] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)]"
+                >
+                  <span>REPLAY</span>
+                  <RotateCcw className="h-3.5 w-3.5 text-[var(--signal-yellow)]" />
+                </button>
+              </div>
             </div>
           </nav>
         </div>

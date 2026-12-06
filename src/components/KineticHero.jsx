@@ -1,8 +1,10 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
-import { ArrowDownRight, ArrowUpRight, SkipForward } from 'lucide-react'
+import { SkipForward } from 'lucide-react'
 import { PROFILE } from '../data/portfolioData'
 import VelocityMedia from './VelocityMedia'
+
+const CURRENT_YEAR = new Date().getFullYear()
 
 export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo }) {
   const wrapperRef = useRef(null)
@@ -224,7 +226,7 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
           ref={topOuterRef}
           className="flex items-center justify-between font-mono text-[11px] font-semibold tracking-[0.18em]"
         >
-          <span>{PROFILE.name} // 2026</span>
+          <span>{PROFILE.name} // {CURRENT_YEAR}</span>
           <span>INIT SEQUENCE</span>
         </div>
 
@@ -234,7 +236,7 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
               ENGINEERED
             </p>
             <p className="mt-1.5 inline-block rounded-[2px] bg-[#121316] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#FACC15]">
-              0 → 1
+              BUILD
             </p>
           </div>
           <div className="col-span-4" />
@@ -250,7 +252,7 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
 
         <div
           ref={bottomOuterRef}
-          className="flex flex-col items-start gap-1.5 pr-24 font-mono text-[11px] font-semibold tracking-[0.18em] sm:flex-row sm:items-center sm:gap-3 sm:pr-28"
+          className="flex flex-col items-start gap-1.5 pr-28 font-mono text-[11px] font-semibold tracking-[0.18em] sm:flex-row sm:items-center sm:gap-3 sm:pr-32"
         >
           <span>{PROFILE.role.toUpperCase()}</span>
           <span className="rounded-[2px] bg-[#121316] px-2 py-0.5 text-[#FACC15]">
@@ -264,7 +266,7 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
           ref={skipBtnRef}
           type="button"
           onClick={handleSkipIntro}
-          className="fixed z-30 inline-flex cursor-pointer items-center gap-1.5 rounded-[2px] border border-white/25 bg-[#121316]/95 px-2.5 py-1 font-mono text-[11px] font-semibold tracking-[0.18em] text-[#F5F5F2] shadow-lg backdrop-blur-xs transition-colors hover:border-[#FACC15] hover:text-[#FACC15] [bottom:max(1.5rem,env(safe-area-inset-bottom))] [right:max(1.5rem,env(safe-area-inset-right))] sm:[bottom:max(2.5rem,env(safe-area-inset-bottom))] sm:[right:max(2.5rem,env(safe-area-inset-right))]"
+          className="fixed z-30 inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[2px] border border-white/25 bg-[#121316]/95 px-3.5 py-1 font-mono text-[11px] font-semibold tracking-[0.18em] text-[#F5F5F2] shadow-lg backdrop-blur-xs transition-colors hover:border-[#FACC15] hover:text-[#FACC15] sm:min-h-[36px] sm:px-3 [bottom:max(1.5rem,env(safe-area-inset-bottom))] [right:max(1.5rem,env(safe-area-inset-right))] sm:[bottom:max(2.5rem,env(safe-area-inset-bottom))] sm:[right:max(2.5rem,env(safe-area-inset-right))]"
           aria-label="Skip opening sequence"
         >
           <span>SKIP</span>
@@ -288,7 +290,7 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
           <VelocityMedia src={PROFILE.heroImage} active={raysActive} />
         </div>
 
-        <div className="relative z-10 mx-auto flex h-full w-full max-w-6xl flex-col justify-between px-5 pt-20 pb-8 sm:px-8 sm:pt-28 sm:pb-16">
+        <div className="relative z-10 mx-auto flex h-full w-full max-w-6xl flex-col justify-between px-5 pt-24 pb-8 sm:px-8 sm:pt-28 sm:pb-16">
           <div ref={summaryRef} className="flex justify-end">
             <p className="max-w-xs text-xs leading-relaxed text-[var(--ink-primary)]/85 sm:text-sm">
               {PROFILE.summary}
@@ -297,17 +299,14 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
 
           <div className="flex flex-col justify-between gap-6 sm:gap-8 lg:flex-row lg:items-end">
             <div ref={headlineRef}>
-              <div className="mb-3 flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] text-[var(--ink-muted)]">
-                <span className="h-[2px] w-12 bg-gradient-to-r from-[#E11D48] to-[#FACC15]" />
-                <span>
-                  {PROFILE.name} · {PROFILE.role.toUpperCase()}
-                </span>
-              </div>
-              <h1 className="font-display text-[2.75rem] font-extrabold leading-[0.88] tracking-tight text-[var(--ink-primary)] sm:text-7xl lg:text-[6rem]">
+              <h1 className="font-display text-[clamp(2.25rem,11vw,6rem)] font-extrabold leading-[0.88] tracking-tight text-[var(--ink-primary)]">
                 ENGINEERED FOR
                 <br />
                 VELOCITY <span className="text-[#E11D48]">&amp;</span> PRECISION
               </h1>
+              <p className="mt-4 font-mono text-xs tracking-[0.14em] text-[var(--ink-muted)]">
+                {PROFILE.name} — {PROFILE.role}
+              </p>
             </div>
 
             <div ref={ctaRef} className="flex flex-wrap items-center gap-3">
@@ -318,10 +317,9 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
                   e.preventDefault()
                   onScrollTo('#work')
                 }}
-                className="group inline-flex h-10 items-center gap-2.5 rounded-[2px] bg-[#E11D48] px-5 font-mono text-[11px] font-semibold tracking-[0.15em] text-[#F5F5F2] transition-colors hover:bg-[#BE123C]"
+                className="inline-flex h-11 items-center justify-center rounded-[2px] bg-[#E11D48] px-6 font-mono text-[11px] font-semibold tracking-[0.15em] text-[#F5F5F2] transition-colors hover:bg-[#BE123C]"
               >
-                <span>PROJECT INDEX</span>
-                <ArrowDownRight className="h-4 w-4 text-[#FACC15] transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+                PROJECT INDEX
               </a>
               <a
                 href="#contact"
@@ -330,10 +328,9 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
                   e.preventDefault()
                   onScrollTo('#contact')
                 }}
-                className="group inline-flex h-10 items-center gap-2.5 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-5 font-mono text-[11px] font-semibold tracking-[0.15em] text-[var(--ink-primary)] transition-colors hover:border-[#E11D48] hover:bg-[var(--bg-surface-hover)]"
+                className="inline-flex h-11 items-center justify-center rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-6 font-mono text-[11px] font-semibold tracking-[0.15em] text-[var(--ink-primary)] transition-colors hover:border-[#E11D48] hover:bg-[var(--bg-surface-hover)]"
               >
-                <span>CONTACT</span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-[#E11D48] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                CONTACT
               </a>
             </div>
           </div>
