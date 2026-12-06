@@ -1,16 +1,12 @@
 export const PROFILE = {
   name: 'ARYAN BIRMOLE',
-  shortName: 'ARYAN',
-  role: 'Web Developer · B.Sc. IT',
+  role: 'Web Developer, B.Sc. IT',
   location: 'Mumbai, India',
-  headlineLines: ['ENGINEERED FOR', 'ACCURACY &', 'PRECISION'],
-  sublabel: 'TECHNICAL INDEX',
   summary:
     'Second Year B.Sc. IT student at Jai Hind College, building responsive web applications with a focus on clean architecture and intuitive user experiences.',
   email: 'aryanbirmole@gmail.com',
   github: 'https://github.com/aryanbirmole',
   linkedin: 'https://www.linkedin.com/in/aryan-birmole-6230612b4/',
-  availability: 'Web Developer Intern @ Prodigy InfoTech',
   heroImage: null,
 }
 
@@ -63,7 +59,7 @@ export const SKILL_GROUPS = [
       'React (Vite)',
       'JavaScript',
       'HTML5 & Semantic Markup',
-      'CSS3 · Flexbox · Grid',
+      'CSS3, Flexbox, Grid',
       'Tailwind CSS',
       'Responsive Layouts & Media Queries',
       'DOM & State Logic',
@@ -94,7 +90,6 @@ export const SKILL_GROUPS = [
 export const PROJECTS = [
   {
     id: 'easeacad',
-    index: '01',
     title: 'EASEACAD',
     subtitle: 'Smart Study Planner & Notes System',
     role: 'Full-Stack Web App',
@@ -113,6 +108,8 @@ export const PROJECTS = [
     repoUrl: null,
     accent: '#E11D48',
     image: '/images/easeacad.png',
+    imageWidth: 1917,
+    imageHeight: 902,
     caseStudy: {
       overview:
         'Most academic productivity apps treat notes, tasks, and reminders as unrelated—even though for a college student, they all are major parts of a course. EaseAcad organizes every module around subjects so academic life stays in a single place.',
@@ -133,10 +130,9 @@ export const PROJECTS = [
   },
   {
     id: 'studio-nord',
-    index: '02',
     title: 'STUDIO NORD',
-    subtitle: 'PRODIGY_WD_01 · Editorial Landing Page',
-    role: 'Prodigy InfoTech · Intern',
+    subtitle: 'PRODIGY_WD_01 — Editorial Landing Page',
+    role: 'Prodigy InfoTech Intern',
     year: '2026',
     stack: ['HTML5', 'CSS3', 'JAVASCRIPT'],
     summary:
@@ -149,13 +145,14 @@ export const PROJECTS = [
     repoUrl: 'https://github.com/aryanbirmole/PRODIGY_WD_01',
     accent: '#FACC15',
     image: '/images/studio-nord.png',
+    imageWidth: 1024,
+    imageHeight: 491,
   },
   {
     id: 'prodigy-wd-03',
-    index: '03',
     title: 'TIC-TAC-TOE',
-    subtitle: 'PRODIGY_WD_03 · Interactive Grid Game',
-    role: 'Prodigy InfoTech · Intern',
+    subtitle: 'PRODIGY_WD_03 — Interactive Grid Game',
+    role: 'Prodigy InfoTech Intern',
     year: '2026',
     stack: ['JAVASCRIPT', 'DOM', 'CSS GRID'],
     summary:
@@ -169,5 +166,7 @@ export const PROJECTS = [
     repoUrl: 'https://github.com/aryanbirmole/PRODIGY_WD_03',
     accent: '#E11D48',
     image: '/images/tic-tac-toe.png',
+    imageWidth: 1024,
+    imageHeight: 488,
   },
 ]

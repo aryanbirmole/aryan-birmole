@@ -1,12 +1,15 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 export default function VelocityMedia({
   src,
   alt = 'Kinetic velocity visual',
+  width,
+  height,
   active = true,
   className = '',
 }) {
   const canvasRef = useRef(null)
+  const [imgError, setImgError] = useState(false)
 
   useEffect(() => {
     if (src || !active) return
@@ -124,11 +127,25 @@ export default function VelocityMedia({
   }, [src, active])
 
   if (src) {
+    if (imgError) {
+      return (
+        <div
+          className={`flex h-full w-full items-center justify-center bg-[var(--bg-surface)] px-4 text-center font-mono text-xs text-[var(--ink-muted)] ${className}`}
+        >
+          Preview unavailable for {alt}
+        </div>
+      )
+    }
+
     return (
       <img
         src={src}
         alt={alt}
+        width={width}
+        height={height}
         loading="lazy"
+        decoding="async"
+        onError={() => setImgError(true)}
         className={`h-full w-full object-cover object-top ${className}`}
       />
     )

@@ -14,6 +14,7 @@ import ThemeScrollbar from './components/ThemeScrollbar'
 import { PROJECTS } from './data/portfolioData'
 
 gsap.registerPlugin(ScrollTrigger)
+ScrollTrigger.config({ ignoreMobileResize: true })
 
 const THEME_STORAGE_KEY = 'aryan-portfolio-theme'
 
@@ -137,10 +138,17 @@ export default function App() {
     }
   }, [cutReady, activeCaseStudy, paletteOpen])
 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      ScrollTrigger.refresh()
+    }, 440)
+    return () => clearTimeout(timer)
+  }, [expandedProjectId])
+
   const scrollToTarget = useCallback((target, options = {}) => {
     const isSectionSelector = typeof target === 'string' && target.startsWith('#')
     const mobileOffset =
-      isSectionSelector && typeof window !== 'undefined' && window.innerWidth < 640 ? -8 : 0
+      isSectionSelector && typeof window !== 'undefined' && window.innerWidth < 768 ? -24 : 0
     const resolvedOptions =
       isSectionSelector && options.offset === undefined
         ? { ...options, offset: mobileOffset }
@@ -218,6 +226,12 @@ export default function App() {
       .set(curtain, { display: 'none' })
   }
 
+  useEffect(() => {
+    document.title = activeCaseStudy
+      ? `${activeCaseStudy.title} Case Study — Aryan Birmole`
+      : 'Aryan Birmole — Web Developer | Portfolio'
+  }, [activeCaseStudy])
+
   const handleToggleTheme = () => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const overlay = blackoutRef.current
@@ -258,8 +272,7 @@ export default function App() {
   }
 
   return (
-    <div className="velocity-grid relative min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
-      <div className="film-grain" aria-hidden="true" />
+    <div className="velocity-grid relative min-h-screen overflow-x-clip bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
       <ThemeScrollbar
         hidden={!cutReady || Boolean(activeCaseStudy || paletteOpen)}
         onScrollTo={scrollToTarget}

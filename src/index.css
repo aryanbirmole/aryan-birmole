@@ -3,7 +3,6 @@
 :root,
 [data-theme="dark"] {
   --bg-canvas: #0e0e10;
-  --bg-canvas-glow: #191a1f;
   --bg-surface: #15161a;
   --bg-surface-hover: #1d1e25;
   --ink-primary: #f5f5f2;
@@ -20,7 +19,6 @@
 
 [data-theme="light"] {
   --bg-canvas: #f3f3f5;
-  --bg-canvas-glow: #ffffff;
   --bg-surface: #e9eaee;
   --bg-surface-hover: #dfe0e6;
   --ink-primary: #111216;
@@ -36,6 +34,11 @@
 }
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   html {
     font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
     background-color: var(--bg-canvas);
@@ -91,22 +94,4 @@
   background-image: radial-gradient(circle, var(--dot-matrix) 1px, transparent 1px);
   background-size: 28px 28px;
   background-position: center top;
-}
-
-.film-grain {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  pointer-events: none;
-  opacity: 0.14;
-  mix-blend-mode: soft-light;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  background-size: 200px 200px;
-}
-
-[data-theme="light"] .film-grain {
-  opacity: 0.1;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' seed='14' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.25 0 0 0 0.45  0 0.25 0 0 0.46  0 0 0.25 0 0.49  0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
-  background-size: 210px 210px;
 }
