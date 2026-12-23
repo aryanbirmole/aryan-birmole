@@ -35,9 +35,64 @@ export default function App() {
       return 'dark'
     }
   })
-  const [expandedProjectId, setExpandedProjectId] = useState(PROJECTS[0].id)
-  const [activeCaseStudy, setActiveCaseStudy] = useState(null)
+  const [projectSelection, setProjectSelection] = useState({
+    id: PROJECTS[0].id,
+    seq: 0,
+    dir: 1,
+    mode: 'spin',
+    zoom: false,
+  })
+  const [modalState, setModalState] = useState(null)
   const [paletteOpen, setPaletteOpen] = useState(false)
+
+  const handleSelectProject = useCallback(
+    (nextId, explicitDir, mode = 'spin', zoom = true) => {
+      setProjectSelection((prev) => {
+        const prevIdx = PROJECTS.findIndex((p) => p.id === prev.id)
+        const nextIdx = PROJECTS.findIndex((p) => p.id === nextId)
+        const dir =
+          explicitDir !== undefined
+            ? explicitDir
+            : nextIdx >= prevIdx
+              ? 1
+              : -1
+        return {
+          id: nextId,
+          seq: prev.seq + 1,
+          dir,
+          mode,
+          zoom,
+        }
+      })
+    },
+    []
+  )
+
+  const handleUnlockCarousel = useCallback(() => {
+    setProjectSelection((prev) =>
+      prev.seq === 0 && !prev.zoom ? prev : { ...prev, seq: 0, zoom: false }
+    )
+  }, [])
+
+  const handlePeekProject = useCallback((nextId, explicitDir) => {
+    setProjectSelection((prev) => {
+      const prevIdx = PROJECTS.findIndex((p) => p.id === prev.id)
+      const nextIdx = PROJECTS.findIndex((p) => p.id === nextId)
+      const dir =
+        explicitDir !== undefined
+          ? explicitDir
+          : nextIdx >= prevIdx
+            ? 1
+            : -1
+      return {
+        id: nextId,
+        seq: 0,
+        dir,
+        mode: 'direct',
+        zoom: false,
+      }
+    })
+  }, [])
 
   useLayoutEffect(() => {
     if ('scrollRestoration' in window.history) {
@@ -131,19 +186,12 @@ export default function App() {
   useEffect(() => {
     const lenis = lenisRef.current
     if (!lenis) return
-    if (!cutReady || activeCaseStudy || paletteOpen) {
+    if (!cutReady || modalState || paletteOpen) {
       lenis.stop()
     } else {
       lenis.start()
     }
-  }, [cutReady, activeCaseStudy, paletteOpen])
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      ScrollTrigger.refresh()
-    }, 440)
-    return () => clearTimeout(timer)
-  }, [expandedProjectId])
+  }, [cutReady, modalState, paletteOpen])
 
   const scrollToTarget = useCallback((target, options = {}) => {
     const isSectionSelector = typeof target === 'string' && target.startsWith('#')
@@ -227,10 +275,15 @@ export default function App() {
   }
 
   useEffect(() => {
-    document.title = activeCaseStudy
-      ? `${activeCaseStudy.title} Case Study — Aryan Birmole`
+    document.title = modalState?.project
+      ? `${modalState.project.title} — Aryan Birmole`
       : 'Aryan Birmole — Web Developer | Portfolio'
-  }, [activeCaseStudy])
+  }, [modalState])
+
+  const openProjectModal = useCallback((project, tab = 'overview') => {
+    if (!project) return
+    setModalState({ project, tab })
+  }, [])
 
   const handleToggleTheme = () => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -274,7 +327,7 @@ export default function App() {
   return (
     <div className="velocity-grid relative min-h-screen overflow-x-clip bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
       <ThemeScrollbar
-        hidden={!cutReady || Boolean(activeCaseStudy || paletteOpen)}
+        hidden={!cutReady || Boolean(modalState || paletteOpen)}
         onScrollTo={scrollToTarget}
       />
 
@@ -307,9 +360,16 @@ export default function App() {
         />
 
         <ProjectIndex
-          expandedId={expandedProjectId}
-          onToggleExpand={setExpandedProjectId}
-          onOpenCaseStudy={setActiveCaseStudy}
+          activeId={projectSelection.id}
+          selectionSeq={projectSelection.seq}
+          selectionDir={projectSelection.dir}
+          selectionMode={projectSelection.mode}
+          isZoomed={projectSelection.zoom}
+          onSelectProject={handleSelectProject}
+          onPeekProject={handlePeekProject}
+          onUnlockCarousel={handleUnlockCarousel}
+          onOpenProjectModal={openProjectModal}
+          onScrollTo={scrollToTarget}
         />
 
         <ExperienceSection />
@@ -322,8 +382,10 @@ export default function App() {
       </div>
 
       <CaseStudyModal
-        project={activeCaseStudy}
-        onClose={() => setActiveCaseStudy(null)}
+        key={modalState ? `${modalState.project.id}-${modalState.tab}` : 'closed'}
+        project={modalState?.project ?? null}
+        initialTab={modalState?.tab ?? 'overview'}
+        onClose={() => setModalState(null)}
       />
 
       <CommandPalette
@@ -333,8 +395,8 @@ export default function App() {
         theme={theme}
         onToggleTheme={handleToggleTheme}
         onReplay={handleReplay}
-        onSelectProject={setExpandedProjectId}
-        onOpenCaseStudy={setActiveCaseStudy}
+        onSelectProject={(id) => handleSelectProject(id, undefined, 'spin')}
+        onOpenCaseStudy={(proj) => openProjectModal(proj, 'architecture')}
         onScrollTo={scrollToTarget}
       />
     </div>

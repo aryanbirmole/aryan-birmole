@@ -1,214 +1,382 @@
-import { useRef } from 'react'
-import { ArrowUpRight, FileText, Minus, Plus } from 'lucide-react'
+import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ArrowUpRight, Layers } from 'lucide-react'
 import { PROJECTS } from '../data/portfolioData'
 import { useScrollReveal } from '../hooks/useScrollReveal'
-import VelocityMedia from './VelocityMedia'
+import ProjectTurntable from './ProjectTurntable'
 
 export default function ProjectIndex({
-  expandedId,
-  onToggleExpand,
-  onOpenCaseStudy,
+  activeId,
+  selectionSeq,
+  selectionDir,
+  selectionMode,
+  isZoomed,
+  onSelectProject,
+  onPeekProject,
+  onUnlockCarousel,
+  onOpenProjectModal,
+  onScrollTo,
 }) {
   const sectionRef = useRef(null)
-  const rowRefs = useRef([])
+  const contentRefs = useRef([])
+  const infoPanelRef = useRef(null)
+  const inspectTimerRef = useRef(null)
+  const layer1Ref = useRef(null)
+  const layer2Ref = useRef(null)
+  const layer3Ref = useRef(null)
+  const prevIdxRef = useRef(0)
+  const handledSeqRef = useRef(0)
+  const barTlRef = useRef(null)
 
-  useScrollReveal(sectionRef, rowRefs, {
-    direction: 'right',
-    duration: 0.8,
-    stagger: 0.08,
-    yOffset: 14,
+  const activeIdx = Math.max(
+    0,
+    PROJECTS.findIndex((p) => p.id === activeId)
+  )
+  const activeProject = PROJECTS[activeIdx] || PROJECTS[0]
+
+  useScrollReveal(sectionRef, contentRefs, {
+    direction: 'bottom',
+    duration: 0.78,
+    stagger: 0.1,
+    yOffset: 16,
   })
+
+  useEffect(() => {
+    return () => {
+      if (inspectTimerRef.current) clearTimeout(inspectTimerRef.current)
+    }
+  }, [])
+
+  // Set initial bar position cleanly once mounted
+  useLayoutEffect(() => {
+    const layers = [layer1Ref.current, layer2Ref.current, layer3Ref.current].filter(Boolean)
+    gsap.set(layers, { xPercent: prevIdxRef.current * 100 })
+  }, [])
+
+  // Resume continuous rotation whenever user scrolls away from #work
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) {
+          onUnlockCarousel?.()
+        }
+      },
+      { threshold: 0.05 }
+    )
+
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [onUnlockCarousel])
+
+  // Resume continuous rotation whenever user clicks any other page button or link
+  useEffect(() => {
+    const onDocumentClick = (e) => {
+      const target = e.target
+      if (!(target instanceof Element)) return
+      const clickable = target.closest('button, a')
+      if (!clickable) return
+      if (clickable.closest('[data-project-keep-lock="true"]')) return
+      if (clickable.closest('[role="dialog"]')) return
+      onUnlockCarousel?.()
+    }
+
+    document.addEventListener('click', onDocumentClick, true)
+    return () => document.removeEventListener('click', onDocumentClick, true)
+  }, [onUnlockCarousel])
+
+  // Directional bar sweep (with seamless wrap-around) + calm info panel slide
+  useLayoutEffect(() => {
+    const prevIdx = prevIdxRef.current
+    if (activeIdx === prevIdx && selectionSeq === handledSeqRef.current) return
+
+    const seqChanged = selectionSeq > 0 && selectionSeq !== handledSeqRef.current
+    const idxChanged = activeIdx !== prevIdx
+    handledSeqRef.current = selectionSeq
+    prevIdxRef.current = activeIdx
+
+    if (!idxChanged && !seqChanged) return
+
+    const layers = [layer1Ref.current, layer2Ref.current, layer3Ref.current].filter(Boolean)
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (prefersReduced) {
+      gsap.set(layers, { xPercent: activeIdx * 100 })
+      return
+    }
+
+    if (idxChanged && layers.length) {
+      barTlRef.current?.kill()
+      const targetX = activeIdx * 100
+      const dir = selectionDir >= 0 ? 1 : -1
+      const wrapsRight = dir > 0 && activeIdx < prevIdx
+      const wrapsLeft = dir < 0 && activeIdx > prevIdx
+
+      const tl = gsap.timeline()
+      barTlRef.current = tl
+
+      if (wrapsRight || wrapsLeft) {
+        const exitX = wrapsRight ? 305 : -105
+        const enterX = wrapsRight ? -105 : 305
+
+        layers.forEach((layer, idx) => {
+          tl.to(
+            layer,
+            {
+              xPercent: exitX,
+              duration: 0.18,
+              ease: 'sine.in',
+            },
+            idx * 0.05
+          )
+            .set(layer, { xPercent: enterX })
+            .to(layer, {
+              xPercent: targetX,
+              duration: 0.38,
+              ease: 'power3.out',
+            })
+        })
+      } else {
+        layers.forEach((layer, idx) => {
+          tl.to(
+            layer,
+            {
+              xPercent: targetX,
+              duration: 0.36 + idx * 0.11,
+              ease: 'power3.out',
+              overwrite: 'auto',
+            },
+            idx * 0.035
+          )
+        })
+      }
+    }
+
+    if ((idxChanged || seqChanged) && infoPanelRef.current) {
+      gsap.fromTo(
+        infoPanelRef.current,
+        { x: selectionDir * 28, opacity: 0 },
+        {
+          x: 0,
+          opacity: 1,
+          duration: 0.92,
+          ease: 'power3.out',
+          overwrite: true,
+          clearProps: 'transform,opacity',
+        }
+      )
+    }
+  }, [activeIdx, selectionDir, selectionSeq])
+
+  // Trigger project switch only after cursor crosses 30% past boundary into adjacent button
+  const handleBarPointerMove = (e) => {
+    if (e.pointerType !== 'mouse') return
+    const rect = e.currentTarget.getBoundingClientRect()
+    if (!rect.width) return
+
+    const slotWidth = rect.width / PROJECTS.length
+    const relX = Math.min(rect.width - 1, Math.max(0, e.clientX - rect.left))
+    const hoverIdx = Math.min(
+      PROJECTS.length - 1,
+      Math.max(0, Math.floor(relX / slotWidth))
+    )
+
+    if (hoverIdx === activeIdx) return
+
+    const movingRight = hoverIdx > activeIdx
+    const penetration = movingRight
+      ? (relX - hoverIdx * slotWidth) / slotWidth
+      : ((hoverIdx + 1) * slotWidth - relX) / slotWidth
+
+    if (penetration < 0.3) return
+
+    const targetProject = PROJECTS[hoverIdx]
+    const dir = movingRight ? 1 : -1
+    onSelectProject?.(targetProject.id, dir, 'spin', true)
+  }
+
+  // First scroll screen smoothly down to below inspect button, then open subsections popup
+  const handleGoToInspect = useCallback(
+    (project) => {
+      if (inspectTimerRef.current) clearTimeout(inspectTimerRef.current)
+
+      if (onScrollTo) {
+        onScrollTo('#project-inspect-bar', { offset: -120 })
+      } else {
+        document
+          .getElementById('project-inspect-bar')
+          ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      }
+
+      inspectTimerRef.current = setTimeout(() => {
+        onOpenProjectModal?.(project, 'overview')
+      }, 360)
+    },
+    [onOpenProjectModal, onScrollTo]
+  )
+
+  const indicatorWidthPct = 100 / PROJECTS.length
 
   return (
     <section id="work" ref={sectionRef} className="relative bg-transparent">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--hairline-strong)] pb-6">
           <h2 className="font-display text-[2.25rem] font-bold leading-none tracking-wide text-[var(--ink-primary)] sm:text-[2.618rem]">
             PROJECT INDEX
           </h2>
           <span className="font-mono text-xs tracking-[0.12em] text-[var(--ink-muted)]">
-            Click a project row to inspect
+            Single-click slide to rotate, double-click slide or use buttons to zoom
           </span>
         </div>
 
-        <div className="divide-y divide-[var(--hairline)]">
-          {PROJECTS.map((project, idx) => {
-            const isOpen = expandedId === project.id
-            const accentColor =
-              project.accent === '#FACC15' ? 'var(--signal-yellow)' : 'var(--crimson-ink)'
-            const previewHost = project.liveUrl
-              ? project.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
-              : project.title.toLowerCase()
+        <div
+          ref={(el) => {
+            contentRefs.current[0] = el
+          }}
+          className="mt-4"
+        >
+          <ProjectTurntable
+            projects={PROJECTS}
+            activeId={activeId}
+            selectionSeq={selectionSeq}
+            selectionDir={selectionDir}
+            selectionMode={selectionMode}
+            isZoomed={isZoomed}
+            onSelectProject={onSelectProject}
+            onPeekProject={onPeekProject}
+            onUnlockCarousel={onUnlockCarousel}
+            onGoToInspect={handleGoToInspect}
+          />
 
-            return (
-              <div
-                key={project.id}
-                ref={(el) => {
-                  rowRefs.current[idx] = el
-                }}
-                className={`px-2 py-7 transition-colors duration-300 sm:px-6 ${
-                  isOpen
-                    ? 'bg-[var(--bg-surface)]/45'
-                    : 'hover:bg-[var(--bg-surface)]/30'
-                }`}
-              >
-                <div className="flex items-start justify-between gap-3 sm:items-center sm:gap-4">
-                  <button
-                    type="button"
-                    onClick={() => onToggleExpand(isOpen ? null : project.id)}
-                    className="group flex min-h-[44px] min-w-0 flex-1 cursor-pointer flex-col justify-center gap-1.5 text-left"
-                  >
-                    <span className="font-display text-[1.618rem] font-bold leading-none tracking-wide text-[var(--ink-primary)] transition-transform duration-200 group-hover:translate-x-1 sm:text-[2.15rem]">
-                      {project.title}
-                    </span>
-                    <span className="font-mono text-[11px] tracking-[0.1em] text-[var(--ink-muted)] sm:hidden">
-                      {project.stack.join(' / ')}
-                    </span>
-                  </button>
+          {/* Full-width project name tabs — 30% cursor crossing threshold + wrap-around 3-color sweep */}
+          <div
+            role="tablist"
+            aria-label="Select project"
+            data-project-keep-lock="true"
+            onPointerMove={handleBarPointerMove}
+            className="relative mt-6 grid h-11 w-full grid-cols-3 overflow-hidden rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)]"
+          >
+            <div
+              ref={layer1Ref}
+              aria-hidden="true"
+              style={{ width: `${indicatorWidthPct}%` }}
+              className="pointer-events-none absolute top-0 bottom-0 left-0 z-10 bg-[#E11D48]"
+            />
 
-                  <div className="flex shrink-0 items-center gap-4 sm:gap-5">
-                    <p className="hidden font-mono text-[11px] tracking-[0.12em] text-[var(--ink-muted)] sm:block">
-                      {project.stack.join(' / ')}
-                    </p>
+            <div
+              ref={layer2Ref}
+              aria-hidden="true"
+              style={{ width: `${indicatorWidthPct}%` }}
+              className="pointer-events-none absolute top-0 bottom-0 left-0 z-20 bg-[#FACC15]"
+            />
 
-                    <button
-                      type="button"
-                      onClick={() => onToggleExpand(isOpen ? null : project.id)}
-                      className="inline-flex h-11 w-[98px] cursor-pointer items-center justify-center gap-1.5 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] font-mono text-[11px] tracking-[0.14em] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)]"
-                      aria-expanded={isOpen}
-                    >
-                      <span>{isOpen ? 'CLOSE' : 'INSPECT'}</span>
-                      {isOpen ? (
-                        <Minus className="h-3.5 w-3.5 text-[var(--crimson)]" />
-                      ) : (
-                        <Plus className="h-3.5 w-3.5 text-[var(--signal-yellow)]" />
-                      )}
-                    </button>
-                  </div>
-                </div>
+            <div
+              ref={layer3Ref}
+              aria-hidden="true"
+              style={{ width: `${indicatorWidthPct}%` }}
+              className="pointer-events-none absolute top-0 bottom-0 left-0 z-30 bg-[var(--crimson)]"
+            >
+              <span className="absolute right-0 bottom-0 left-0 h-[2px] bg-[#FACC15]" />
+            </div>
 
-                <div
-                  className="grid transition-[grid-template-rows,opacity] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                  style={{
-                    gridTemplateRows: isOpen ? '1fr' : '0fr',
-                    opacity: isOpen ? 1 : 0,
+            {PROJECTS.map((project, idx) => {
+              const isSelected = idx === activeIdx
+              return (
+                <button
+                  key={project.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onKeyDown={(e) => {
+                    if (e.key === 'ArrowLeft') {
+                      e.preventDefault()
+                      const prevIdx = (idx - 1 + PROJECTS.length) % PROJECTS.length
+                      onSelectProject?.(PROJECTS[prevIdx].id, -1, 'spin', true)
+                    } else if (e.key === 'ArrowRight') {
+                      e.preventDefault()
+                      const nextIdx = (idx + 1) % PROJECTS.length
+                      onSelectProject?.(PROJECTS[nextIdx].id, 1, 'spin', true)
+                    }
                   }}
-                  aria-hidden={!isOpen}
+                  onClick={() => {
+                    const dir =
+                      activeIdx === PROJECTS.length - 1 && idx === 0
+                        ? 1
+                        : activeIdx === 0 && idx === PROJECTS.length - 1
+                          ? -1
+                          : idx >= activeIdx
+                            ? 1
+                            : -1
+                    onSelectProject?.(project.id, dir, 'spin', true)
+                  }}
+                  onDoubleClick={(e) => {
+                    e.preventDefault()
+                    onUnlockCarousel?.()
+                  }}
+                  className={`relative z-40 flex h-11 min-w-0 cursor-pointer items-center justify-center px-1.5 font-mono text-[11px] font-semibold tracking-[0.06em] transition-colors duration-300 sm:px-4 sm:text-xs sm:tracking-[0.14em] ${
+                    isSelected
+                      ? 'text-[#F5F5F2]'
+                      : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
+                  }`}
                 >
-                  <div className="overflow-hidden">
-                    <div className="mt-6 grid items-start gap-6 border-t border-[var(--hairline)] pt-6 lg:grid-cols-[1fr_1.618fr_auto] lg:gap-7">
-                      <div className="overflow-hidden rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-canvas)]">
-                        <div className="flex items-center justify-between border-b border-[var(--hairline)] bg-[var(--bg-surface)] px-3 py-1.5">
-                          <span className="truncate font-mono text-[11px] tracking-[0.08em] text-[var(--ink-muted)]">
-                            {previewHost}
-                          </span>
-                        </div>
-                        <div className="aspect-video w-full bg-[var(--bg-surface)]">
-                          <VelocityMedia
-                            src={project.image}
-                            alt={project.title}
-                            width={project.imageWidth}
-                            height={project.imageHeight}
-                          />
-                        </div>
-                      </div>
+                  <span className="truncate">{project.title}</span>
+                </button>
+              )
+            })}
+          </div>
 
-                      <div className="min-w-0">
-                        <div className="font-mono text-xs tracking-[0.1em] text-[var(--ink-muted)]">
-                          {project.subtitle} ({project.year})
-                        </div>
-                        <p className="mt-2.5 text-sm leading-[1.618] text-[var(--ink-primary)]/90 sm:text-base">
-                          {project.summary}
-                        </p>
-                        <ul className="mt-4 list-disc space-y-2 pl-5 text-xs leading-[1.618] sm:text-sm">
-                          {project.highlights.map((item) => (
-                            <li key={item} className="text-[var(--ink-muted)]">
-                              {item}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap lg:flex-col lg:items-end">
-                        {project.liveUrl && (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            tabIndex={isOpen ? undefined : -1}
-                            className="group inline-flex h-11 w-full items-center justify-center gap-2.5 rounded-[2px] bg-[var(--crimson)] px-5 font-mono text-[11px] font-semibold tracking-[0.15em] text-[#F5F5F2] transition-colors hover:bg-[#BE123C] sm:w-auto lg:w-[184px] lg:justify-between"
-                          >
-                            <span>LIVE DEMO</span>
-                            <ArrowUpRight className="h-3.5 w-3.5 text-[#FACC15] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                          </a>
-                        )}
-
-                        {project.caseStudy && (
-                          <button
-                            type="button"
-                            tabIndex={isOpen ? undefined : -1}
-                            onClick={() => onOpenCaseStudy(project)}
-                            className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-5 font-mono text-[11px] font-semibold tracking-[0.15em] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)] hover:bg-[var(--bg-surface-hover)] sm:w-auto lg:w-[184px] lg:justify-between"
-                          >
-                            <span>CASE STUDY</span>
-                            <FileText className="h-3.5 w-3.5 text-[var(--signal-yellow)]" />
-                          </button>
-                        )}
-
-                        {project.frontendRepoUrl && (
-                          <a
-                            href={project.frontendRepoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            tabIndex={isOpen ? undefined : -1}
-                            className="group inline-flex h-11 w-full items-center justify-center gap-2.5 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-5 font-mono text-[11px] font-semibold tracking-[0.15em] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)] hover:bg-[var(--bg-surface-hover)] sm:w-auto lg:w-[184px] lg:justify-between"
-                          >
-                            <span>FRONTEND REPO</span>
-                            <ArrowUpRight
-                              className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                              style={{ color: accentColor }}
-                            />
-                          </a>
-                        )}
-
-                        {project.backendRepoUrl && (
-                          <a
-                            href={project.backendRepoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            tabIndex={isOpen ? undefined : -1}
-                            className="group inline-flex h-11 w-full items-center justify-center gap-2.5 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-5 font-mono text-[11px] font-semibold tracking-[0.15em] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)] hover:bg-[var(--bg-surface-hover)] sm:w-auto lg:w-[184px] lg:justify-between"
-                          >
-                            <span>BACKEND REPO</span>
-                            <ArrowUpRight
-                              className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                              style={{ color: accentColor }}
-                            />
-                          </a>
-                        )}
-
-                        {project.repoUrl && (
-                          <a
-                            href={project.repoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            tabIndex={isOpen ? undefined : -1}
-                            className="group inline-flex h-11 w-full items-center justify-center gap-2.5 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-5 font-mono text-[11px] font-semibold tracking-[0.15em] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)] hover:bg-[var(--bg-surface-hover)] sm:w-auto lg:w-[184px] lg:justify-between"
-                          >
-                            <span>VIEW ON GITHUB</span>
-                            <ArrowUpRight
-                              className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                              style={{ color: accentColor }}
-                            />
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </div>
+          {/* Info strip below — slower smooth directional movement only */}
+          <div
+            id="project-inspect-bar"
+            className="mt-7 overflow-hidden border-t border-[var(--hairline)] pt-7"
+          >
+            <div
+              ref={infoPanelRef}
+              className="flex flex-col justify-between gap-5 md:flex-row md:items-center"
+            >
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <h3 className="font-display text-2xl font-bold tracking-wide text-[var(--ink-primary)] sm:text-3xl">
+                    {activeProject.title}
+                  </h3>
+                  <span className="font-mono text-xs text-[var(--ink-muted)]">
+                    {activeProject.subtitle} ({activeProject.year})
+                  </span>
                 </div>
+                <p className="mt-2 max-w-2xl text-sm leading-[1.618] text-[var(--ink-muted)]">
+                  {activeProject.summary}
+                </p>
+                <p className="mt-2.5 font-mono text-[11px] tracking-[0.12em] text-[var(--ink-muted)]">
+                  {activeProject.stack.join(' / ')}
+                </p>
               </div>
-            )
-          })}
+
+              <div className="flex w-full shrink-0 flex-col gap-2.5 sm:w-auto sm:flex-row">
+                <button
+                  type="button"
+                  onClick={() => onOpenProjectModal(activeProject, 'overview')}
+                  className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-5 font-mono text-[11px] font-semibold tracking-[0.15em] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)] hover:bg-[var(--bg-surface-hover)]"
+                >
+                  <Layers className="h-3.5 w-3.5 text-[var(--signal-yellow)]" />
+                  <span>INSPECT SUBSECTIONS</span>
+                </button>
+
+                {activeProject.liveUrl && (
+                  <a
+                    href={activeProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex h-11 items-center justify-center gap-2 rounded-[2px] bg-[var(--crimson)] px-5 font-mono text-[11px] font-semibold tracking-[0.15em] text-[#F5F5F2] transition-colors hover:bg-[#BE123C]"
+                  >
+                    <span>LIVE DEMO</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#FACC15] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

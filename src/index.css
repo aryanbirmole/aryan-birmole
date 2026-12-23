@@ -15,6 +15,10 @@
   --signal-yellow: #facc15;
   --scroll-track: #0e0e10;
   --scroll-thumb: #2b2d36;
+  --slide-shadow-front: 0 28px 56px -14px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(245, 245, 242, 0.14);
+  --slide-shadow-rear: 0 14px 28px -10px rgba(0, 0, 0, 0.45);
+  --slide-specular: rgba(255, 255, 255, 0.22);
+  --slide-glaze: rgba(255, 255, 255, 0.05);
 }
 
 [data-theme="light"] {
@@ -31,6 +35,10 @@
   --signal-yellow: #92400e;
   --scroll-track: #f3f3f5;
   --scroll-thumb: #bfc2cc;
+  --slide-shadow-front: 0 26px 50px -14px rgba(17, 18, 22, 0.22), 0 6px 16px -6px rgba(17, 18, 22, 0.12);
+  --slide-shadow-rear: 0 12px 24px -10px rgba(17, 18, 22, 0.12);
+  --slide-specular: rgba(255, 255, 255, 0.85);
+  --slide-glaze: rgba(255, 255, 255, 0.16);
 }
 
 @layer base {
