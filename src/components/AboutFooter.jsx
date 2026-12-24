@@ -67,7 +67,7 @@ export default function AboutFooter({ onScrollTo }) {
                   type="button"
                   data-cursor="copy"
                   onClick={handleCopyEmail}
-                  className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] px-4 font-mono text-[11px] tracking-[0.14em] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)]"
+                  className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] px-4 font-mono text-[11px] tracking-[0.14em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] active:scale-[0.97]"
                   title="Copy email address"
                 >
                   {copyFeedback?.status === 'success' ? (
@@ -104,7 +104,7 @@ export default function AboutFooter({ onScrollTo }) {
                 href={PROFILE.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-1.5 transition-colors hover:text-[var(--ink-primary)]"
+                className="inline-flex min-h-[44px] items-center gap-1.5 transition duration-150 hover:text-[var(--ink-primary)] active:scale-[0.97]"
               >
                 <span>GITHUB</span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-[var(--crimson)]" />
@@ -113,7 +113,7 @@ export default function AboutFooter({ onScrollTo }) {
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-1.5 transition-colors hover:text-[var(--ink-primary)]"
+                className="inline-flex min-h-[44px] items-center gap-1.5 transition duration-150 hover:text-[var(--ink-primary)] active:scale-[0.97]"
               >
                 <span>LINKEDIN</span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-[var(--signal-yellow)]" />
@@ -138,7 +138,7 @@ export default function AboutFooter({ onScrollTo }) {
                   window.scrollTo({ top: 0, behavior: 'smooth' })
                 }
               }}
-              className="inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] px-3.5 font-mono text-[11px] tracking-[0.14em] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)]"
+              className="inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] px-3.5 font-mono text-[11px] tracking-[0.14em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] active:scale-[0.97]"
               aria-label="Scroll back to top"
             >
               <span>TOP</span>

@@ -266,7 +266,7 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
           ref={skipBtnRef}
           type="button"
           onClick={handleSkipIntro}
-          className="fixed z-30 inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[2px] border border-white/25 bg-[#121316]/95 px-3.5 py-1 font-mono text-[11px] font-semibold tracking-[0.18em] text-[#F5F5F2] shadow-lg backdrop-blur-xs transition-colors hover:border-[#FACC15] hover:text-[#FACC15] sm:min-h-[36px] sm:px-3 [bottom:max(1.5rem,env(safe-area-inset-bottom))] [right:max(1.5rem,env(safe-area-inset-right))] sm:[bottom:max(2.5rem,env(safe-area-inset-bottom))] sm:[right:max(2.5rem,env(safe-area-inset-right))]"
+          className="fixed z-30 inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[2px] border border-white/25 bg-[#121316]/95 px-3.5 py-1 font-mono text-[11px] font-semibold tracking-[0.18em] text-[#F5F5F2] shadow-lg backdrop-blur-xs transition duration-150 hover:border-[#FACC15] hover:text-[#FACC15] active:scale-[0.96] sm:px-3.5 [bottom:max(1.5rem,env(safe-area-inset-bottom))] [right:max(1.5rem,env(safe-area-inset-right))] sm:[bottom:max(2.5rem,env(safe-area-inset-bottom))] sm:[right:max(2.5rem,env(safe-area-inset-right))]"
           aria-label="Skip opening sequence"
         >
           <span>SKIP</span>
@@ -317,7 +317,7 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
                   e.preventDefault()
                   onScrollTo('#work')
                 }}
-                className="inline-flex h-11 items-center justify-center rounded-[2px] bg-[#E11D48] px-6 font-mono text-[11px] font-semibold tracking-[0.15em] text-[#F5F5F2] transition-colors hover:bg-[#BE123C]"
+                className="inline-flex h-11 items-center justify-center rounded-[2px] bg-[#E11D48] px-6 font-mono text-[11px] font-semibold tracking-[0.15em] text-[#F5F5F2] transition duration-150 hover:bg-[#BE123C] active:scale-[0.98]"
               >
                 PROJECT INDEX
               </a>
@@ -328,7 +328,7 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
                   e.preventDefault()
                   onScrollTo('#contact')
                 }}
-                className="inline-flex h-11 items-center justify-center rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-6 font-mono text-[11px] font-semibold tracking-[0.15em] text-[var(--ink-primary)] transition-colors hover:border-[#E11D48] hover:bg-[var(--bg-surface-hover)]"
+                className="inline-flex h-11 items-center justify-center rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-6 font-mono text-[11px] font-semibold tracking-[0.15em] text-[var(--ink-primary)] transition duration-150 hover:border-[#E11D48] hover:bg-[var(--bg-surface-hover)] active:scale-[0.98]"
               >
                 CONTACT
               </a>

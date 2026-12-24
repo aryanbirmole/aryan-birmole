@@ -223,7 +223,7 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
                 type="button"
                 data-cursor="inspect"
                 onClick={handleClose}
-                className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)]"
+                className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] active:scale-[0.95]"
                 aria-label="Close project details"
               >
                 <X className="h-4 w-4" />
@@ -245,7 +245,7 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
                     data-cursor="inspect"
                     aria-selected={selected}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-[2px] border px-3.5 font-mono text-[11px] font-semibold tracking-[0.14em] transition-colors ${
+                    className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-[2px] border px-3.5 font-mono text-[11px] font-semibold tracking-[0.14em] transition duration-150 active:scale-[0.97] ${
                       selected
                         ? 'border-[var(--crimson)] bg-[var(--bg-surface)] text-[var(--ink-primary)]'
                         : 'border-transparent bg-transparent text-[var(--ink-muted)] hover:border-[var(--hairline)] hover:text-[var(--ink-primary)]'
@@ -363,7 +363,7 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex h-11 w-full items-center justify-between gap-2 rounded-[2px] bg-[var(--crimson)] px-4 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#F5F5F2] transition-colors hover:bg-[#BE123C] sm:w-auto sm:justify-center"
+                    className="group inline-flex h-11 w-full items-center justify-between gap-2 rounded-[2px] bg-[var(--crimson)] px-4 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#F5F5F2] transition duration-150 hover:bg-[#BE123C] active:scale-[0.98] sm:w-auto sm:justify-center"
                   >
                     <span>LIVE DEMO</span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-[#FACC15] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -374,7 +374,7 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
                     href={project.frontendRepoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex h-11 w-full items-center justify-between gap-2 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-4 font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)] sm:w-auto sm:justify-center"
+                    className="group inline-flex h-11 w-full items-center justify-between gap-2 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-4 font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] active:scale-[0.98] sm:w-auto sm:justify-center"
                   >
                     <span>FRONTEND REPO</span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-[var(--crimson)]" />
@@ -385,7 +385,7 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
                     href={project.backendRepoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex h-11 w-full items-center justify-between gap-2 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-4 font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)] sm:w-auto sm:justify-center"
+                    className="group inline-flex h-11 w-full items-center justify-between gap-2 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-4 font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] active:scale-[0.98] sm:w-auto sm:justify-center"
                   >
                     <span>BACKEND REPO</span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-[var(--signal-yellow)]" />
@@ -396,7 +396,7 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex h-11 w-full items-center justify-between gap-2 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-4 font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)] sm:w-auto sm:justify-center"
+                    className="group inline-flex h-11 w-full items-center justify-between gap-2 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-4 font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] active:scale-[0.98] sm:w-auto sm:justify-center"
                   >
                     <span>VIEW ON GITHUB</span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-[var(--crimson-ink)]" />

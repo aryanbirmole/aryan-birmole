@@ -385,7 +385,7 @@ export default function CommandPalette({
             type="button"
             data-cursor="inspect"
             onClick={() => handleClose()}
-            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] text-[var(--ink-muted)] transition duration-150 hover:border-[var(--crimson)] hover:text-[var(--ink-primary)] active:scale-[0.95]"
             aria-label="Close command palette"
           >
             <X className="h-4 w-4" />
@@ -428,7 +428,7 @@ export default function CommandPalette({
                     data-cursor="search"
                     onMouseEnter={() => setActiveIndex(idx)}
                     onClick={() => executeCommand(cmd)}
-                    className={`flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-4 px-4 py-3 text-left transition-colors ${
+                    className={`flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-4 px-4 py-3 text-left transition duration-150 active:scale-[0.99] ${
                       isSelected
                         ? 'bg-[var(--bg-surface-hover)] text-[var(--ink-primary)]'
                         : 'bg-transparent text-[var(--ink-muted)] hover:bg-[var(--bg-surface)]'

@@ -552,7 +552,7 @@ export default function ProjectTurntable({
                           e.stopPropagation()
                           onGoToInspect?.(project)
                         }}
-                        className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-[2px] bg-[var(--crimson)] px-3.5 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#F5F5F2] transition-colors hover:bg-[#BE123C]"
+                        className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[2px] bg-[var(--crimson)] px-4 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#F5F5F2] transition duration-150 hover:bg-[#BE123C] active:scale-[0.97]"
                       >
                         <Layers className="h-3.5 w-3.5 text-[#FACC15]" />
                         <span>VIEW SUBSECTIONS</span>
