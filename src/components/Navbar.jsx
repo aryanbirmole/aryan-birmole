@@ -67,15 +67,15 @@ export default function Navbar({
         proxy,
         {
           b: 0,
-          duration: 0.38,
-          ease: 'power2.inOut',
+          duration: 0.22,
+          ease: 'power3.out',
           onUpdate: () => {
             layerBottomsRef.current[idx] = proxy.b
             const target = [layerRedRef.current, layerYellowRef.current, layerSurfaceRef.current][idx]
             if (target) target.style.clipPath = `inset(0% 0% ${proxy.b.toFixed(2)}% 0%)`
           },
         },
-        idx * 0.075
+        idx * 0.045
       )
     })
     tl.to(
@@ -83,10 +83,10 @@ export default function Navbar({
       {
         opacity: 1,
         y: 0,
-        duration: 0.28,
+        duration: 0.18,
         ease: 'power2.out',
       },
-      '-=0.18'
+      '-=0.12'
     )
 
     return () => {
@@ -96,13 +96,13 @@ export default function Navbar({
 
   const closeDrawer = (onAfterClose) => {
     setMobileOpen(false)
+    onAfterClose?.()
 
     const layerEls = [layerSurfaceRef.current, layerYellowRef.current, layerRedRef.current]
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     if (!drawerMounted || prefersReduced || layerEls.some((el) => !el)) {
       setDrawerMounted(false)
-      onAfterClose?.()
       return
     }
 
@@ -113,7 +113,6 @@ export default function Navbar({
     const tl = gsap.timeline({
       onComplete: () => {
         setDrawerMounted(false)
-        onAfterClose?.()
       },
     })
     drawerTlRef.current = tl
@@ -121,8 +120,8 @@ export default function Navbar({
     tl.to(linksRowRef.current, {
       opacity: 0,
       y: -4,
-      duration: 0.18,
-      ease: 'sine.inOut',
+      duration: 0.12,
+      ease: 'power2.in',
     })
 
     proxies.forEach((proxy, stepIdx) => {
@@ -132,14 +131,14 @@ export default function Navbar({
         proxy,
         {
           b: 100,
-          duration: 0.34,
-          ease: 'power2.inOut',
+          duration: 0.18,
+          ease: 'power2.in',
           onUpdate: () => {
             layerBottomsRef.current[layerIdx] = proxy.b
             if (targetEl) targetEl.style.clipPath = `inset(0% 0% ${proxy.b.toFixed(2)}% 0%)`
           },
         },
-        0.08 + stepIdx * 0.065
+        0.03 + stepIdx * 0.035
       )
     })
   }
@@ -176,7 +175,7 @@ export default function Navbar({
 
   return (
     <header
-      className={`fixed top-0 right-0 left-0 z-40 border-b border-[var(--hairline)] bg-[var(--bg-canvas)]/92 text-[var(--ink-primary)] backdrop-blur-xs transition-opacity duration-500 ${
+      className={`fixed top-0 right-0 left-0 z-40 border-b border-[var(--hairline)] bg-[var(--bg-canvas)]/92 text-[var(--ink-primary)] backdrop-blur-xs transition-opacity duration-250 ${
         cutReady ? 'opacity-100' : 'pointer-events-none opacity-0'
       }`}
     >

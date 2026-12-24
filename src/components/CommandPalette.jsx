@@ -55,16 +55,16 @@ export default function CommandPalette({
 
       tl.to(dialog, {
         opacity: 0,
-        y: -8,
+        y: -6,
         scale: 0.985,
-        duration: 0.2,
-        ease: 'power2.inOut',
+        duration: 0.14,
+        ease: 'power2.in',
       }).to(
         backdrop,
         {
           opacity: 0,
-          duration: 0.2,
-          ease: 'power2.inOut',
+          duration: 0.14,
+          ease: 'power2.in',
         },
         '<'
       )
@@ -282,15 +282,15 @@ export default function CommandPalette({
       tl.fromTo(
         backdropRef.current,
         { opacity: 0 },
-        { opacity: 1, duration: 0.22, ease: 'power2.out' }
+        { opacity: 1, duration: 0.18, ease: 'power2.out' }
       ).fromTo(
         dialogRef.current,
-        { opacity: 0, y: -10, scale: 0.98 },
+        { opacity: 0, y: -8, scale: 0.98 },
         {
           opacity: 1,
           y: 0,
           scale: 1,
-          duration: 0.26,
+          duration: 0.2,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
         },

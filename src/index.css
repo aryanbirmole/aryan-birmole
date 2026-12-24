@@ -135,14 +135,19 @@
   box-shadow: none;
 }
 
+.tactical-reticle-bracket {
+  width: 36px;
+  height: 36px;
+}
+
 .reticle-corner {
   position: absolute;
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   border-color: var(--ink-primary);
   border-style: solid;
   border-width: 0;
-  transition: width 180ms ease, height 180ms ease, border-color 150ms ease, opacity 150ms ease;
+  transition: border-color 140ms ease, opacity 140ms ease;
 }
 
 .reticle-tl {
@@ -175,8 +180,6 @@
 
 .tactical-reticle-bracket[data-mode="button"] .reticle-corner,
 .tactical-reticle-bracket[data-mode="search-zone"] .reticle-corner {
-  width: 10px;
-  height: 10px;
   border-color: var(--cursor-yellow);
 }
 
@@ -359,28 +362,22 @@
 
 @keyframes click-ring-flip {
   0% {
-    width: 22px;
-    height: 22px;
     opacity: 1;
-    transform: rotate(0deg);
+    transform: rotate(0deg) scale(1);
   }
   100% {
-    width: 68px;
-    height: 68px;
     opacity: 0;
-    transform: rotate(180deg);
+    transform: rotate(180deg) scale(3.1);
   }
 }
 
 @keyframes click-ring-expand {
   0% {
-    width: 20px;
-    height: 20px;
     opacity: 1;
+    transform: scale(0.9);
   }
   100% {
-    width: 64px;
-    height: 64px;
     opacity: 0;
+    transform: scale(3.1);
   }
 }

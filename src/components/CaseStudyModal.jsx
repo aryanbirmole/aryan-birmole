@@ -68,16 +68,16 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
     tl.to(clipProxy, {
       inset: 8,
       opacity: 0,
-      y: 14,
-      duration: 0.28,
-      ease: 'power2.inOut',
+      y: 12,
+      duration: 0.18,
+      ease: 'power2.in',
       onUpdate: apply,
     }).to(
       backdrop,
       {
         opacity: 0,
-        duration: 0.26,
-        ease: 'power2.inOut',
+        duration: 0.16,
+        ease: 'power2.in',
       },
       '<'
     )
@@ -136,14 +136,14 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
       tl.fromTo(
         backdropRef.current,
         { opacity: 0 },
-        { opacity: 1, duration: 0.28, ease: 'power2.out' }
+        { opacity: 1, duration: 0.2, ease: 'power2.out' }
       ).to(
         clipProxy,
         {
           inset: 0,
           opacity: 1,
           y: 0,
-          duration: 0.42,
+          duration: 0.26,
           ease: 'power3.out',
           onUpdate: apply,
           onComplete: () => {

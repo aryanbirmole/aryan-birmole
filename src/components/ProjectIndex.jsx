@@ -126,15 +126,15 @@ export default function ProjectIndex({
             layer,
             {
               xPercent: exitX,
-              duration: 0.18,
-              ease: 'sine.in',
+              duration: 0.14,
+              ease: 'power2.in',
             },
-            idx * 0.05
+            idx * 0.03
           )
             .set(layer, { xPercent: enterX })
             .to(layer, {
               xPercent: targetX,
-              duration: 0.38,
+              duration: 0.28,
               ease: 'power3.out',
             })
         })
@@ -144,11 +144,11 @@ export default function ProjectIndex({
             layer,
             {
               xPercent: targetX,
-              duration: 0.36 + idx * 0.11,
+              duration: 0.26 + idx * 0.06,
               ease: 'power3.out',
               overwrite: 'auto',
             },
-            idx * 0.035
+            idx * 0.025
           )
         })
       }
@@ -157,11 +157,11 @@ export default function ProjectIndex({
     if ((idxChanged || seqChanged) && infoPanelRef.current) {
       gsap.fromTo(
         infoPanelRef.current,
-        { x: selectionDir * 28, opacity: 0 },
+        { x: selectionDir * 20, opacity: 0 },
         {
           x: 0,
           opacity: 1,
-          duration: 0.92,
+          duration: 0.28,
           ease: 'power3.out',
           overwrite: true,
           clearProps: 'transform,opacity',
@@ -212,7 +212,7 @@ export default function ProjectIndex({
 
       inspectTimerRef.current = setTimeout(() => {
         onOpenProjectModal?.(project, 'overview')
-      }, 360)
+      }, 200)
     },
     [onOpenProjectModal, onScrollTo]
   )

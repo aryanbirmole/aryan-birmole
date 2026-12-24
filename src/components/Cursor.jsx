@@ -97,11 +97,9 @@ export default function Cursor() {
       category: 'default',
       isInteractive: false,
       searchLocked: false,
-      width: 28,
-      height: 28,
+      scale: 0.78,
       rotation: 45,
-      targetW: 28,
-      targetH: 28,
+      targetScale: 0.78,
       targetRot: 45,
       rafId: 0,
     }
@@ -111,19 +109,16 @@ export default function Cursor() {
       if (coreRef.current) coreRef.current.dataset.mode = effectiveMode
 
       if (effectiveMode === 'text') {
-        state.targetW = 8
-        state.targetH = 22
+        state.targetScale = 0.62
         state.targetRot = 0
       } else if (
         effectiveMode === 'button' ||
         effectiveMode === 'search-zone'
       ) {
-        state.targetW = 36
-        state.targetH = 36
+        state.targetScale = 1
         state.targetRot = 0
       } else {
-        state.targetW = 28
-        state.targetH = 28
+        state.targetScale = 0.78
         state.targetRot = 45
       }
     }
@@ -258,12 +253,10 @@ export default function Cursor() {
       state.lagY += (state.mouseY - state.lagY) * lerp
 
       const pressMul = state.pressed ? 0.84 : 1
-      const goalW = state.targetW * pressMul
-      const goalH = state.targetH * pressMul
-      state.width += (goalW - state.width) * 0.28
-      state.height += (goalH - state.height) * 0.28
+      const goalScale = state.targetScale * pressMul
+      state.scale += (goalScale - state.scale) * 0.3
 
-      state.rotation += (state.targetRot - state.rotation) * 0.25
+      state.rotation += (state.targetRot - state.rotation) * 0.28
 
       if (coreRef.current) {
         const coreScale = state.pressed ? 0.78 : 1
@@ -272,9 +265,7 @@ export default function Cursor() {
       }
 
       if (bracketRef.current) {
-        bracketRef.current.style.width = `${state.width.toFixed(2)}px`
-        bracketRef.current.style.height = `${state.height.toFixed(2)}px`
-        bracketRef.current.style.transform = `translate3d(${state.lagX.toFixed(2)}px, ${state.lagY.toFixed(2)}px, 0) translate(-50%, -50%) rotate(${state.rotation.toFixed(2)}deg)`
+        bracketRef.current.style.transform = `translate3d(${state.lagX.toFixed(2)}px, ${state.lagY.toFixed(2)}px, 0) translate(-50%, -50%) rotate(${state.rotation.toFixed(2)}deg) scale(${state.scale.toFixed(4)})`
       }
 
       if (burstRef.current) {

@@ -227,7 +227,7 @@ export default function ProjectTurntable({
           Math.abs(relDeg) < 18
 
         const targetZoom = shouldZoom ? 1 : 0
-        const zoomEase = prefersReduced ? 1 : 1 - Math.exp(-6.5 * dt)
+        const zoomEase = prefersReduced ? 1 : 1 - Math.exp(-9 * dt)
         s.zoomProgress[i] += (targetZoom - s.zoomProgress[i]) * zoomEase
         const zp = s.zoomProgress[i]
 
