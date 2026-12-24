@@ -251,15 +251,12 @@ export default function CommandPalette({
   )
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    if (!q) return commands
-    return commands.filter(
-      (c) =>
-        c.label.toLowerCase().includes(q) ||
-        c.hint.toLowerCase().includes(q) ||
-        c.group.toLowerCase().includes(q) ||
-        (c.keywords && c.keywords.toLowerCase().includes(q))
-    )
+    const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
+    if (!tokens.length) return commands
+    return commands.filter((c) => {
+      const haystack = `${c.label} ${c.hint} ${c.group} ${c.keywords || ''}`.toLowerCase()
+      return tokens.every((token) => haystack.includes(token))
+    })
   }, [commands, query])
 
   useEffect(() => {

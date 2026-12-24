@@ -61,7 +61,8 @@ export default function Navbar({
     const tl = gsap.timeline()
     drawerTlRef.current = tl
 
-    tl.set(linksRowRef.current, { opacity: 0, y: -6 })
+    const linkChildren = linksRowRef.current ? Array.from(linksRowRef.current.children) : []
+    tl.set(linkChildren, { opacity: 0, y: -4 })
     proxies.forEach((proxy, idx) => {
       tl.to(
         proxy,
@@ -79,12 +80,14 @@ export default function Navbar({
       )
     })
     tl.to(
-      linksRowRef.current,
+      linkChildren,
       {
         opacity: 1,
         y: 0,
-        duration: 0.18,
+        duration: 0.16,
+        stagger: 0.018,
         ease: 'power2.out',
+        clearProps: 'transform,opacity',
       },
       '-=0.12'
     )

@@ -12,6 +12,7 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
   const panelRef = useRef(null)
   const contentRef = useRef(null)
   const closeBtnRef = useRef(null)
+  const tabRefs = useRef([])
   const previousFocusRef = useRef(null)
   const isClosingRef = useRef(false)
   const activeTlRef = useRef(null)
@@ -235,15 +236,38 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
               aria-label="Project subsections"
               className="flex flex-wrap gap-1.5 border-t border-[var(--hairline)] px-5 py-2.5 sm:px-7"
             >
-              {tabs.map((tab) => {
+              {tabs.map((tab, tabIdx) => {
                 const selected = activeTab === tab.id
                 return (
                   <button
                     key={tab.id}
+                    ref={(el) => {
+                      tabRefs.current[tabIdx] = el
+                    }}
                     role="tab"
+                    id={`case-tab-${tab.id}`}
+                    aria-controls={`case-panel-${tab.id}`}
                     type="button"
                     data-cursor="inspect"
                     aria-selected={selected}
+                    tabIndex={selected ? 0 : -1}
+                    onKeyDown={(e) => {
+                      let nextIdx = -1
+                      if (e.key === 'ArrowRight') {
+                        nextIdx = (tabIdx + 1) % tabs.length
+                      } else if (e.key === 'ArrowLeft') {
+                        nextIdx = (tabIdx - 1 + tabs.length) % tabs.length
+                      } else if (e.key === 'Home') {
+                        nextIdx = 0
+                      } else if (e.key === 'End') {
+                        nextIdx = tabs.length - 1
+                      }
+                      if (nextIdx !== -1) {
+                        e.preventDefault()
+                        setActiveTab(tabs[nextIdx].id)
+                        tabRefs.current[nextIdx]?.focus()
+                      }
+                    }}
                     onClick={() => setActiveTab(tab.id)}
                     className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-[2px] border px-3.5 font-mono text-[11px] font-semibold tracking-[0.14em] transition duration-150 active:scale-[0.97] ${
                       selected
@@ -269,7 +293,13 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
             </div>
 
             {activeTab === 'overview' && (
-              <div className="space-y-6">
+              <div
+                key="overview"
+                role="tabpanel"
+                id="case-panel-overview"
+                aria-labelledby="case-tab-overview"
+                className="tab-panel-enter space-y-6"
+              >
                 <div className="overflow-hidden rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)]">
                   <div className="aspect-video w-full">
                     <VelocityMedia
@@ -293,7 +323,13 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
             )}
 
             {activeTab === 'highlights' && (
-              <div>
+              <div
+                key="highlights"
+                role="tabpanel"
+                id="case-panel-highlights"
+                aria-labelledby="case-tab-highlights"
+                className="tab-panel-enter"
+              >
                 <h3 className="font-mono text-xs font-semibold tracking-[0.16em] text-[var(--signal-yellow)]">
                   KEY HIGHLIGHTS
                 </h3>
@@ -306,7 +342,13 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
             )}
 
             {activeTab === 'architecture' && caseStudy && (
-              <div>
+              <div
+                key="architecture"
+                role="tabpanel"
+                id="case-panel-architecture"
+                aria-labelledby="case-tab-architecture"
+                className="tab-panel-enter"
+              >
                 <h3 className="font-mono text-xs font-semibold tracking-[0.16em] text-[var(--signal-yellow)]">
                   SYSTEM ARCHITECTURE
                 </h3>
@@ -329,7 +371,13 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
             )}
 
             {activeTab === 'modules' && caseStudy && (
-              <div className="grid gap-8 lg:grid-cols-[1.618fr_1fr]">
+              <div
+                key="modules"
+                role="tabpanel"
+                id="case-panel-modules"
+                aria-labelledby="case-tab-modules"
+                className="tab-panel-enter grid gap-8 lg:grid-cols-[1.618fr_1fr]"
+              >
                 <div>
                   <h3 className="font-mono text-xs font-semibold tracking-[0.16em] text-[var(--crimson-ink)]">
                     SHIPPED MODULES
