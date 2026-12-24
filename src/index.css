@@ -13,6 +13,7 @@
   --crimson: #e11d48;
   --crimson-ink: #f43f5e;
   --signal-yellow: #facc15;
+  --cursor-yellow: #facc15;
   --scroll-track: #0e0e10;
   --scroll-thumb: #2b2d36;
   --slide-shadow-front: 0 28px 56px -14px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(245, 245, 242, 0.14);
@@ -33,6 +34,7 @@
   --crimson: #e11d48;
   --crimson-ink: #be123c;
   --signal-yellow: #92400e;
+  --cursor-yellow: #facc15;
   --scroll-track: #f3f3f5;
   --scroll-thumb: #bfc2cc;
   --slide-shadow-front: 0 26px 50px -14px rgba(17, 18, 22, 0.22), 0 6px 16px -6px rgba(17, 18, 22, 0.12);
@@ -102,4 +104,283 @@
   background-image: radial-gradient(circle, var(--dot-matrix) 1px, transparent 1px);
   background-size: 28px 28px;
   background-position: center top;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.has-tactical-cursor,
+  html.has-tactical-cursor * {
+    cursor: none !important;
+  }
+}
+
+.tactical-reticle-core {
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background-color: var(--crimson);
+  box-shadow: 0 0 0 1px var(--bg-canvas);
+  transition: background-color 150ms ease, width 150ms ease, height 150ms ease;
+}
+
+.tactical-reticle-core[data-mode="button"],
+.tactical-reticle-core[data-mode="search-zone"] {
+  background-color: var(--cursor-yellow);
+}
+
+.tactical-reticle-core[data-mode="text"] {
+  width: 2px;
+  height: 20px;
+  border-radius: 0;
+  background-color: var(--crimson);
+  box-shadow: none;
+}
+
+.reticle-corner {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: var(--ink-primary);
+  border-style: solid;
+  border-width: 0;
+  transition: width 180ms ease, height 180ms ease, border-color 150ms ease, opacity 150ms ease;
+}
+
+.reticle-tl {
+  top: 0;
+  left: 0;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.reticle-tr {
+  top: 0;
+  right: 0;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+.reticle-bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+
+.reticle-br {
+  right: 0;
+  bottom: 0;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+}
+
+.tactical-reticle-bracket[data-mode="button"] .reticle-corner,
+.tactical-reticle-bracket[data-mode="search-zone"] .reticle-corner {
+  width: 10px;
+  height: 10px;
+  border-color: var(--cursor-yellow);
+}
+
+.tactical-reticle-bracket[data-bursting="true"] .reticle-corner,
+.tactical-reticle-bracket[data-mode="text"] .reticle-corner {
+  opacity: 0;
+  transition-duration: 70ms;
+}
+
+[data-theme="light"] .tactical-reticle-bracket,
+[data-theme="light"] .tactical-burst-stage {
+  filter: drop-shadow(0 0 1px rgba(17, 18, 22, 0.45));
+}
+
+.reticle-search-sweep {
+  position: absolute;
+  inset: 5px;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  border-top-color: var(--cursor-yellow);
+  border-right-color: var(--crimson);
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.tactical-reticle-bracket[data-mode="search-zone"] .reticle-search-sweep {
+  opacity: 1;
+  animation: reticle-spin 1.1s linear infinite;
+}
+
+.tactical-burst {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tactical-burst-stage {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tactical-svg,
+.tactical-ring {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tactical-svg {
+  width: 30px;
+  height: 30px;
+  color: var(--cursor-yellow);
+}
+
+.tactical-ring {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--cursor-yellow);
+  border-radius: 2px;
+}
+
+.tactical-burst-stage.is-replay .tactical-svg-replay {
+  width: 34px;
+  height: 34px;
+  color: var(--cursor-yellow);
+  animation: click-replay-ccw 640ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tactical-burst-stage.is-external .tactical-svg-external {
+  width: 30px;
+  height: 30px;
+  color: var(--cursor-yellow);
+  animation: click-arrow-ne 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tactical-burst-stage.is-arrow-up .tactical-svg-arrow-up {
+  width: 30px;
+  height: 30px;
+  color: var(--cursor-yellow);
+  animation: click-arrow-up 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tactical-burst-stage.is-search .tactical-svg-search {
+  width: 28px;
+  height: 28px;
+  color: var(--cursor-yellow);
+  animation: click-icon-pop 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tactical-burst-stage.is-copy .tactical-svg-copy {
+  width: 28px;
+  height: 28px;
+  color: #10b981;
+  animation: click-icon-pop 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tactical-burst-stage.is-theme .tactical-ring-theme {
+  border-color: var(--cursor-yellow);
+  border-right-color: var(--crimson);
+  border-bottom-color: var(--crimson);
+  animation: click-ring-flip 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tactical-burst-stage.is-nav .tactical-ring-pulse,
+.tactical-burst-stage.is-inspect .tactical-ring-pulse {
+  border-color: var(--cursor-yellow);
+  animation: click-ring-expand 440ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes reticle-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes click-replay-ccw {
+  0% {
+    opacity: 1;
+    transform: scale(0.72) rotate(0deg);
+  }
+  70% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22) rotate(-360deg);
+  }
+}
+
+@keyframes click-arrow-ne {
+  0% {
+    opacity: 1;
+    transform: translate(-4px, 4px) scale(0.76);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(4px, -4px) scale(1.2);
+  }
+}
+
+@keyframes click-arrow-up {
+  0% {
+    opacity: 1;
+    transform: translateY(5px) scale(0.76);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(0) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-5px) scale(1.2);
+  }
+}
+
+@keyframes click-icon-pop {
+  0% {
+    opacity: 1;
+    transform: scale(0.72);
+  }
+  55% {
+    opacity: 0.95;
+    transform: scale(1.16);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes click-ring-flip {
+  0% {
+    width: 22px;
+    height: 22px;
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+  100% {
+    width: 68px;
+    height: 68px;
+    opacity: 0;
+    transform: rotate(180deg);
+  }
+}
+
+@keyframes click-ring-expand {
+  0% {
+    width: 20px;
+    height: 20px;
+    opacity: 1;
+  }
+  100% {
+    width: 64px;
+    height: 64px;
+    opacity: 0;
+  }
 }

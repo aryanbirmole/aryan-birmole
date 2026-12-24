@@ -364,6 +364,7 @@ export default function CommandPalette({
     >
       <div
         ref={dialogRef}
+        data-cursor="search"
         className="w-full max-w-xl overflow-hidden rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
@@ -382,6 +383,7 @@ export default function CommandPalette({
           />
           <button
             type="button"
+            data-cursor="inspect"
             onClick={() => handleClose()}
             className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
             aria-label="Close command palette"
@@ -423,6 +425,7 @@ export default function CommandPalette({
                       itemRefs.current[idx] = el
                     }}
                     type="button"
+                    data-cursor="search"
                     onMouseEnter={() => setActiveIndex(idx)}
                     onClick={() => executeCommand(cmd)}
                     className={`flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-4 px-4 py-3 text-left transition-colors ${

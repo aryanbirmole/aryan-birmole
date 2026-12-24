@@ -57,6 +57,7 @@ export default function AboutFooter({ onScrollTo }) {
               <div className="mt-3 flex flex-wrap items-center gap-3">
                 <a
                   href={`mailto:${PROFILE.email}`}
+                  data-cursor="copy"
                   className="inline-flex min-h-[44px] items-center break-all text-base font-medium text-[var(--ink-primary)] underline decoration-[var(--hairline-strong)] underline-offset-4 transition-colors hover:decoration-[var(--crimson)] sm:text-lg"
                 >
                   {PROFILE.email}
@@ -64,6 +65,7 @@ export default function AboutFooter({ onScrollTo }) {
 
                 <button
                   type="button"
+                  data-cursor="copy"
                   onClick={handleCopyEmail}
                   className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] px-4 font-mono text-[11px] tracking-[0.14em] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)]"
                   title="Copy email address"
@@ -128,6 +130,7 @@ export default function AboutFooter({ onScrollTo }) {
             <span>{PROFILE.location} (IST)</span>
             <button
               type="button"
+              data-cursor="arrow-up"
               onClick={() => {
                 if (onScrollTo) {
                   onScrollTo(0)

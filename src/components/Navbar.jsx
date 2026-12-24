@@ -205,6 +205,7 @@ export default function Navbar({
         <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
+            data-cursor="search"
             onClick={() => {
               if (drawerMounted) {
                 closeDrawer(onOpenPalette)
@@ -222,6 +223,7 @@ export default function Navbar({
 
           <button
             type="button"
+            data-cursor="theme"
             onClick={onToggleTheme}
             className="hidden h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] px-3 font-mono text-[11px] tracking-[0.14em] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)] hover:bg-[var(--bg-surface-hover)] md:inline-flex md:w-[116px]"
             title="Toggle Charcoal / Quartz theme"
@@ -242,6 +244,7 @@ export default function Navbar({
 
           <button
             type="button"
+            data-cursor="replay"
             onClick={() => {
               if (drawerMounted) {
                 closeDrawer(onReplay)
@@ -310,6 +313,7 @@ export default function Navbar({
               <div className="grid grid-cols-2 gap-2.5 pt-3">
                 <button
                   type="button"
+                  data-cursor="theme"
                   onClick={() => closeDrawer(onToggleTheme)}
                   className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] px-3 font-mono text-[11px] tracking-[0.14em] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)]"
                 >
@@ -328,6 +332,7 @@ export default function Navbar({
 
                 <button
                   type="button"
+                  data-cursor="replay"
                   onClick={() => closeDrawer(onReplay)}
                   className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] px-3 font-mono text-[11px] tracking-[0.14em] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)]"
                 >

@@ -547,6 +547,7 @@ export default function ProjectTurntable({
                       </span>
                       <button
                         type="button"
+                        data-cursor="inspect"
                         onClick={(e) => {
                           e.stopPropagation()
                           onGoToInspect?.(project)

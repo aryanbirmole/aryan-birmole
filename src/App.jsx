@@ -5,6 +5,7 @@ import Lenis from 'lenis'
 import AboutFooter from './components/AboutFooter'
 import CaseStudyModal from './components/CaseStudyModal'
 import CommandPalette from './components/CommandPalette'
+import Cursor from './components/Cursor'
 import ExperienceSection from './components/ExperienceSection'
 import KineticHero from './components/KineticHero'
 import Navbar from './components/Navbar'
@@ -330,6 +331,8 @@ export default function App() {
         hidden={!cutReady || Boolean(modalState || paletteOpen)}
         onScrollTo={scrollToTarget}
       />
+
+      <Cursor />
 
       <div
         ref={blackoutRef}

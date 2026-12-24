@@ -221,6 +221,7 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
               <button
                 ref={closeBtnRef}
                 type="button"
+                data-cursor="inspect"
                 onClick={handleClose}
                 className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)]"
                 aria-label="Close project details"
@@ -241,6 +242,7 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
                     key={tab.id}
                     role="tab"
                     type="button"
+                    data-cursor="inspect"
                     aria-selected={selected}
                     onClick={() => setActiveTab(tab.id)}
                     className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-[2px] border px-3.5 font-mono text-[11px] font-semibold tracking-[0.14em] transition-colors ${

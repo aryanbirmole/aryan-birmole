@@ -356,6 +356,7 @@ export default function ProjectIndex({
               <div className="flex w-full shrink-0 flex-col gap-2.5 sm:w-auto sm:flex-row">
                 <button
                   type="button"
+                  data-cursor="inspect"
                   onClick={() => onOpenProjectModal(activeProject, 'overview')}
                   className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-5 font-mono text-[11px] font-semibold tracking-[0.15em] text-[var(--ink-primary)] transition-colors hover:border-[var(--crimson)] hover:bg-[var(--bg-surface-hover)]"
                 >
