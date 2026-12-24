@@ -476,12 +476,12 @@ export default function ProjectTurntable({
                     className="h-2 w-[3px] shrink-0"
                     style={{ backgroundColor: accentBarColor }}
                   />
-                  <span className="truncate font-mono text-[11px] font-semibold tracking-[0.12em] text-[var(--ink-primary)]">
+                  <span className="truncate font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.12em] text-[var(--ink-primary)]">
                     {project.title}
                   </span>
                 </div>
                 {showMeaningfulZoomInfo && (
-                  <span className="hidden shrink-0 font-mono text-[11px] text-[var(--ink-muted)] sm:inline">
+                  <span className="hidden shrink-0 font-mono text-[length:var(--text-micro)] text-[var(--ink-muted)] sm:inline">
                     {project.role} ({project.year})
                   </span>
                 )}
@@ -489,7 +489,7 @@ export default function ProjectTurntable({
 
               <div className="relative aspect-video w-full overflow-hidden bg-[var(--bg-surface)]">
                 {failedImages[project.id] ? (
-                  <div className="flex h-full w-full items-center justify-center px-3 text-center font-mono text-xs text-[var(--ink-muted)]">
+                  <div className="flex h-full w-full items-center justify-center px-3 text-center font-mono text-[length:var(--text-micro)] text-[var(--ink-muted)]">
                     Preview unavailable for {project.title}
                   </div>
                 ) : (
@@ -535,14 +535,14 @@ export default function ProjectTurntable({
               >
                 <div className="overflow-hidden">
                   <div className="border-t border-[var(--hairline)] bg-[var(--bg-surface)] px-4 py-3 sm:px-5 sm:py-3.5">
-                    <p className="text-xs leading-relaxed text-[var(--ink-primary)]/90 sm:text-sm">
+                    <p className="text-[length:var(--text-body)] leading-relaxed text-[var(--ink-primary)]/90">
                       {project.highlights[0]}
                     </p>
                     <div
                       className="mt-3 flex flex-wrap items-center justify-between gap-2.5"
                       data-stop-stage-drag="true"
                     >
-                      <span className="font-mono text-[11px] text-[var(--ink-muted)]">
+                      <span className="font-mono text-[length:var(--text-micro)] text-[var(--ink-muted)]">
                         {project.stack.slice(0, 4).join(' / ')}
                       </span>
                       <button
@@ -552,7 +552,7 @@ export default function ProjectTurntable({
                           e.stopPropagation()
                           onGoToInspect?.(project)
                         }}
-                        className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[2px] bg-[var(--crimson)] px-4 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#F5F5F2] transition duration-150 hover:bg-[#BE123C] active:scale-[0.97]"
+                        className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[2px] bg-[var(--crimson)] px-4 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.14em] text-[#F5F5F2] transition duration-150 hover:bg-[#BE123C] active:scale-[0.97]"
                       >
                         <Layers className="h-3.5 w-3.5 text-[#FACC15]" />
                         <span>VIEW SUBSECTIONS</span>

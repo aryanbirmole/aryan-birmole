@@ -20,6 +20,10 @@
   --slide-shadow-rear: 0 14px 28px -10px rgba(0, 0, 0, 0.45);
   --slide-specular: rgba(255, 255, 255, 0.22);
   --slide-glaze: rgba(255, 255, 255, 0.05);
+  --text-display: clamp(2.25rem, 10.5vw, 6rem);
+  --text-heading: clamp(1.5rem, 3.2vw, 2.5rem);
+  --text-body: clamp(0.9375rem, 1vw, 1rem);
+  --text-micro: 0.75rem;
 }
 
 [data-theme="light"] {

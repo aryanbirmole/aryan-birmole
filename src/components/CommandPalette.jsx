@@ -376,7 +376,7 @@ export default function CommandPalette({
               setActiveIndex(0)
             }}
             placeholder="Search projects, skills, sections..."
-            className="w-full bg-transparent text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+            className="w-full bg-transparent text-[length:var(--text-body)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
           />
           <button
             type="button"
@@ -393,7 +393,7 @@ export default function CommandPalette({
           <div
             role="status"
             aria-live="polite"
-            className={`border-b border-[var(--hairline)] px-4 py-2 font-mono text-xs ${
+            className={`border-b border-[var(--hairline)] px-4 py-2 font-mono text-[length:var(--text-micro)] ${
               copyFeedback.status === 'success'
                 ? 'bg-[var(--bg-surface)] text-[var(--ink-primary)]'
                 : 'bg-[var(--bg-surface)] text-[var(--crimson-ink)]'
@@ -409,7 +409,7 @@ export default function CommandPalette({
         >
           <div className="divide-y divide-[var(--hairline)]">
             {filtered.length === 0 ? (
-              <p className="px-4 py-8 text-center font-mono text-xs text-[var(--ink-muted)]">
+              <p className="px-4 py-8 text-center font-mono text-[length:var(--text-micro)] text-[var(--ink-muted)]">
                 NO MATCHING COMMANDS
               </p>
             ) : (
@@ -432,15 +432,15 @@ export default function CommandPalette({
                     }`}
                   >
                     <div className="flex min-w-0 flex-col items-start gap-0.5 sm:flex-row sm:items-center sm:gap-2.5 sm:truncate">
-                      <span className="font-mono text-[11px] tracking-[0.14em] text-[var(--crimson-ink)]">
+                      <span className="font-mono text-[length:var(--text-micro)] tracking-[0.14em] text-[var(--crimson-ink)]">
                         {cmd.group}
                       </span>
-                      <span className="text-sm font-medium text-[var(--ink-primary)] sm:truncate">
+                      <span className="text-[length:var(--text-body)] font-medium text-[var(--ink-primary)] sm:truncate">
                         {cmd.label}
                       </span>
                     </div>
 
-                    <div className="flex shrink-0 items-center gap-2 font-mono text-[11px] tracking-wider text-[var(--ink-muted)]">
+                    <div className="flex shrink-0 items-center gap-2 font-mono text-[length:var(--text-micro)] tracking-wider text-[var(--ink-muted)]">
                       <span className="hidden max-w-[160px] truncate sm:inline">{cmd.hint}</span>
                       {isSelected && <CornerDownLeft className="h-3 w-3 text-[var(--signal-yellow)]" />}
                     </div>
@@ -451,7 +451,7 @@ export default function CommandPalette({
           </div>
         </div>
 
-        <div className="flex items-center justify-between border-t border-[var(--hairline)] bg-[var(--bg-surface)] px-4 py-2 font-mono text-[11px] tracking-wider text-[var(--ink-muted)]">
+        <div className="flex items-center justify-between border-t border-[var(--hairline)] bg-[var(--bg-surface)] px-4 py-2 font-mono text-[length:var(--text-micro)] tracking-wider text-[var(--ink-muted)]">
           <span className="sm:hidden">TAP AN ITEM TO OPEN</span>
           <span className="hidden sm:inline">↑↓ NAVIGATE / ↵ SELECT</span>
           <span>ESC CLOSE</span>

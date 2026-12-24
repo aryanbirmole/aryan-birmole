@@ -59,6 +59,9 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
     mask.style.willChange = 'clip-path, transform'
     applyMask()
 
+    let cancelled = false
+    let waitTimer = 0
+
     const ctx = gsap.context(() => {
       gsap.set(leftOuterRef.current, { x: 85, y: 12, opacity: 0.75, force3D: true })
       gsap.set(rightOuterRef.current, { x: -85, y: -12, opacity: 0.75, force3D: true })
@@ -69,6 +72,7 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
       gsap.set(ctaRef.current, { y: 16, opacity: 0, force3D: true })
 
       const tl = gsap.timeline({
+        paused: true,
         onComplete: () => {
           mask.style.clipPath = 'none'
           mask.style.transform = 'none'
@@ -192,14 +196,33 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
       }
     }, wrapper)
 
+    const fontsReady = document.fonts?.ready
+    if (fontsReady && typeof fontsReady.then === 'function') {
+      Promise.race([
+        fontsReady.catch(() => {}),
+        new Promise((resolve) => {
+          waitTimer = setTimeout(resolve, 450)
+        }),
+      ]).then(() => {
+        clearTimeout(waitTimer)
+        if (!cancelled) {
+          introTlRef.current?.play()
+        }
+      })
+    } else {
+      introTlRef.current?.play()
+    }
+
     const onKeyDown = (e) => {
-      if (e.key === 'Escape' && introTlRef.current?.isActive()) {
+      if (e.key === 'Escape' && introTlRef.current) {
         introTlRef.current.progress(1)
       }
     }
     window.addEventListener('keydown', onKeyDown)
 
     return () => {
+      cancelled = true
+      clearTimeout(waitTimer)
       window.removeEventListener('keydown', onKeyDown)
       introTlRef.current = null
       ctx.revert()
@@ -207,7 +230,7 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
   }, [revealKey, onSequenceComplete])
 
   const handleSkipIntro = () => {
-    if (introTlRef.current?.isActive()) {
+    if (introTlRef.current) {
       introTlRef.current.progress(1)
     }
   }
@@ -216,7 +239,7 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
     <section
       id="hero"
       ref={wrapperRef}
-      className="relative h-svh min-h-[620px] w-full overflow-hidden bg-[var(--bg-canvas)] text-[var(--ink-primary)]"
+      className="relative h-svh min-h-[520px] w-full overflow-hidden bg-[var(--bg-canvas)] text-[var(--ink-primary)] sm:min-h-[620px]"
     >
       <div
         aria-hidden="true"
@@ -224,7 +247,7 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
       >
         <div
           ref={topOuterRef}
-          className="flex items-center justify-between font-mono text-[11px] font-semibold tracking-[0.18em]"
+          className="flex items-center justify-between font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.18em]"
         >
           <span>{PROFILE.name} // {CURRENT_YEAR}</span>
           <span>INIT SEQUENCE</span>
@@ -232,19 +255,19 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
 
         <div className="mx-auto grid w-full max-w-6xl grid-cols-12 items-center gap-2 sm:gap-4">
           <div ref={leftOuterRef} className="col-span-4 pr-2 text-right sm:pr-8">
-            <p className="font-display text-lg font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <p className="font-display text-[length:var(--text-body)] font-extrabold tracking-tight text-white sm:text-[length:var(--text-heading)]">
               ENGINEERED
             </p>
-            <p className="mt-1.5 inline-block rounded-[2px] bg-[#121316] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#FACC15]">
+            <p className="mt-1.5 inline-block rounded-[2px] bg-[#121316] px-1.5 py-0.5 font-mono text-[length:var(--text-micro)] font-semibold text-[#FACC15]">
               BUILD
             </p>
           </div>
           <div className="col-span-4" />
           <div ref={rightOuterRef} className="col-span-4 pl-2 sm:pl-8">
-            <p className="font-display text-lg font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <p className="font-display text-[length:var(--text-body)] font-extrabold tracking-tight text-white sm:text-[length:var(--text-heading)]">
               VELOCITY
             </p>
-            <p className="mt-1 font-mono text-[11px] font-semibold text-white">
+            <p className="mt-1 font-mono text-[length:var(--text-micro)] font-semibold text-white">
               PRECISION
             </p>
           </div>
@@ -252,7 +275,7 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
 
         <div
           ref={bottomOuterRef}
-          className="flex flex-col items-start gap-1.5 pr-28 font-mono text-[11px] font-semibold tracking-[0.18em] sm:flex-row sm:items-center sm:gap-3 sm:pr-32"
+          className="flex flex-col items-start gap-1.5 pr-28 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.18em] sm:flex-row sm:items-center sm:gap-3 sm:pr-32"
         >
           <span>{PROFILE.role.toUpperCase()}</span>
           <span className="rounded-[2px] bg-[#121316] px-2 py-0.5 text-[#FACC15]">
@@ -266,7 +289,7 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
           ref={skipBtnRef}
           type="button"
           onClick={handleSkipIntro}
-          className="fixed z-30 inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[2px] border border-white/25 bg-[#121316]/95 px-3.5 py-1 font-mono text-[11px] font-semibold tracking-[0.18em] text-[#F5F5F2] shadow-lg backdrop-blur-xs transition duration-150 hover:border-[#FACC15] hover:text-[#FACC15] active:scale-[0.96] sm:px-3.5 [bottom:max(1.5rem,env(safe-area-inset-bottom))] [right:max(1.5rem,env(safe-area-inset-right))] sm:[bottom:max(2.5rem,env(safe-area-inset-bottom))] sm:[right:max(2.5rem,env(safe-area-inset-right))]"
+          className="fixed z-30 inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[2px] border border-white/25 bg-[#121316]/95 px-3.5 py-1 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.18em] text-[#F5F5F2] shadow-lg backdrop-blur-xs transition duration-150 hover:border-[#FACC15] hover:text-[#FACC15] active:scale-[0.96] sm:px-3.5 [bottom:max(1.5rem,env(safe-area-inset-bottom))] [right:max(1.5rem,env(safe-area-inset-right))] sm:[bottom:max(2.5rem,env(safe-area-inset-bottom))] sm:[right:max(2.5rem,env(safe-area-inset-right))]"
           aria-label="Skip opening sequence"
         >
           <span>SKIP</span>
@@ -292,19 +315,19 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
 
         <div className="relative z-10 mx-auto flex h-full w-full max-w-6xl flex-col justify-between px-5 pt-24 pb-8 sm:px-8 sm:pt-28 sm:pb-16">
           <div ref={summaryRef} className="flex justify-end">
-            <p className="max-w-xs text-xs leading-relaxed text-[var(--ink-primary)]/85 sm:text-sm">
+            <p className="max-w-xs text-[length:var(--text-body)] leading-relaxed text-[var(--ink-primary)]/85">
               {PROFILE.summary}
             </p>
           </div>
 
           <div className="flex flex-col justify-between gap-6 sm:gap-8 lg:flex-row lg:items-end">
             <div ref={headlineRef}>
-              <h1 className="font-display text-[clamp(2.25rem,11vw,6rem)] font-extrabold leading-[0.88] tracking-tight text-[var(--ink-primary)]">
+              <h1 className="font-display text-[length:var(--text-display)] font-extrabold leading-[0.88] tracking-tight text-[var(--ink-primary)]">
                 ENGINEERED FOR
                 <br />
                 VELOCITY <span className="text-[#E11D48]">&amp;</span> PRECISION
               </h1>
-              <p className="mt-4 font-mono text-xs tracking-[0.14em] text-[var(--ink-muted)]">
+              <p className="mt-4 font-mono text-[length:var(--text-micro)] tracking-[0.14em] text-[var(--ink-muted)]">
                 {PROFILE.name} — {PROFILE.role}
               </p>
             </div>
@@ -317,7 +340,7 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
                   e.preventDefault()
                   onScrollTo('#work')
                 }}
-                className="inline-flex h-11 items-center justify-center rounded-[2px] bg-[#E11D48] px-6 font-mono text-[11px] font-semibold tracking-[0.15em] text-[#F5F5F2] transition duration-150 hover:bg-[#BE123C] active:scale-[0.98]"
+                className="inline-flex h-11 items-center justify-center rounded-[2px] bg-[#E11D48] px-6 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.15em] text-[#F5F5F2] transition duration-150 hover:bg-[#BE123C] active:scale-[0.98]"
               >
                 PROJECT INDEX
               </a>
@@ -328,7 +351,7 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
                   e.preventDefault()
                   onScrollTo('#contact')
                 }}
-                className="inline-flex h-11 items-center justify-center rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-6 font-mono text-[11px] font-semibold tracking-[0.15em] text-[var(--ink-primary)] transition duration-150 hover:border-[#E11D48] hover:bg-[var(--bg-surface-hover)] active:scale-[0.98]"
+                className="inline-flex h-11 items-center justify-center rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-6 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.15em] text-[var(--ink-primary)] transition duration-150 hover:border-[#E11D48] hover:bg-[var(--bg-surface-hover)] active:scale-[0.98]"
               >
                 CONTACT
               </a>

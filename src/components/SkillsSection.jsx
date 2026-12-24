@@ -16,13 +16,10 @@ export default function SkillsSection() {
   return (
     <section id="skills" ref={sectionRef} className="bg-transparent">
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--hairline-strong)] pb-6">
-          <h2 className="font-display text-[2.25rem] font-bold leading-none tracking-wide text-[var(--ink-primary)] sm:text-[2.618rem]">
+        <div className="border-b border-[var(--hairline-strong)] pb-6">
+          <h2 className="font-display text-[length:var(--text-heading)] font-bold leading-none tracking-wide text-[var(--ink-primary)]">
             SKILLS &amp; TOOLKIT
           </h2>
-          <span className="font-mono text-xs tracking-[0.12em] text-[var(--ink-muted)]">
-            Full-Stack and Core Web
-          </span>
         </div>
 
         <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-12">
@@ -34,14 +31,14 @@ export default function SkillsSection() {
               }}
               className="min-w-0"
             >
-              <h3 className="border-b border-[var(--hairline-strong)] pb-3 font-mono text-xs font-semibold tracking-[0.16em] text-[var(--ink-primary)]">
+              <h3 className="border-b border-[var(--hairline-strong)] pb-3 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.16em] text-[var(--ink-primary)]">
                 {group.category}
               </h3>
               <ul className="mt-1 divide-y divide-[var(--hairline)]">
                 {group.items.map((skill) => (
                   <li
                     key={skill}
-                    className="py-3 text-sm text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)]"
+                    className="py-3 text-[length:var(--text-body)] text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)]"
                   >
                     {skill}
                   </li>

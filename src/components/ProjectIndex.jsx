@@ -222,13 +222,10 @@ export default function ProjectIndex({
   return (
     <section id="work" ref={sectionRef} className="relative bg-transparent">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--hairline-strong)] pb-6">
-          <h2 className="font-display text-[2.25rem] font-bold leading-none tracking-wide text-[var(--ink-primary)] sm:text-[2.618rem]">
+        <div className="border-b border-[var(--hairline-strong)] pb-6">
+          <h2 className="font-display text-[length:var(--text-heading)] font-bold leading-none tracking-wide text-[var(--ink-primary)]">
             PROJECT INDEX
           </h2>
-          <span className="font-mono text-xs tracking-[0.12em] text-[var(--ink-muted)]">
-            Single-click slide to rotate, double-click slide or use buttons to zoom
-          </span>
         </div>
 
         <div
@@ -315,7 +312,7 @@ export default function ProjectIndex({
                     e.preventDefault()
                     onUnlockCarousel?.()
                   }}
-                  className={`relative z-40 flex h-11 min-w-0 cursor-pointer items-center justify-center px-1.5 font-mono text-[11px] font-semibold tracking-[0.06em] transition duration-150 active:scale-[0.98] sm:px-4 sm:text-xs sm:tracking-[0.14em] ${
+                  className={`relative z-40 flex h-11 min-w-0 cursor-pointer items-center justify-center px-1.5 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.06em] transition duration-150 active:scale-[0.98] sm:px-4 sm:tracking-[0.14em] ${
                     isSelected
                       ? 'text-[#F5F5F2]'
                       : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -338,17 +335,17 @@ export default function ProjectIndex({
             >
               <div className="min-w-0">
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <h3 className="font-display text-2xl font-bold tracking-wide text-[var(--ink-primary)] sm:text-3xl">
+                  <h3 className="font-display text-[length:var(--text-heading)] font-bold tracking-wide text-[var(--ink-primary)]">
                     {activeProject.title}
                   </h3>
-                  <span className="font-mono text-xs text-[var(--ink-muted)]">
+                  <span className="font-mono text-[length:var(--text-micro)] text-[var(--ink-muted)]">
                     {activeProject.subtitle} ({activeProject.year})
                   </span>
                 </div>
-                <p className="mt-2 max-w-2xl text-sm leading-[1.618] text-[var(--ink-muted)]">
+                <p className="mt-2 max-w-2xl text-[length:var(--text-body)] leading-[1.618] text-[var(--ink-muted)]">
                   {activeProject.summary}
                 </p>
-                <p className="mt-2.5 font-mono text-[11px] tracking-[0.12em] text-[var(--ink-muted)]">
+                <p className="mt-2.5 font-mono text-[length:var(--text-micro)] tracking-[0.12em] text-[var(--ink-muted)]">
                   {activeProject.stack.join(' / ')}
                 </p>
               </div>
@@ -358,7 +355,7 @@ export default function ProjectIndex({
                   type="button"
                   data-cursor="inspect"
                   onClick={() => onOpenProjectModal(activeProject, 'overview')}
-                  className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-5 font-mono text-[11px] font-semibold tracking-[0.15em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] hover:bg-[var(--bg-surface-hover)] active:scale-[0.98]"
+                  className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-5 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.15em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] hover:bg-[var(--bg-surface-hover)] active:scale-[0.98]"
                 >
                   <Layers className="h-3.5 w-3.5 text-[var(--signal-yellow)]" />
                   <span>INSPECT SUBSECTIONS</span>
@@ -369,7 +366,7 @@ export default function ProjectIndex({
                     href={activeProject.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex h-11 items-center justify-center gap-2 rounded-[2px] bg-[var(--crimson)] px-5 font-mono text-[11px] font-semibold tracking-[0.15em] text-[#F5F5F2] transition duration-150 hover:bg-[#BE123C] active:scale-[0.98]"
+                    className="group inline-flex h-11 items-center justify-center gap-2 rounded-[2px] bg-[var(--crimson)] px-5 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.15em] text-[#F5F5F2] transition duration-150 hover:bg-[#BE123C] active:scale-[0.98]"
                   >
                     <span>LIVE DEMO</span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-[#FACC15] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

@@ -211,10 +211,10 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
           <div className="sticky top-0 z-10 border-b border-[var(--hairline)] bg-[var(--bg-canvas)]/95 backdrop-blur-xs">
             <div className="flex items-center justify-between gap-4 px-5 py-3.5 sm:px-7">
               <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1">
-                <span className="font-mono text-xs font-semibold text-[var(--crimson-ink)]">
+                <span className="font-mono text-[length:var(--text-micro)] font-semibold text-[var(--crimson-ink)]">
                   PROJECT SUBSECTIONS
                 </span>
-                <span className="font-mono text-xs text-[var(--ink-muted)]">
+                <span className="font-mono text-[length:var(--text-micro)] text-[var(--ink-muted)]">
                   {project.role} ({project.year})
                 </span>
               </div>
@@ -269,7 +269,7 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
                       }
                     }}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-[2px] border px-3.5 font-mono text-[11px] font-semibold tracking-[0.14em] transition duration-150 active:scale-[0.97] ${
+                    className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-[2px] border px-3.5 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.14em] transition duration-150 active:scale-[0.97] ${
                       selected
                         ? 'border-[var(--crimson)] bg-[var(--bg-surface)] text-[var(--ink-primary)]'
                         : 'border-transparent bg-transparent text-[var(--ink-muted)] hover:border-[var(--hairline)] hover:text-[var(--ink-primary)]'
@@ -286,7 +286,7 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
             <div>
               <h2
                 id="project-modal-title"
-                className="font-display text-3xl font-bold tracking-wide text-[var(--ink-primary)] sm:text-4xl"
+                className="font-display text-[length:var(--text-heading)] font-bold tracking-wide text-[var(--ink-primary)]"
               >
                 {project.title} — {project.subtitle}
               </h2>
@@ -312,10 +312,10 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
                 </div>
 
                 <div>
-                  <h3 className="font-mono text-xs font-semibold tracking-[0.16em] text-[var(--crimson-ink)]">
+                  <h3 className="font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.16em] text-[var(--crimson-ink)]">
                     PROJECT OVERVIEW
                   </h3>
-                  <p className="mt-3 text-sm leading-[1.618] text-[var(--ink-muted)] sm:text-base">
+                  <p className="mt-3 text-[length:var(--text-body)] leading-[1.618] text-[var(--ink-muted)]">
                     {caseStudy ? caseStudy.overview : project.summary}
                   </p>
                 </div>
@@ -330,10 +330,10 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
                 aria-labelledby="case-tab-highlights"
                 className="tab-panel-enter"
               >
-                <h3 className="font-mono text-xs font-semibold tracking-[0.16em] text-[var(--signal-yellow)]">
+                <h3 className="font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.16em] text-[var(--signal-yellow)]">
                   KEY HIGHLIGHTS
                 </h3>
-                <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-[1.618] text-[var(--ink-primary)]/90 sm:text-base">
+                <ul className="mt-4 list-disc space-y-3 pl-5 text-[length:var(--text-body)] leading-[1.618] text-[var(--ink-primary)]/90">
                   {project.highlights.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -349,19 +349,19 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
                 aria-labelledby="case-tab-architecture"
                 className="tab-panel-enter"
               >
-                <h3 className="font-mono text-xs font-semibold tracking-[0.16em] text-[var(--signal-yellow)]">
+                <h3 className="font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.16em] text-[var(--signal-yellow)]">
                   SYSTEM ARCHITECTURE
                 </h3>
                 <div className="mt-3 grid divide-y divide-[var(--hairline)] border-y border-[var(--hairline)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                   {caseStudy.architecture.map((node) => (
                     <div key={node.layer} className="py-4 sm:px-5 sm:first:pl-0 sm:last:pr-0">
-                      <div className="font-mono text-[11px] tracking-[0.16em] text-[var(--ink-muted)]">
+                      <div className="font-mono text-[length:var(--text-micro)] tracking-[0.16em] text-[var(--ink-muted)]">
                         {node.layer}
                       </div>
-                      <p className="mt-2 font-mono text-xs font-semibold text-[var(--ink-primary)]">
+                      <p className="mt-2 font-mono text-[length:var(--text-micro)] font-semibold text-[var(--ink-primary)]">
                         {node.tech}
                       </p>
-                      <p className="mt-1 font-mono text-[11px] text-[var(--ink-muted)]">
+                      <p className="mt-1 font-mono text-[length:var(--text-micro)] text-[var(--ink-muted)]">
                         Hosted on {node.host}
                       </p>
                     </div>
@@ -379,10 +379,10 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
                 className="tab-panel-enter grid gap-8 lg:grid-cols-[1.618fr_1fr]"
               >
                 <div>
-                  <h3 className="font-mono text-xs font-semibold tracking-[0.16em] text-[var(--crimson-ink)]">
+                  <h3 className="font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.16em] text-[var(--crimson-ink)]">
                     SHIPPED MODULES
                   </h3>
-                  <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-[var(--ink-primary)]/90">
+                  <ul className="mt-3 list-disc space-y-2 pl-5 text-[length:var(--text-body)] text-[var(--ink-primary)]/90">
                     {caseStudy.modulesShipped.map((mod) => (
                       <li key={mod}>{mod}</li>
                     ))}
@@ -390,10 +390,10 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
                 </div>
 
                 <div>
-                  <h3 className="font-mono text-xs font-semibold tracking-[0.16em] text-[var(--ink-primary)]">
+                  <h3 className="font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.16em] text-[var(--ink-primary)]">
                     SCOPE DISCIPLINE
                   </h3>
-                  <p className="mt-3 text-xs leading-[1.618] text-[var(--ink-muted)] sm:text-sm">
+                  <p className="mt-3 text-[length:var(--text-body)] leading-[1.618] text-[var(--ink-muted)]">
                     {caseStudy.intentionalScope}
                   </p>
                 </div>
@@ -401,7 +401,7 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
             )}
 
             <div className="flex flex-col justify-between gap-4 border-t border-[var(--hairline)] pt-5 sm:flex-row sm:items-center">
-              <span className="font-mono text-[11px] text-[var(--ink-muted)]">
+              <span className="font-mono text-[length:var(--text-micro)] text-[var(--ink-muted)]">
                 {project.stack.join(' / ')}
               </span>
 
@@ -411,7 +411,7 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex h-11 w-full items-center justify-between gap-2 rounded-[2px] bg-[var(--crimson)] px-4 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#F5F5F2] transition duration-150 hover:bg-[#BE123C] active:scale-[0.98] sm:w-auto sm:justify-center"
+                    className="group inline-flex h-11 w-full items-center justify-between gap-2 rounded-[2px] bg-[var(--crimson)] px-4 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.14em] text-[#F5F5F2] transition duration-150 hover:bg-[#BE123C] active:scale-[0.98] sm:w-auto sm:justify-center"
                   >
                     <span>LIVE DEMO</span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-[#FACC15] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -422,7 +422,7 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
                     href={project.frontendRepoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex h-11 w-full items-center justify-between gap-2 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-4 font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] active:scale-[0.98] sm:w-auto sm:justify-center"
+                    className="group inline-flex h-11 w-full items-center justify-between gap-2 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-4 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.14em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] active:scale-[0.98] sm:w-auto sm:justify-center"
                   >
                     <span>FRONTEND REPO</span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-[var(--crimson)]" />
@@ -433,7 +433,7 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
                     href={project.backendRepoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex h-11 w-full items-center justify-between gap-2 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-4 font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] active:scale-[0.98] sm:w-auto sm:justify-center"
+                    className="group inline-flex h-11 w-full items-center justify-between gap-2 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-4 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.14em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] active:scale-[0.98] sm:w-auto sm:justify-center"
                   >
                     <span>BACKEND REPO</span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-[var(--signal-yellow)]" />
@@ -444,7 +444,7 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex h-11 w-full items-center justify-between gap-2 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-4 font-mono text-[11px] font-semibold tracking-[0.14em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] active:scale-[0.98] sm:w-auto sm:justify-center"
+                    className="group inline-flex h-11 w-full items-center justify-between gap-2 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-4 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.14em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] active:scale-[0.98] sm:w-auto sm:justify-center"
                   >
                     <span>VIEW ON GITHUB</span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-[var(--crimson-ink)]" />

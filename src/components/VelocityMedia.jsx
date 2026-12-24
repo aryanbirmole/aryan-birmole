@@ -130,7 +130,7 @@ export default function VelocityMedia({
     if (imgError) {
       return (
         <div
-          className={`flex h-full w-full items-center justify-center bg-[var(--bg-surface)] px-4 text-center font-mono text-xs text-[var(--ink-muted)] ${className}`}
+          className={`flex h-full w-full items-center justify-center bg-[var(--bg-surface)] px-4 text-center font-mono text-[length:var(--text-micro)] text-[var(--ink-muted)] ${className}`}
         >
           Preview unavailable for {alt}
         </div>

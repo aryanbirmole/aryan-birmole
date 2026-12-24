@@ -186,7 +186,7 @@ export default function Navbar({
         <a
           href="/"
           onClick={(e) => handleNavClick(e, '#hero', drawerMounted)}
-          className="font-display inline-flex min-h-[44px] min-w-0 items-center truncate text-base font-bold tracking-[0.1em] text-[var(--ink-primary)] transition duration-150 active:scale-[0.98] sm:text-xl sm:tracking-[0.14em]"
+          className="font-display inline-flex min-h-[44px] min-w-0 items-center truncate text-[length:var(--text-body)] font-bold tracking-[0.14em] text-[var(--ink-primary)] transition duration-150 active:scale-[0.98] sm:tracking-[0.18em]"
         >
           {PROFILE.name}
         </a>
@@ -197,7 +197,7 @@ export default function Navbar({
               key={link.href}
               href={link.href}
               onClick={(e) => handleNavClick(e, link.href)}
-              className="inline-flex min-h-[44px] items-center font-mono text-[11px] tracking-[0.18em] text-[var(--ink-muted)] transition duration-150 hover:text-[var(--ink-primary)] active:scale-[0.97]"
+              className="inline-flex min-h-[44px] items-center font-mono text-[length:var(--text-micro)] tracking-[0.18em] text-[var(--ink-muted)] transition duration-150 hover:text-[var(--ink-primary)] active:scale-[0.97]"
             >
               {link.label}
             </a>
@@ -215,7 +215,7 @@ export default function Navbar({
                 onOpenPalette()
               }
             }}
-            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] font-mono text-[11px] tracking-[0.12em] text-[var(--ink-muted)] transition duration-150 hover:border-[var(--crimson)] hover:text-[var(--ink-primary)] active:scale-[0.96] md:w-auto md:px-3"
+            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] font-mono text-[length:var(--text-micro)] tracking-[0.12em] text-[var(--ink-muted)] transition duration-150 hover:border-[var(--crimson)] hover:text-[var(--ink-primary)] active:scale-[0.96] md:w-auto md:px-3"
             title={`Open Command Palette (${shortcutLabel})`}
             aria-label="Open command palette"
           >
@@ -227,7 +227,7 @@ export default function Navbar({
             type="button"
             data-cursor="theme"
             onClick={onToggleTheme}
-            className="hidden h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] px-3 font-mono text-[11px] tracking-[0.14em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] hover:bg-[var(--bg-surface-hover)] active:scale-[0.96] md:inline-flex md:w-[116px]"
+            className="hidden h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] px-3 font-mono text-[length:var(--text-micro)] tracking-[0.14em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] hover:bg-[var(--bg-surface-hover)] active:scale-[0.96] md:inline-flex md:w-[116px]"
             title="Toggle Charcoal / Quartz theme"
             aria-label="Toggle color theme"
           >
@@ -254,7 +254,7 @@ export default function Navbar({
                 onReplay()
               }
             }}
-            className="hidden h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] px-3 font-mono text-[11px] tracking-[0.14em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] hover:bg-[var(--bg-surface-hover)] active:scale-[0.96] md:inline-flex md:w-[104px]"
+            className="hidden h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] px-3 font-mono text-[length:var(--text-micro)] tracking-[0.14em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] hover:bg-[var(--bg-surface-hover)] active:scale-[0.96] md:inline-flex md:w-[104px]"
             title="Replay opening sequence"
             aria-label="Replay opening sequence"
           >
@@ -306,7 +306,7 @@ export default function Navbar({
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href, true)}
-                  className="flex min-h-[44px] items-center justify-center font-mono text-xs font-medium tracking-[0.18em] text-[var(--ink-primary)] transition duration-150 hover:text-[var(--crimson-ink)] active:scale-[0.98]"
+                  className="flex min-h-[44px] items-center justify-center font-mono text-[length:var(--text-micro)] font-medium tracking-[0.18em] text-[var(--ink-primary)] transition duration-150 hover:text-[var(--crimson-ink)] active:scale-[0.98]"
                 >
                   {link.label}
                 </a>
@@ -317,7 +317,7 @@ export default function Navbar({
                   type="button"
                   data-cursor="theme"
                   onClick={() => closeDrawer(onToggleTheme)}
-                  className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] px-3 font-mono text-[11px] tracking-[0.14em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] active:scale-[0.97]"
+                  className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] px-3 font-mono text-[length:var(--text-micro)] tracking-[0.14em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] active:scale-[0.97]"
                 >
                   {theme === 'dark' ? (
                     <>
@@ -336,7 +336,7 @@ export default function Navbar({
                   type="button"
                   data-cursor="replay"
                   onClick={() => closeDrawer(onReplay)}
-                  className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] px-3 font-mono text-[11px] tracking-[0.14em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] active:scale-[0.97]"
+                  className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] px-3 font-mono text-[length:var(--text-micro)] tracking-[0.14em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] active:scale-[0.97]"
                 >
                   <span>REPLAY</span>
                   <RotateCcw className="h-3.5 w-3.5 text-[var(--signal-yellow)]" />
