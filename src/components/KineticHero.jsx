@@ -6,7 +6,12 @@ import VelocityMedia from './VelocityMedia'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
-export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo }) {
+export default function KineticHero({
+  revealKey,
+  skipIntro = false,
+  onSequenceComplete,
+  onScrollTo,
+}) {
   const wrapperRef = useRef(null)
   const maskRef = useRef(null)
   const leftOuterRef = useRef(null)
@@ -20,13 +25,13 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
   const introTlRef = useRef(null)
   const [showSkip, setShowSkip] = useState(() =>
     typeof window !== 'undefined'
-      ? !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      : true
+      ? !skipIntro && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : !skipIntro
   )
   const [raysActive, setRaysActive] = useState(() =>
     typeof window !== 'undefined'
-      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      : false
+      ? skipIntro || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : skipIntro
   )
 
   useLayoutEffect(() => {
@@ -35,7 +40,7 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
     if (!wrapper || !mask) return
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReduced) {
+    if (prefersReduced || skipIntro) {
       mask.style.clipPath = 'inset(0% 0% 0% 0% round 0px)'
       mask.style.transform = 'none'
       onSequenceComplete?.()
@@ -227,7 +232,7 @@ export default function KineticHero({ revealKey, onSequenceComplete, onScrollTo 
       introTlRef.current = null
       ctx.revert()
     }
-  }, [revealKey, onSequenceComplete])
+  }, [revealKey, skipIntro, onSequenceComplete])
 
   const handleSkipIntro = () => {
     if (introTlRef.current) {

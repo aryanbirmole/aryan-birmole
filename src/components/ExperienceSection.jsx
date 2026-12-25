@@ -48,7 +48,7 @@ export default function ExperienceSection() {
                 </div>
 
                 <div className="min-w-0">
-                  <h3 className="font-display text-[length:var(--text-heading)] font-bold leading-tight tracking-wide text-[var(--ink-primary)]">
+                  <h3 className="text-[length:var(--text-body)] font-bold tracking-tight text-[var(--ink-primary)]">
                     {item.title}
                   </h3>
                   <p className="mt-2.5 max-w-2xl text-[length:var(--text-body)] leading-[1.618] text-[var(--ink-muted)]">

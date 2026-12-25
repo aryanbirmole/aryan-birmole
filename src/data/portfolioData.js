@@ -108,11 +108,12 @@ export const PROJECTS = [
     repoUrl: null,
     accent: '#E11D48',
     image: '/images/easeacad.png',
+    previewFit: 'cover',
     imageWidth: 1917,
     imageHeight: 902,
     caseStudy: {
       overview:
-        'Most academic productivity apps treat notes, tasks, and reminders as unrelated—even though for a college student, they all are major parts of a course. EaseAcad organizes every module around subjects so academic life stays in a single place.',
+        'Most academic productivity apps treat notes, tasks, and reminders as unrelated—even though in college they all belong to the same course. EaseAcad organizes every module around subjects so academic life stays in a single place.',
       architecture: [
         { layer: 'FRONTEND', tech: 'React (Vite)', host: 'Vercel' },
         { layer: 'API & AUTH', tech: 'Node.js / Express + JWT', host: 'Render' },
@@ -131,27 +132,44 @@ export const PROJECTS = [
   {
     id: 'studio-nord',
     title: 'STUDIO NORD',
-    subtitle: 'PRODIGY_WD_01 — Editorial Landing Page',
+    subtitle: 'Editorial Multi-Page Storefront (PRODIGY_WD_01)',
     role: 'Prodigy InfoTech Intern',
     year: '2026',
     stack: ['HTML5', 'CSS3', 'JAVASCRIPT'],
     summary:
       'A minimalist multi-page showcase for crafted home goods featuring a sticky navigation bar that switches color schemes when scrolling past 40px.',
     highlights: [
-      'Scroll-threshold sticky header',
+      'Scroll-threshold sticky header switching color schemes past 40px',
       'Multi-page responsive layout built from scratch with Flexbox and CSS Grid',
     ],
     liveUrl: 'https://abprodigywd01.vercel.app/',
     repoUrl: 'https://github.com/aryanbirmole/PRODIGY_WD_01',
     accent: '#FACC15',
     image: '/images/studio-nord.png',
+    previewFit: 'contain',
     imageWidth: 1024,
     imageHeight: 491,
+    caseStudy: {
+      overview:
+        'Built a static editorial multi-page showcase for crafted home goods using semantic HTML5, responsive CSS Grid/Flexbox, and scroll-reactive JavaScript navigation without external UI frameworks.',
+      architecture: [
+        { layer: 'MARKUP', tech: 'Semantic HTML5 Pages', host: 'Vercel' },
+        { layer: 'LAYOUT', tech: 'CSS3 Flexbox & Grid', host: 'Static Assets' },
+        { layer: 'INTERACTIVITY', tech: 'Vanilla JavaScript Scroll Logic', host: 'Client' },
+      ],
+      modulesShipped: [
+        'Sticky 40px Scroll-Threshold Color-Switching Navbar',
+        'Multi-Page Collection, Philosophy & Contact Views',
+        'Responsive Product Grid with Zero External Frameworks',
+      ],
+      intentionalScope:
+        'Scoped strictly to static responsive layout and navigation behavior using vanilla HTML, CSS, and JavaScript—without backend checkout or CMS tooling.',
+    },
   },
   {
     id: 'prodigy-wd-03',
     title: 'TIC-TAC-TOE',
-    subtitle: 'PRODIGY_WD_03 — Interactive Grid Game',
+    subtitle: 'Interactive Grid Game & CPU Mode (PRODIGY_WD_03)',
     role: 'Prodigy InfoTech Intern',
     year: '2026',
     stack: ['JAVASCRIPT', 'DOM', 'CSS GRID'],
@@ -166,7 +184,24 @@ export const PROJECTS = [
     repoUrl: 'https://github.com/aryanbirmole/PRODIGY_WD_03',
     accent: '#E11D48',
     image: '/images/tic-tac-toe.png',
+    previewFit: 'contain',
     imageWidth: 1024,
     imageHeight: 488,
+    caseStudy: {
+      overview:
+        'Implemented clean game-state management for a dual-mode 3×3 grid game in vanilla JavaScript, pairing deterministic win/draw matrix evaluation with automatic round reset timers and persistent session counters.',
+      architecture: [
+        { layer: 'VIEW LAYER', tech: 'HTML5 + CSS Grid Board', host: 'Vercel' },
+        { layer: 'GAME ENGINE', tech: 'Deterministic State Evaluation', host: 'Client' },
+        { layer: 'STATE & TIMING', tech: 'DOM Counters & Auto-Reset Timers', host: 'Client' },
+      ],
+      modulesShipped: [
+        'Local 2-Player & vs. Computer Mode Switcher',
+        'Win/Draw Detection with Live Ties & Total Games Counters',
+        'Automated Post-Round Board Reset via JS Timing Functions',
+      ],
+      intentionalScope:
+        'Focused on pure client-side DOM manipulation and bug-free turn/reset edge cases without external state libraries or multiplayer networking.',
+    },
   },
 ]

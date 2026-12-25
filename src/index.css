@@ -22,7 +22,7 @@
   --slide-glaze: rgba(255, 255, 255, 0.05);
   --text-display: clamp(2.25rem, 10.5vw, 6rem);
   --text-heading: clamp(1.5rem, 3.2vw, 2.5rem);
-  --text-body: clamp(0.9375rem, 1vw, 1rem);
+  --text-body: clamp(0.95rem, 1.05vw, 1.0625rem);
   --text-micro: 0.75rem;
 }
 
@@ -37,7 +37,7 @@
   --dot-matrix: rgba(17, 18, 22, 0.16);
   --crimson: #e11d48;
   --crimson-ink: #be123c;
-  --signal-yellow: #92400e;
+  --signal-yellow: #a16207;
   --cursor-yellow: #facc15;
   --scroll-track: #f3f3f5;
   --scroll-thumb: #bfc2cc;

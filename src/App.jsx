@@ -25,7 +25,12 @@ export default function App() {
   const replayCurtainRef = useRef(null)
   const isTransitioningRef = useRef(false)
 
-  const [cutReady, setCutReady] = useState(false)
+  const [initialDeepLink] = useState(() => {
+    if (typeof window === 'undefined') return false
+    const id = new URLSearchParams(window.location.search).get('project')
+    return Boolean(id && PROJECTS.some((p) => p.id === id))
+  })
+  const [cutReady, setCutReady] = useState(initialDeepLink)
   const [revealKey, setRevealKey] = useState(0)
   const [theme, setTheme] = useState(() => {
     if (typeof window === 'undefined') return 'dark'
@@ -36,14 +41,26 @@ export default function App() {
       return 'dark'
     }
   })
-  const [projectSelection, setProjectSelection] = useState({
-    id: PROJECTS[0].id,
-    seq: 0,
-    dir: 1,
-    mode: 'spin',
-    zoom: false,
+  const [projectSelection, setProjectSelection] = useState(() => {
+    const deepId =
+      typeof window !== 'undefined'
+        ? new URLSearchParams(window.location.search).get('project')
+        : null
+    const matched = deepId ? PROJECTS.find((p) => p.id === deepId) : null
+    return {
+      id: matched ? matched.id : PROJECTS[0].id,
+      seq: 0,
+      dir: 1,
+      mode: 'spin',
+      zoom: false,
+    }
   })
-  const [modalState, setModalState] = useState(null)
+  const [modalState, setModalState] = useState(() => {
+    if (typeof window === 'undefined') return null
+    const id = new URLSearchParams(window.location.search).get('project')
+    const matched = id ? PROJECTS.find((p) => p.id === id) : null
+    return matched ? { project: matched, tab: 'overview' } : null
+  })
   const [paletteOpen, setPaletteOpen] = useState(false)
 
   const handleSelectProject = useCallback(
@@ -170,7 +187,7 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    if (!cutReady) {
+    if (!cutReady || modalState || paletteOpen) {
       document.documentElement.style.overflow = 'hidden'
       document.body.style.overflow = 'hidden'
     } else {
@@ -182,7 +199,7 @@ export default function App() {
       document.documentElement.style.overflow = ''
       document.body.style.overflow = ''
     }
-  }, [cutReady])
+  }, [cutReady, modalState, paletteOpen])
 
   useEffect(() => {
     const lenis = lenisRef.current
@@ -284,6 +301,18 @@ export default function App() {
   const openProjectModal = useCallback((project, tab = 'overview') => {
     if (!project) return
     setModalState({ project, tab })
+    const url = new URL(window.location.href)
+    url.searchParams.set('project', project.id)
+    window.history.replaceState(null, '', url.pathname + url.search)
+  }, [])
+
+  const closeProjectModal = useCallback(() => {
+    setModalState(null)
+    const url = new URL(window.location.href)
+    if (url.searchParams.has('project')) {
+      url.searchParams.delete('project')
+      window.history.replaceState(null, '', url.pathname + url.search)
+    }
   }, [])
 
   const handleToggleTheme = () => {
@@ -358,6 +387,7 @@ export default function App() {
         <KineticHero
           key={revealKey}
           revealKey={revealKey}
+          skipIntro={revealKey === 0 && initialDeepLink}
           onSequenceComplete={handleSequenceComplete}
           onScrollTo={scrollToTarget}
         />
@@ -388,7 +418,7 @@ export default function App() {
         key={modalState ? `${modalState.project.id}-${modalState.tab}` : 'closed'}
         project={modalState?.project ?? null}
         initialTab={modalState?.tab ?? 'overview'}
-        onClose={() => setModalState(null)}
+        onClose={closeProjectModal}
       />
 
       <CommandPalette

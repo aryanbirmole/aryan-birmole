@@ -6,6 +6,8 @@ export default function VelocityMedia({
   width,
   height,
   active = true,
+  loading = 'lazy',
+  fit = 'cover',
   className = '',
 }) {
   const canvasRef = useRef(null)
@@ -137,13 +139,32 @@ export default function VelocityMedia({
       )
     }
 
+    if (fit === 'contain') {
+      return (
+        <div
+          className={`flex h-full w-full items-center justify-center bg-[#121318] p-2.5 sm:p-4 ${className}`}
+        >
+          <img
+            src={src}
+            alt={alt}
+            width={width}
+            height={height}
+            loading={loading}
+            decoding="async"
+            onError={() => setImgError(true)}
+            className="h-full w-full rounded-[2px] border border-white/10 object-contain shadow-lg"
+          />
+        </div>
+      )
+    }
+
     return (
       <img
         src={src}
         alt={alt}
         width={width}
         height={height}
-        loading="lazy"
+        loading={loading}
         decoding="async"
         onError={() => setImgError(true)}
         className={`h-full w-full object-cover object-top ${className}`}

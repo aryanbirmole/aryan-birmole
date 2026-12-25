@@ -17,6 +17,12 @@ export default function ProjectIndex({
   onOpenProjectModal,
   onScrollTo,
 }) {
+  const activeIdx = Math.max(
+    0,
+    PROJECTS.findIndex((p) => p.id === activeId)
+  )
+  const activeProject = PROJECTS[activeIdx] || PROJECTS[0]
+
   const sectionRef = useRef(null)
   const contentRefs = useRef([])
   const infoPanelRef = useRef(null)
@@ -24,15 +30,9 @@ export default function ProjectIndex({
   const layer1Ref = useRef(null)
   const layer2Ref = useRef(null)
   const layer3Ref = useRef(null)
-  const prevIdxRef = useRef(0)
+  const prevIdxRef = useRef(activeIdx)
   const handledSeqRef = useRef(0)
   const barTlRef = useRef(null)
-
-  const activeIdx = Math.max(
-    0,
-    PROJECTS.findIndex((p) => p.id === activeId)
-  )
-  const activeProject = PROJECTS[activeIdx] || PROJECTS[0]
 
   useScrollReveal(sectionRef, contentRefs, {
     direction: 'bottom',
@@ -335,7 +335,7 @@ export default function ProjectIndex({
             >
               <div className="min-w-0">
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <h3 className="font-display text-[length:var(--text-heading)] font-bold tracking-wide text-[var(--ink-primary)]">
+                  <h3 className="text-[length:var(--text-body)] font-bold uppercase tracking-[0.06em] text-[var(--ink-primary)]">
                     {activeProject.title}
                   </h3>
                   <span className="font-mono text-[length:var(--text-micro)] text-[var(--ink-muted)]">

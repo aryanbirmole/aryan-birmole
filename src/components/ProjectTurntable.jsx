@@ -487,7 +487,13 @@ export default function ProjectTurntable({
                 )}
               </div>
 
-              <div className="relative aspect-video w-full overflow-hidden bg-[var(--bg-surface)]">
+              <div
+                className={`relative aspect-video w-full overflow-hidden ${
+                  project.previewFit === 'contain'
+                    ? 'flex items-center justify-center bg-[#121318] p-2 sm:p-3'
+                    : 'bg-[var(--bg-surface)]'
+                }`}
+              >
                 {failedImages[project.id] ? (
                   <div className="flex h-full w-full items-center justify-center px-3 text-center font-mono text-[length:var(--text-micro)] text-[var(--ink-muted)]">
                     Preview unavailable for {project.title}
@@ -499,11 +505,16 @@ export default function ProjectTurntable({
                     width={project.imageWidth}
                     height={project.imageHeight}
                     draggable={false}
+                    loading="eager"
                     decoding="async"
                     onError={() =>
                       setFailedImages((prev) => ({ ...prev, [project.id]: true }))
                     }
-                    className="pointer-events-none h-full w-full object-cover object-top"
+                    className={
+                      project.previewFit === 'contain'
+                        ? 'pointer-events-none h-full w-full rounded-[1px] border border-white/10 object-contain shadow-md'
+                        : 'pointer-events-none h-full w-full object-cover object-top'
+                    }
                   />
                 )}
 

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import gsap from 'gsap'
 import Lenis from 'lenis'
-import { ArrowUpRight, X } from 'lucide-react'
+import { ArrowUpRight, Check, Link2, X } from 'lucide-react'
 import VelocityMedia from './VelocityMedia'
 
 const FOCUSABLE_SELECTOR =
@@ -14,8 +14,36 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
   const closeBtnRef = useRef(null)
   const tabRefs = useRef([])
   const previousFocusRef = useRef(null)
+  const copyTimerRef = useRef(null)
   const isClosingRef = useRef(false)
   const activeTlRef = useRef(null)
+  const [linkFeedback, setLinkFeedback] = useState(null)
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+    }
+  }, [])
+
+  const handleCopyProjectLink = useCallback(async () => {
+    if (!project) return
+    const shareUrl = `${window.location.origin}/?project=${project.id}`
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(shareUrl)
+      } else {
+        throw new Error('Clipboard API unavailable')
+      }
+      setLinkFeedback({ status: 'success', message: `Copied link for ${project.title}.` })
+    } catch {
+      setLinkFeedback({
+        status: 'error',
+        message: 'Clipboard blocked. Copy the URL from the browser bar.',
+      })
+    }
+    copyTimerRef.current = setTimeout(() => setLinkFeedback(null), 2600)
+  }, [project])
 
   const tabs = useMemo(() => {
     if (!project) return []
@@ -219,17 +247,50 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
                 </span>
               </div>
 
-              <button
-                ref={closeBtnRef}
-                type="button"
-                data-cursor="inspect"
-                onClick={handleClose}
-                className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] active:scale-[0.95]"
-                aria-label="Close project details"
-              >
-                <X className="h-4 w-4" />
-              </button>
+              <div className="flex shrink-0 items-center gap-2">
+                <button
+                  type="button"
+                  data-cursor="copy"
+                  onClick={handleCopyProjectLink}
+                  className="inline-flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] px-3 font-mono text-[length:var(--text-micro)] tracking-[0.14em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] active:scale-[0.95]"
+                  aria-label="Copy shareable project link"
+                >
+                  {linkFeedback?.status === 'success' ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-[#10B981]" />
+                      <span>COPIED</span>
+                    </>
+                  ) : (
+                    <>
+                      <Link2 className="h-3.5 w-3.5 text-[var(--signal-yellow)]" />
+                      <span className="hidden sm:inline">COPY LINK</span>
+                      <span className="sm:hidden">LINK</span>
+                    </>
+                  )}
+                </button>
+
+                <button
+                  ref={closeBtnRef}
+                  type="button"
+                  data-cursor="inspect"
+                  onClick={handleClose}
+                  className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] active:scale-[0.95]"
+                  aria-label="Close project details"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
             </div>
+
+            {linkFeedback?.status === 'error' && (
+              <p
+                role="status"
+                aria-live="polite"
+                className="border-t border-[var(--hairline)] px-5 py-2 font-mono text-[length:var(--text-micro)] text-[var(--crimson-ink)] sm:px-7"
+              >
+                {linkFeedback.message}
+              </p>
+            )}
 
             <div
               role="tablist"
@@ -307,6 +368,7 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
                       alt={project.title}
                       width={project.imageWidth}
                       height={project.imageHeight}
+                      fit={project.previewFit || 'cover'}
                     />
                   </div>
                 </div>

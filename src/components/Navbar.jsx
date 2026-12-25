@@ -178,7 +178,7 @@ export default function Navbar({
 
   return (
     <header
-      className={`fixed top-0 right-0 left-0 z-40 border-b border-[var(--hairline)] bg-[var(--bg-canvas)]/92 text-[var(--ink-primary)] backdrop-blur-xs transition-opacity duration-250 ${
+      className={`fixed top-0 right-0 left-0 z-40 border-b border-[var(--hairline)] bg-[var(--bg-canvas)]/92 text-[var(--ink-primary)] backdrop-blur-md transition-opacity duration-250 ${
         cutReady ? 'opacity-100' : 'pointer-events-none opacity-0'
       }`}
     >
