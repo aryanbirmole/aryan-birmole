@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { Menu, Moon, RotateCcw, Search, Sun, X } from 'lucide-react'
 import { NAV_LINKS, PROFILE } from '../data/portfolioData'
@@ -97,54 +97,68 @@ export default function Navbar({
     }
   }, [drawerMounted])
 
-  const closeDrawer = (onAfterClose) => {
-    setMobileOpen(false)
-    onAfterClose?.()
+  const closeDrawer = useCallback(
+    (onAfterClose) => {
+      setMobileOpen(false)
+      onAfterClose?.()
 
-    const layerEls = [layerSurfaceRef.current, layerYellowRef.current, layerRedRef.current]
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      const layerEls = [layerSurfaceRef.current, layerYellowRef.current, layerRedRef.current]
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    if (!drawerMounted || prefersReduced || layerEls.some((el) => !el)) {
-      setDrawerMounted(false)
-      return
-    }
-
-    drawerTlRef.current?.kill()
-    const reverseIndices = [2, 1, 0]
-    const proxies = reverseIndices.map((idx) => ({ b: layerBottomsRef.current[idx] }))
-
-    const tl = gsap.timeline({
-      onComplete: () => {
+      if (!drawerMounted || prefersReduced || layerEls.some((el) => !el)) {
         setDrawerMounted(false)
-      },
-    })
-    drawerTlRef.current = tl
+        return
+      }
 
-    tl.to(linksRowRef.current, {
-      opacity: 0,
-      y: -4,
-      duration: 0.12,
-      ease: 'power2.in',
-    })
+      drawerTlRef.current?.kill()
+      const reverseIndices = [2, 1, 0]
+      const proxies = reverseIndices.map((idx) => ({ b: layerBottomsRef.current[idx] }))
 
-    proxies.forEach((proxy, stepIdx) => {
-      const layerIdx = reverseIndices[stepIdx]
-      const targetEl = layerEls[stepIdx]
-      tl.to(
-        proxy,
-        {
-          b: 100,
-          duration: 0.18,
-          ease: 'power2.in',
-          onUpdate: () => {
-            layerBottomsRef.current[layerIdx] = proxy.b
-            if (targetEl) targetEl.style.clipPath = `inset(0% 0% ${proxy.b.toFixed(2)}% 0%)`
-          },
+      const tl = gsap.timeline({
+        onComplete: () => {
+          setDrawerMounted(false)
         },
-        0.03 + stepIdx * 0.035
-      )
-    })
-  }
+      })
+      drawerTlRef.current = tl
+
+      tl.to(linksRowRef.current, {
+        opacity: 0,
+        y: -4,
+        duration: 0.12,
+        ease: 'power2.in',
+      })
+
+      proxies.forEach((proxy, stepIdx) => {
+        const layerIdx = reverseIndices[stepIdx]
+        const targetEl = layerEls[stepIdx]
+        tl.to(
+          proxy,
+          {
+            b: 100,
+            duration: 0.18,
+            ease: 'power2.in',
+            onUpdate: () => {
+              layerBottomsRef.current[layerIdx] = proxy.b
+              if (targetEl) targetEl.style.clipPath = `inset(0% 0% ${proxy.b.toFixed(2)}% 0%)`
+            },
+          },
+          0.03 + stepIdx * 0.035
+        )
+      })
+    },
+    [drawerMounted]
+  )
+
+  useEffect(() => {
+    if (!mobileOpen) return
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        closeDrawer()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [closeDrawer, mobileOpen])
 
   const handleToggleMobile = () => {
     if (mobileOpen) {
@@ -177,7 +191,15 @@ export default function Navbar({
   }
 
   return (
-    <header
+    <>
+      {drawerMounted && (
+        <div
+          aria-hidden="true"
+          onClick={() => closeDrawer()}
+          className="fixed inset-0 z-30 bg-black/50 backdrop-blur-xs md:hidden"
+        />
+      )}
+      <header
       className={`fixed top-0 right-0 left-0 z-40 border-b border-[var(--hairline)] bg-[var(--bg-canvas)]/92 text-[var(--ink-primary)] backdrop-blur-md transition-opacity duration-250 ${
         cutReady ? 'opacity-100' : 'pointer-events-none opacity-0'
       }`}
@@ -347,5 +369,6 @@ export default function Navbar({
         </div>
       )}
     </header>
+    </>
   )
 }

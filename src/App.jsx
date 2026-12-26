@@ -25,12 +25,17 @@ export default function App() {
   const replayCurtainRef = useRef(null)
   const isTransitioningRef = useRef(false)
 
+  const [isUnknownRoute] = useState(() => {
+    if (typeof window === 'undefined') return false
+    const path = window.location.pathname
+    return path !== '/' && path !== '/index.html'
+  })
   const [initialDeepLink] = useState(() => {
     if (typeof window === 'undefined') return false
     const id = new URLSearchParams(window.location.search).get('project')
     return Boolean(id && PROJECTS.some((p) => p.id === id))
   })
-  const [cutReady, setCutReady] = useState(initialDeepLink)
+  const [cutReady, setCutReady] = useState(initialDeepLink || isUnknownRoute)
   const [revealKey, setRevealKey] = useState(0)
   const [theme, setTheme] = useState(() => {
     if (typeof window === 'undefined') return 'dark'
@@ -141,7 +146,7 @@ export default function App() {
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, theme)
     } catch {
-      // Ignore storage access restrictions in hardened/private browsing contexts
+      void 0
     }
     document
       .getElementById('meta-theme-color')
@@ -293,10 +298,14 @@ export default function App() {
   }
 
   useEffect(() => {
+    if (isUnknownRoute) {
+      document.title = '404 — Route Not Found | Aryan Birmole'
+      return
+    }
     document.title = modalState?.project
       ? `${modalState.project.title} — Aryan Birmole`
       : 'Aryan Birmole — Web Developer | Portfolio'
-  }, [modalState])
+  }, [isUnknownRoute, modalState])
 
   const openProjectModal = useCallback((project, tab = 'overview') => {
     if (!project) return
@@ -352,6 +361,31 @@ export default function App() {
         '+=0.08'
       )
       .set(overlay, { display: 'none' })
+  }
+
+  if (isUnknownRoute) {
+    return (
+      <div className="velocity-grid flex min-h-svh flex-col items-center justify-center overflow-x-clip bg-[var(--bg-canvas)] px-5 py-16 text-[var(--ink-primary)]">
+        <Cursor />
+        <main className="w-full max-w-xl rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-canvas)] p-7 sm:p-10">
+          <p className="font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.16em] text-[var(--crimson-ink)]">
+            404 // ROUTE NOT FOUND
+          </p>
+          <h1 className="font-display mt-3 text-[length:var(--text-heading)] font-bold leading-[0.94] tracking-wide text-[var(--ink-primary)]">
+            THIS PAGE DOES NOT EXIST.
+          </h1>
+          <p className="mt-4 text-[length:var(--text-body)] leading-[1.618] text-[var(--ink-muted)]">
+            The requested URL was not found on this portfolio. Return to the main page to browse projects, experience, and contact details.
+          </p>
+          <a
+            href="/"
+            className="mt-6 inline-flex h-11 items-center justify-center rounded-[2px] bg-[#E11D48] px-6 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.15em] text-[#F5F5F2] transition duration-150 hover:bg-[#BE123C] active:scale-[0.98]"
+          >
+            RETURN HOME
+          </a>
+        </main>
+      </div>
+    )
   }
 
   return (

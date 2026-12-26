@@ -47,13 +47,11 @@ export default function ProjectIndex({
     }
   }, [])
 
-  // Set initial bar position cleanly once mounted
   useLayoutEffect(() => {
     const layers = [layer1Ref.current, layer2Ref.current, layer3Ref.current].filter(Boolean)
     gsap.set(layers, { xPercent: prevIdxRef.current * 100 })
   }, [])
 
-  // Resume continuous rotation whenever user scrolls away from #work
   useEffect(() => {
     const section = sectionRef.current
     if (!section) return
@@ -71,7 +69,6 @@ export default function ProjectIndex({
     return () => observer.disconnect()
   }, [onUnlockCarousel])
 
-  // Resume continuous rotation whenever user clicks any other page button or link
   useEffect(() => {
     const onDocumentClick = (e) => {
       const target = e.target
@@ -87,7 +84,6 @@ export default function ProjectIndex({
     return () => document.removeEventListener('click', onDocumentClick, true)
   }, [onUnlockCarousel])
 
-  // Directional bar sweep (with seamless wrap-around) + calm info panel slide
   useLayoutEffect(() => {
     const prevIdx = prevIdxRef.current
     if (activeIdx === prevIdx && selectionSeq === handledSeqRef.current) return
@@ -170,7 +166,6 @@ export default function ProjectIndex({
     }
   }, [activeIdx, selectionDir, selectionSeq])
 
-  // Trigger project switch only after cursor crosses 30% past boundary into adjacent button
   const handleBarPointerMove = (e) => {
     if (e.pointerType !== 'mouse') return
     const rect = e.currentTarget.getBoundingClientRect()
@@ -197,7 +192,6 @@ export default function ProjectIndex({
     onSelectProject?.(targetProject.id, dir, 'spin', true)
   }
 
-  // First scroll screen smoothly down to below inspect button, then open subsections popup
   const handleGoToInspect = useCallback(
     (project) => {
       if (inspectTimerRef.current) clearTimeout(inspectTimerRef.current)
@@ -247,7 +241,6 @@ export default function ProjectIndex({
             onGoToInspect={handleGoToInspect}
           />
 
-          {/* Full-width project name tabs — 30% cursor crossing threshold + wrap-around 3-color sweep */}
           <div
             role="tablist"
             aria-label="Select project"
@@ -324,7 +317,6 @@ export default function ProjectIndex({
             })}
           </div>
 
-          {/* Info strip below — slower smooth directional movement only */}
           <div
             id="project-inspect-bar"
             className="mt-7 overflow-hidden border-t border-[var(--hairline)] pt-7"

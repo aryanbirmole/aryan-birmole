@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta id="meta-theme-color" name="theme-color" content="#0E0E10" />
+    <title>404 — Route Not Found | Aryan Birmole</title>
+    <link rel="icon" type="image/svg+xml" href="/ab-favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      try {
+        var savedTheme = localStorage.getItem('aryan-portfolio-theme');
+        var activeTheme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark';
+        document.documentElement.setAttribute('data-theme', activeTheme);
+        var themeMeta = document.getElementById('meta-theme-color');
+        if (themeMeta) {
+          themeMeta.setAttribute('content', activeTheme === 'light' ? '#F3F3F5' : '#0E0E10');
+        }
+      } catch (e) {}
+    </script>
+    <style>
+      :root,
+      [data-theme="dark"] {
+        --bg-canvas: #0e0e10;
+        --ink-primary: #f5f5f2;
+        --ink-muted: #9ca1ae;
+        --hairline: rgba(245, 245, 242, 0.16);
+        --dot-matrix: rgba(245, 245, 242, 0.11);
+      }
+      [data-theme="light"] {
+        --bg-canvas: #f3f3f5;
+        --ink-primary: #111216;
+        --ink-muted: #525663;
+        --hairline: rgba(17, 18, 22, 0.18);
+        --dot-matrix: rgba(17, 18, 22, 0.16);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        min-height: 100%;
+        overflow-x: clip;
+        background-color: var(--bg-canvas);
+        color: var(--ink-primary);
+        font-family: "Space Grotesk", system-ui, sans-serif;
+      }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100svh;
+        padding: 24px;
+        background-image: radial-gradient(circle, var(--dot-matrix) 1px, transparent 1px);
+        background-size: 28px 28px;
+      }
+      main {
+        width: 100%;
+        max-width: 560px;
+        border: 1px solid var(--hairline);
+        background-color: var(--bg-canvas);
+        padding: 36px 28px;
+        border-radius: 2px;
+      }
+      .code {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        color: #e11d48;
+      }
+      h1 {
+        margin-top: 12px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: clamp(2.25rem, 8vw, 3.5rem);
+        font-weight: 800;
+        line-height: 0.94;
+        letter-spacing: 0.02em;
+      }
+      p {
+        margin-top: 14px;
+        font-size: 16px;
+        line-height: 1.618;
+        color: var(--ink-muted);
+      }
+      a {
+        margin-top: 24px;
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 22px;
+        border-radius: 2px;
+        background-color: #e11d48;
+        color: #f5f5f2;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.15em;
+        text-decoration: none;
+        transition: background-color 150ms ease;
+      }
+      a:hover {
+        background-color: #be123c;
+      }
+      a:focus-visible {
+        outline: 2px solid #e11d48;
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="code">404 // ROUTE NOT FOUND</div>
+      <h1>THIS PAGE DOES NOT EXIST.</h1>
+      <p>The requested URL was not found on this portfolio. Return to the main page to view projects, experience, and contact details.</p>
+      <a href="/">RETURN HOME</a>
+    </main>
+  </body>
+</html>

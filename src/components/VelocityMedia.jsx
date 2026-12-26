@@ -7,6 +7,7 @@ export default function VelocityMedia({
   height,
   active = true,
   loading = 'lazy',
+  fetchPriority,
   fit = 'cover',
   className = '',
 }) {
@@ -150,6 +151,7 @@ export default function VelocityMedia({
             width={width}
             height={height}
             loading={loading}
+            fetchPriority={fetchPriority}
             decoding="async"
             onError={() => setImgError(true)}
             className="h-full w-full rounded-[2px] border border-white/10 object-contain shadow-lg"
@@ -165,6 +167,7 @@ export default function VelocityMedia({
         width={width}
         height={height}
         loading={loading}
+        fetchPriority={fetchPriority}
         decoding="async"
         onError={() => setImgError(true)}
         className={`h-full w-full object-cover object-top ${className}`}

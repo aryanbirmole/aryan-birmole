@@ -80,7 +80,6 @@ export default function ProjectTurntable({
         return
       }
 
-      // Fast multi-revolution kinetic spin before landing and zooming in
       const spinSign = dir >= 0 ? -1 : 1
       if (spinSign < 0 && delta > 0) delta -= 360
       if (spinSign > 0 && delta < 0) delta += 360
@@ -258,12 +257,10 @@ export default function ProjectTurntable({
 
         slide.style.width = `${currentWidth}px`
         if (isSettledZoom) {
-          // Remove transform/filter at rest so browser renders crisp 1:1 native text and screenshots
           slide.style.transform = 'none'
           slide.style.filter = 'none'
           slide.style.willChange = 'auto'
         } else {
-          // Per-slide perspective keeps all slides strictly on z=0 hit plane so left/right clicks work instantly at any angle
           slide.style.transform = `perspective(1200px) translate3d(${finalX.toFixed(1)}px, ${finalY.toFixed(1)}px, 0px) rotateY(${finalRotateY.toFixed(2)}deg) scale(${finalScale.toFixed(4)})`
           slide.style.filter =
             zp > 0.5 || depth > 0.92
@@ -312,7 +309,6 @@ export default function ProjectTurntable({
     s.startX = e.clientX
     s.lastX = e.clientX
     s.lastTime = performance.now()
-    // Note: Do NOT capture pointer in pointerdown — capturing early steals clicks from child slides and popup buttons
   }
 
   const handlePointerMove = (e) => {
@@ -359,7 +355,6 @@ export default function ProjectTurntable({
     const proj = projects[idx]
     if (!proj) return
 
-    // Inspection only happens via VIEW SUBSECTIONS button; single-clicking side screens rotates smoothly without locking
     if (isLocked && isZoomed && proj.id === activeId && idx === s.frontIdx) {
       return
     }
@@ -419,7 +414,6 @@ export default function ProjectTurntable({
       style={{ height: `${stageHeight}px`, touchAction: 'pan-y' }}
       className="relative mt-4 flex w-full cursor-grab items-center justify-center overflow-hidden select-none active:cursor-grabbing focus:outline-none"
     >
-      {/* Subtle floor turntable ring */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute right-[12%] bottom-4 left-[12%] h-16 rounded-[50%] border border-[var(--hairline-strong)]/55 bg-gradient-to-b from-[var(--bg-surface)]/35 to-transparent"
@@ -535,43 +529,33 @@ export default function ProjectTurntable({
                 />
               </div>
 
-              {/* Meaningful details drawer revealed after zoom-in — single button scrolling down to inspection bar */}
-              <div
-                className="grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                style={{
-                  gridTemplateRows: showMeaningfulZoomInfo ? '1fr' : '0fr',
-                  opacity: showMeaningfulZoomInfo ? 1 : 0,
-                }}
-                aria-hidden={!showMeaningfulZoomInfo}
-              >
-                <div className="overflow-hidden">
-                  <div className="border-t border-[var(--hairline)] bg-[var(--bg-surface)] px-4 py-3 sm:px-5 sm:py-3.5">
-                    <p className="text-[length:var(--text-body)] leading-relaxed text-[var(--ink-primary)]/90">
-                      {project.highlights[0]}
-                    </p>
-                    <div
-                      className="mt-3 flex flex-wrap items-center justify-between gap-2.5"
-                      data-stop-stage-drag="true"
+              {showMeaningfulZoomInfo && (
+                <div className="tab-panel-enter border-t border-[var(--hairline)] bg-[var(--bg-surface)] px-4 py-3 sm:px-5 sm:py-3.5">
+                  <p className="text-[length:var(--text-body)] leading-relaxed text-[var(--ink-primary)]/90">
+                    {project.highlights[0]}
+                  </p>
+                  <div
+                    className="mt-3 flex flex-wrap items-center justify-between gap-2.5"
+                    data-stop-stage-drag="true"
+                  >
+                    <span className="font-mono text-[length:var(--text-micro)] text-[var(--ink-muted)]">
+                      {project.stack.slice(0, 4).join(' / ')}
+                    </span>
+                    <button
+                      type="button"
+                      data-cursor="inspect"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        onGoToInspect?.(project)
+                      }}
+                      className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[2px] bg-[var(--crimson)] px-4 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.14em] text-[#F5F5F2] transition duration-150 hover:bg-[#BE123C] active:scale-[0.97]"
                     >
-                      <span className="font-mono text-[length:var(--text-micro)] text-[var(--ink-muted)]">
-                        {project.stack.slice(0, 4).join(' / ')}
-                      </span>
-                      <button
-                        type="button"
-                        data-cursor="inspect"
-                        onClick={(e) => {
-                          e.stopPropagation()
-                          onGoToInspect?.(project)
-                        }}
-                        className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[2px] bg-[var(--crimson)] px-4 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.14em] text-[#F5F5F2] transition duration-150 hover:bg-[#BE123C] active:scale-[0.97]"
-                      >
-                        <Layers className="h-3.5 w-3.5 text-[#FACC15]" />
-                        <span>VIEW SUBSECTIONS</span>
-                      </button>
-                    </div>
+                      <Layers className="h-3.5 w-3.5 text-[#FACC15]" />
+                      <span>VIEW SUBSECTIONS</span>
+                    </button>
                   </div>
                 </div>
-              </div>
+              )}
             </div>
           )
         })}

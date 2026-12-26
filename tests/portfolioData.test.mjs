@@ -116,11 +116,13 @@ test('PROJECTS entries have valid URLs, complete case studies, and existing imag
 test('SEO assets in public directory reference canonical domain', () => {
   const ogCard = path.join(PUBLIC_DIR, 'og-card.png')
   const favicon = path.join(PUBLIC_DIR, 'ab-favicon.svg')
+  const notFound = path.join(PUBLIC_DIR, '404.html')
   const robots = path.join(PUBLIC_DIR, 'robots.txt')
   const sitemap = path.join(PUBLIC_DIR, 'sitemap.xml')
 
   assert.ok(fs.existsSync(ogCard) && fs.statSync(ogCard).size > 0)
   assert.ok(fs.existsSync(favicon) && fs.statSync(favicon).size > 0)
+  assert.ok(fs.existsSync(notFound) && fs.statSync(notFound).size > 0)
   assert.match(fs.readFileSync(robots, 'utf8'), /https:\/\/aryanbirmole\.vercel\.app\/sitemap\.xml/)
   assert.match(fs.readFileSync(sitemap, 'utf8'), /<loc>https:\/\/aryanbirmole\.vercel\.app\/<\/loc>/)
 })

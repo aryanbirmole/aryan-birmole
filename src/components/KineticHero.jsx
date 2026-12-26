@@ -311,11 +311,11 @@ export default function KineticHero({
         }}
       >
         <div
-          className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
+          className={`pointer-events-none absolute inset-0 transition-opacity duration-240 ${
             raysActive ? 'opacity-85' : 'opacity-0'
           }`}
         >
-          <VelocityMedia src={PROFILE.heroImage} active={raysActive} />
+          <VelocityMedia src={PROFILE.heroImage} active={raysActive} loading="eager" fetchPriority="high" />
         </div>
 
         <div className="relative z-10 mx-auto flex h-full w-full max-w-6xl flex-col justify-between px-5 pt-24 pb-8 sm:px-8 sm:pt-28 sm:pb-16">

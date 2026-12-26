@@ -38,3 +38,6 @@ Desktop.ini
 *.njsproj
 *.sln
 *.sw?
+
+# Local design notes
+DESIGN.md

@@ -4,9 +4,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-/**
- * Reveals items once as they enter the viewport using an inset clip-path and subtle lift.
- */
 export function useScrollReveal(
   sectionRef,
   itemRefs,
