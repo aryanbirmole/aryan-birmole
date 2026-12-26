@@ -136,6 +136,19 @@
   box-shadow: 0 -24px 60px rgba(17, 18, 22, 0.16);
 }
 
+.skill-deck-stage {
+  perspective: 1400px;
+}
+
+.skill-card-3d {
+  transform-style: preserve-3d;
+}
+
+.skill-card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
 @media (hover: hover) and (pointer: fine) {
   html.has-tactical-cursor,
   html.has-tactical-cursor * {
