@@ -4,6 +4,7 @@ import { ArrowUpRight, Layers } from 'lucide-react'
 import { PROJECTS } from '../data/portfolioData'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import ProjectTurntable from './ProjectTurntable'
+import RollText from './RollText'
 
 export default function ProjectIndex({
   activeId,
@@ -347,10 +348,10 @@ export default function ProjectIndex({
                   type="button"
                   data-cursor="inspect"
                   onClick={() => onOpenProjectModal(activeProject, 'overview')}
-                  className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-5 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.15em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] hover:bg-[var(--bg-surface-hover)] active:scale-[0.98]"
+                  className="group inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-5 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.15em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] hover:bg-[var(--bg-surface-hover)] active:scale-[0.98]"
                 >
                   <Layers className="h-3.5 w-3.5 text-[var(--signal-yellow)]" />
-                  <span>INSPECT SUBSECTIONS</span>
+                  <RollText>INSPECT SUBSECTIONS</RollText>
                 </button>
 
                 {activeProject.liveUrl && (
@@ -360,7 +361,7 @@ export default function ProjectIndex({
                     rel="noopener noreferrer"
                     className="group inline-flex h-11 items-center justify-center gap-2 rounded-[2px] bg-[var(--crimson)] px-5 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.15em] text-[#F5F5F2] transition duration-150 hover:bg-[#BE123C] active:scale-[0.98]"
                   >
-                    <span>LIVE DEMO</span>
+                    <RollText>LIVE DEMO</RollText>
                     <ArrowUpRight className="h-3.5 w-3.5 text-[#FACC15] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
                 )}

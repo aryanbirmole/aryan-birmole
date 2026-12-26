@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { SkipForward } from 'lucide-react'
 import { PROFILE } from '../data/portfolioData'
+import RollText from './RollText'
 import VelocityMedia from './VelocityMedia'
 
 const CURRENT_YEAR = new Date().getFullYear()
@@ -348,9 +349,9 @@ export default function KineticHero({
                   e.preventDefault()
                   onScrollTo('#work')
                 }}
-                className="inline-flex h-11 items-center justify-center rounded-[2px] bg-[#E11D48] px-6 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.15em] text-[#F5F5F2] transition duration-150 hover:bg-[#BE123C] active:scale-[0.98]"
+                className="group inline-flex h-11 items-center justify-center rounded-[2px] bg-[#E11D48] px-6 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.15em] text-[#F5F5F2] transition duration-150 hover:bg-[#BE123C] active:scale-[0.98]"
               >
-                PROJECT INDEX
+                <RollText>PROJECT INDEX</RollText>
               </a>
               <a
                 href="#contact"
@@ -359,9 +360,9 @@ export default function KineticHero({
                   e.preventDefault()
                   onScrollTo('#contact')
                 }}
-                className="inline-flex h-11 items-center justify-center rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-6 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.15em] text-[var(--ink-primary)] transition duration-150 hover:border-[#E11D48] hover:bg-[var(--bg-surface-hover)] active:scale-[0.98]"
+                className="group inline-flex h-11 items-center justify-center rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-6 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.15em] text-[var(--ink-primary)] transition duration-150 hover:border-[#E11D48] hover:bg-[var(--bg-surface-hover)] active:scale-[0.98]"
               >
-                CONTACT
+                <RollText>CONTACT</RollText>
               </a>
             </div>
           </div>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react'
 import { PROFILE } from '../data/portfolioData'
+import RollText from './RollText'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
@@ -67,18 +68,18 @@ export default function AboutFooter({ onScrollTo }) {
                   type="button"
                   data-cursor="copy"
                   onClick={handleCopyEmail}
-                  className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] px-4 font-mono text-[length:var(--text-micro)] tracking-[0.14em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] active:scale-[0.97]"
+                  className="group inline-flex h-11 cursor-pointer items-center gap-2 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] px-4 font-mono text-[length:var(--text-micro)] tracking-[0.14em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] active:scale-[0.97]"
                   title="Copy email address"
                 >
                   {copyFeedback?.status === 'success' ? (
                     <>
                       <Check className="h-3.5 w-3.5 text-[#10B981]" />
-                      <span>COPIED</span>
+                      <RollText>COPIED</RollText>
                     </>
                   ) : (
                     <>
                       <Copy className="h-3.5 w-3.5 text-[var(--signal-yellow)]" />
-                      <span>COPY EMAIL</span>
+                      <RollText>COPY EMAIL</RollText>
                     </>
                   )}
                 </button>
@@ -104,18 +105,18 @@ export default function AboutFooter({ onScrollTo }) {
                 href={PROFILE.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-1.5 transition duration-150 hover:text-[var(--ink-primary)] active:scale-[0.97]"
+                className="group inline-flex min-h-[44px] items-center gap-1.5 transition duration-150 hover:text-[var(--ink-primary)] active:scale-[0.97]"
               >
-                <span>GITHUB</span>
+                <RollText>GITHUB</RollText>
                 <ArrowUpRight className="h-3.5 w-3.5 text-[var(--crimson)]" />
               </a>
               <a
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-1.5 transition duration-150 hover:text-[var(--ink-primary)] active:scale-[0.97]"
+                className="group inline-flex min-h-[44px] items-center gap-1.5 transition duration-150 hover:text-[var(--ink-primary)] active:scale-[0.97]"
               >
-                <span>LINKEDIN</span>
+                <RollText>LINKEDIN</RollText>
                 <ArrowUpRight className="h-3.5 w-3.5 text-[var(--signal-yellow)]" />
               </a>
             </div>
@@ -138,10 +139,10 @@ export default function AboutFooter({ onScrollTo }) {
                   window.scrollTo({ top: 0, behavior: 'smooth' })
                 }
               }}
-              className="inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] px-3.5 font-mono text-[length:var(--text-micro)] tracking-[0.14em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] active:scale-[0.97]"
+              className="group inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] px-3.5 font-mono text-[length:var(--text-micro)] tracking-[0.14em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] active:scale-[0.97]"
               aria-label="Scroll back to top"
             >
-              <span>TOP</span>
+              <RollText>TOP</RollText>
               <ArrowUp className="h-3.5 w-3.5 text-[var(--crimson)]" />
             </button>
           </div>

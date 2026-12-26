@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import gsap from 'gsap'
 import Lenis from 'lenis'
 import { ArrowUpRight, Check, Link2, X } from 'lucide-react'
+import RollText from './RollText'
 import VelocityMedia from './VelocityMedia'
 
 const FOCUSABLE_SELECTOR =
@@ -473,7 +474,7 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
                     rel="noopener noreferrer"
                     className="group inline-flex h-11 w-full items-center justify-between gap-2 rounded-[2px] bg-[var(--crimson)] px-4 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.14em] text-[#F5F5F2] transition duration-150 hover:bg-[#BE123C] active:scale-[0.98] sm:w-auto sm:justify-center"
                   >
-                    <span>LIVE DEMO</span>
+                    <RollText>LIVE DEMO</RollText>
                     <ArrowUpRight className="h-3.5 w-3.5 text-[#FACC15] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
                 )}
@@ -484,7 +485,7 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
                     rel="noopener noreferrer"
                     className="group inline-flex h-11 w-full items-center justify-between gap-2 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-4 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.14em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] active:scale-[0.98] sm:w-auto sm:justify-center"
                   >
-                    <span>FRONTEND REPO</span>
+                    <RollText>FRONTEND REPO</RollText>
                     <ArrowUpRight className="h-3.5 w-3.5 text-[var(--crimson)]" />
                   </a>
                 )}
@@ -495,7 +496,7 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
                     rel="noopener noreferrer"
                     className="group inline-flex h-11 w-full items-center justify-between gap-2 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-4 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.14em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] active:scale-[0.98] sm:w-auto sm:justify-center"
                   >
-                    <span>BACKEND REPO</span>
+                    <RollText>BACKEND REPO</RollText>
                     <ArrowUpRight className="h-3.5 w-3.5 text-[var(--signal-yellow)]" />
                   </a>
                 )}
@@ -506,7 +507,7 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
                     rel="noopener noreferrer"
                     className="group inline-flex h-11 w-full items-center justify-between gap-2 rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-surface)] px-4 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.14em] text-[var(--ink-primary)] transition duration-150 hover:border-[var(--crimson)] active:scale-[0.98] sm:w-auto sm:justify-center"
                   >
-                    <span>VIEW ON GITHUB</span>
+                    <RollText>VIEW ON GITHUB</RollText>
                     <ArrowUpRight className="h-3.5 w-3.5 text-[var(--crimson-ink)]" />
                   </a>
                 )}

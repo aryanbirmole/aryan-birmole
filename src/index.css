@@ -407,8 +407,42 @@
   }
 }
 
+.cta-roll {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.cta-roll-track {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.cta-roll-clone {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .cta-roll-track,
+  .group:focus-visible .cta-roll-track {
+    transform: translateY(-100%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tab-panel-enter {
     animation: none;
+  }
+
+  .cta-roll-track {
+    transition: none;
+    transform: none !important;
   }
 }
