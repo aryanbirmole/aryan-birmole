@@ -59,8 +59,8 @@ export default function VelocityMedia({
         document.documentElement.getAttribute('data-theme') === 'light'
 
       ctx.fillStyle = isLight
-        ? 'rgba(244, 244, 246, 0.28)'
-        : 'rgba(14, 14, 16, 0.24)'
+        ? 'rgba(247, 247, 245, 0.28)'
+        : 'rgba(9, 9, 11, 0.24)'
       ctx.fillRect(0, 0, w, h)
 
       const vx = w * 0.72

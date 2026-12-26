@@ -150,7 +150,7 @@ export default function App() {
     }
     document
       .getElementById('meta-theme-color')
-      ?.setAttribute('content', theme === 'light' ? '#F3F3F5' : '#0E0E10')
+      ?.setAttribute('content', theme === 'light' ? '#F7F7F5' : '#09090B')
   }, [theme])
 
   useEffect(() => {

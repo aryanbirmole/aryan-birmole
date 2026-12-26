@@ -4,13 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
-    <meta id="meta-theme-color" name="theme-color" content="#0E0E10" />
+    <meta id="meta-theme-color" name="theme-color" content="#09090B" />
     <title>404 — Route Not Found | Aryan Birmole</title>
     <link rel="icon" type="image/svg+xml" href="/ab-favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -20,25 +20,25 @@
         document.documentElement.setAttribute('data-theme', activeTheme);
         var themeMeta = document.getElementById('meta-theme-color');
         if (themeMeta) {
-          themeMeta.setAttribute('content', activeTheme === 'light' ? '#F3F3F5' : '#0E0E10');
+          themeMeta.setAttribute('content', activeTheme === 'light' ? '#F7F7F5' : '#09090B');
         }
       } catch (e) {}
     </script>
     <style>
       :root,
       [data-theme="dark"] {
-        --bg-canvas: #0e0e10;
+        --bg-canvas: #09090b;
         --ink-primary: #f5f5f2;
         --ink-muted: #9ca1ae;
-        --hairline: rgba(245, 245, 242, 0.16);
-        --dot-matrix: rgba(245, 245, 242, 0.11);
+        --hairline: rgba(245, 245, 242, 0.14);
+        --dot-matrix: rgba(245, 245, 242, 0.1);
       }
       [data-theme="light"] {
-        --bg-canvas: #f3f3f5;
+        --bg-canvas: #f7f7f5;
         --ink-primary: #111216;
         --ink-muted: #525663;
-        --hairline: rgba(17, 18, 22, 0.18);
-        --dot-matrix: rgba(17, 18, 22, 0.16);
+        --hairline: rgba(17, 18, 22, 0.16);
+        --dot-matrix: rgba(17, 18, 22, 0.14);
       }
       * {
         box-sizing: border-box;
@@ -51,7 +51,7 @@
         overflow-x: clip;
         background-color: var(--bg-canvas);
         color: var(--ink-primary);
-        font-family: "Space Grotesk", system-ui, sans-serif;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
       }
       body {
         display: flex;

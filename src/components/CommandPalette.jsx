@@ -362,7 +362,7 @@ export default function CommandPalette({
       <div
         ref={dialogRef}
         data-cursor="search"
-        className="w-full max-w-xl overflow-hidden rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] shadow-2xl"
+        className="surface-bevel w-full max-w-xl overflow-hidden rounded-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 border-b border-[var(--hairline)] px-4 py-3.5">

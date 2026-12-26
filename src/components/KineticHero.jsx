@@ -319,7 +319,10 @@ export default function KineticHero({
         </div>
 
         <div className="relative z-10 mx-auto flex h-full w-full max-w-6xl flex-col justify-between px-5 pt-24 pb-8 sm:px-8 sm:pt-28 sm:pb-16">
-          <div ref={summaryRef} className="flex justify-end">
+          <div ref={summaryRef} className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <span className="font-mono text-[length:var(--text-micro)] tracking-[0.16em] text-[var(--ink-muted)]">
+              {PROFILE.location.toUpperCase()}
+            </span>
             <p className="max-w-xs text-[length:var(--text-body)] leading-relaxed text-[var(--ink-primary)]/85">
               {PROFILE.summary}
             </p>
@@ -327,7 +330,7 @@ export default function KineticHero({
 
           <div className="flex flex-col justify-between gap-6 sm:gap-8 lg:flex-row lg:items-end">
             <div ref={headlineRef}>
-              <h1 className="font-display text-[length:var(--text-display)] font-extrabold leading-[0.88] tracking-tight text-[var(--ink-primary)]">
+              <h1 className="font-display text-[length:var(--text-display)] font-extrabold leading-[0.88] tracking-[-0.02em] text-[var(--ink-primary)]">
                 ENGINEERED FOR
                 <br />
                 VELOCITY <span className="text-[#E11D48]">&amp;</span> PRECISION

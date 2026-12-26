@@ -246,7 +246,7 @@ export default function ProjectIndex({
             aria-label="Select project"
             data-project-keep-lock="true"
             onPointerMove={handleBarPointerMove}
-            className="relative mt-6 grid h-11 w-full grid-cols-3 overflow-hidden rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)]"
+            className="surface-bevel relative mt-6 grid h-11 w-full grid-cols-3 overflow-hidden rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)]"
           >
             <div
               ref={layer1Ref}

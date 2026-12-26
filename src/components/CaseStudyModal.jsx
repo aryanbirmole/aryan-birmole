@@ -232,7 +232,7 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
       <div
         ref={panelRef}
         data-lenis-prevent
-        className="max-h-[90dvh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-t-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] shadow-2xl sm:max-h-[90vh] sm:rounded-[2px]"
+        className="surface-bevel max-h-[90dvh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-t-[2px] border border-[var(--hairline-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] shadow-2xl sm:max-h-[90vh] sm:rounded-[2px]"
         onClick={(e) => e.stopPropagation()}
       >
         <div ref={contentRef}>
