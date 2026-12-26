@@ -416,10 +416,17 @@ export default function ProjectTurntable({
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[12%] bottom-4 left-[12%] h-16 rounded-[50%] border border-[var(--hairline-strong)]/55 bg-gradient-to-b from-[var(--bg-surface)]/35 to-transparent"
-        style={{ transform: 'perspective(900px) rotateX(78deg)' }}
+        style={{ background: 'var(--turntable-floor-shadow)' }}
+        className={`pointer-events-none absolute bottom-3 left-1/2 flex h-11 -translate-x-1/2 items-center justify-center rounded-[50%] transition-[width,opacity] duration-300 ease-out motion-reduce:transition-none ${
+          isLocked && isZoomed && zoomedReady
+            ? 'w-[78%] max-w-[560px] opacity-100'
+            : 'w-[56%] max-w-[400px] opacity-90'
+        }`}
       >
-        <div className="absolute inset-[22%] rounded-[50%] border border-[var(--hairline)]" />
+        <span
+          style={{ background: 'var(--turntable-floor-line)' }}
+          className="block h-[1px] w-[72%] opacity-80"
+        />
       </div>
 
       <div className="relative flex h-full w-full items-center justify-center">
@@ -464,7 +471,7 @@ export default function ProjectTurntable({
                 className="pointer-events-none h-[1px] w-full"
               />
 
-              <div className="flex items-center justify-between border-b border-[var(--hairline)] bg-[var(--bg-surface)] px-3 py-1.5">
+              <div className="surface-bevel flex items-center justify-between border-b border-[var(--hairline)] bg-[var(--bg-surface)] px-3 py-1.5">
                 <div className="flex min-w-0 items-center gap-2">
                   <span
                     className="h-2 w-[3px] shrink-0"

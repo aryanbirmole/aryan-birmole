@@ -19,6 +19,8 @@
   --scroll-thumb: #2b2d36;
   --slide-shadow-front: 0 28px 56px -14px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(245, 245, 242, 0.14);
   --slide-shadow-rear: 0 14px 28px -10px rgba(0, 0, 0, 0.5);
+  --turntable-floor-shadow: radial-gradient(ellipse at center, rgba(245, 245, 242, 0.16) 0%, rgba(245, 245, 242, 0.055) 48%, transparent 74%);
+  --turntable-floor-line: linear-gradient(90deg, transparent, rgba(245, 245, 242, 0.24), transparent);
   --slide-specular: rgba(255, 255, 255, 0.22);
   --slide-glaze: rgba(255, 255, 255, 0.05);
   --text-display: clamp(2.25rem, 10.5vw, 6rem);
@@ -45,6 +47,8 @@
   --scroll-thumb: #bfc2cc;
   --slide-shadow-front: 0 26px 50px -14px rgba(17, 18, 22, 0.2), 0 6px 16px -6px rgba(17, 18, 22, 0.12);
   --slide-shadow-rear: 0 12px 24px -10px rgba(17, 18, 22, 0.12);
+  --turntable-floor-shadow: radial-gradient(ellipse at center, rgba(17, 18, 22, 0.2) 0%, rgba(17, 18, 22, 0.08) 48%, transparent 74%);
+  --turntable-floor-line: linear-gradient(90deg, transparent, rgba(17, 18, 22, 0.14), transparent);
   --slide-specular: rgba(255, 255, 255, 0.85);
   --slide-glaze: rgba(255, 255, 255, 0.16);
 }
