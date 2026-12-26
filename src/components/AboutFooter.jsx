@@ -49,7 +49,7 @@ export default function AboutFooter({ onScrollTo }) {
               OPEN TO INTERNSHIPS &amp; WEB PROJECTS.
             </h2>
             <p className="mt-5 max-w-xl text-[length:var(--text-body)] leading-[1.618] text-[var(--ink-muted)]">
-              Currently in my 2nd year of B.Sc. IT at Jai Hind College and interning at Prodigy InfoTech. Open to frontend &amp; full-stack opportunities using React, Node.js, Express, and MySQL.
+              Currently in my 2nd year of B.Sc. IT at Jai Hind College and interning at Prodigy InfoTech. Open to frontend &amp; full-stack opportunities using React 19, Framer Motion, Node.js, Express 5, and MySQL / TiDB Cloud.
             </p>
           </div>
 

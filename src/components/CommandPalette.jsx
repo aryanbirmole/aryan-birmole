@@ -167,7 +167,7 @@ export default function CommandPalette({
         type: 'case-study',
         group: 'CASE STUDY',
         label: 'Read EaseAcad Architecture & Scope',
-        hint: 'React, Express, MySQL, JWT, Vercel, Render, Aiven',
+        hint: 'React 19, Framer Motion, Express 5, TiDB Cloud, JWT',
       },
       {
         id: 'nav-work',
@@ -195,7 +195,7 @@ export default function CommandPalette({
         target: '#skills',
         group: 'SECTIONS',
         label: 'Skills & Toolkit',
-        hint: '#skills — React, Node.js, MySQL, CSS3',
+        hint: '#skills — React 19, Framer Motion, Node.js, Express 5, MySQL',
         keywords: SKILL_GROUPS.flatMap((g) => g.items).join(' '),
       },
       {

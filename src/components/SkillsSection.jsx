@@ -388,7 +388,7 @@ export default function SkillsSection() {
             >
               <div
                 ref={flipperRef}
-                className="skill-card-3d relative h-[410px] w-full sm:h-[430px]"
+                className="skill-card-3d relative h-[430px] w-full sm:h-[446px]"
               >
                 <div
                   style={{ boxShadow: 'var(--slide-shadow-front)' }}
@@ -408,16 +408,16 @@ export default function SkillsSection() {
                     </span>
                   </div>
 
-                  <ul className="my-auto divide-y divide-[var(--hairline)]">
-                    {activeCardGroup.items.map((skill) => (
-                      <li
-                        key={skill}
-                        className="py-2 text-[length:var(--text-body)] text-[var(--ink-primary)]/90 sm:py-2.5"
-                      >
-                        {skill}
-                      </li>
-                    ))}
-                  </ul>
+                    <ul className="my-auto divide-y divide-[var(--hairline)]">
+                      {activeCardGroup.items.map((skill) => (
+                        <li
+                          key={skill}
+                          className="py-1.5 text-[length:var(--text-body)] text-[var(--ink-primary)]/90 sm:py-2"
+                        >
+                          {skill}
+                        </li>
+                      ))}
+                    </ul>
 
                   <div className="flex items-center justify-between border-t border-[var(--hairline)] pt-3 font-mono text-[length:var(--text-micro)] tracking-[0.14em] text-[var(--ink-muted)]">
                     <span className="truncate">
