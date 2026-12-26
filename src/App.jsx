@@ -154,6 +154,7 @@ export default function App() {
   }, [theme])
 
   useEffect(() => {
+    if (isUnknownRoute) return
     const onKeyDown = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
@@ -162,9 +163,10 @@ export default function App() {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [])
+  }, [isUnknownRoute])
 
   useEffect(() => {
+    if (isUnknownRoute) return
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (prefersReduced) return
 
@@ -189,7 +191,7 @@ export default function App() {
       lenis.destroy()
       lenisRef.current = null
     }
-  }, [])
+  }, [isUnknownRoute])
 
   useEffect(() => {
     if (!cutReady || modalState || paletteOpen) {

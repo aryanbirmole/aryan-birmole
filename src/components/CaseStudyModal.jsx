@@ -165,14 +165,14 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
       tl.fromTo(
         backdropRef.current,
         { opacity: 0 },
-        { opacity: 1, duration: 0.2, ease: 'power2.out' }
+        { opacity: 1, duration: 0.18, ease: 'power2.out' }
       ).to(
         clipProxy,
         {
           inset: 0,
           opacity: 1,
           y: 0,
-          duration: 0.26,
+          duration: 0.22,
           ease: 'power3.out',
           onUpdate: apply,
           onComplete: () => {
