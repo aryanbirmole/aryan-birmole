@@ -1,9 +1,12 @@
 import { useRef } from 'react'
 import { COURSEWORK_AND_FOCUS, EXPERIENCE } from '../data/portfolioData'
+import { usePushBack } from '../hooks/usePushBack'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 
 export default function ExperienceSection() {
   const sectionRef = useRef(null)
+  const frameRef = useRef(null)
+  const dimRef = useRef(null)
   const itemRefs = useRef([])
 
   useScrollReveal(sectionRef, itemRefs, {
@@ -13,9 +16,18 @@ export default function ExperienceSection() {
     yOffset: 16,
   })
 
+  usePushBack(sectionRef, frameRef, dimRef)
+
   return (
-    <section id="experience" ref={sectionRef} className="bg-transparent">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+    <section
+      id="experience"
+      ref={sectionRef}
+      className="velocity-grid pushback-sheet relative z-[3] flex min-h-svh flex-col justify-center overflow-hidden border-t border-[var(--hairline-strong)] bg-[var(--bg-canvas)]"
+    >
+      <div
+        ref={frameRef}
+        className="mx-auto w-full max-w-6xl px-5 py-20 will-change-transform sm:px-8 sm:py-24"
+      >
         <div className="border-b border-[var(--hairline-strong)] pb-6">
           <h2 className="font-display text-[length:var(--text-heading)] font-bold leading-none tracking-wide text-[var(--ink-primary)]">
             EXPERIENCE &amp; EDUCATION
@@ -85,6 +97,12 @@ export default function ExperienceSection() {
           </div>
         </div>
       </div>
+
+      <div
+        ref={dimRef}
+        aria-hidden="true"
+        className="pushback-dim pointer-events-none absolute inset-0 z-30 opacity-0"
+      />
     </section>
   )
 }

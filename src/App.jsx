@@ -219,12 +219,9 @@ export default function App() {
   }, [cutReady, modalState, paletteOpen])
 
   const scrollToTarget = useCallback((target, options = {}) => {
-    const isSectionSelector = typeof target === 'string' && target.startsWith('#')
-    const mobileOffset =
-      isSectionSelector && typeof window !== 'undefined' && window.innerWidth < 768 ? -24 : 0
     const resolvedOptions =
-      isSectionSelector && options.offset === undefined
-        ? { ...options, offset: mobileOffset }
+      typeof target === 'string' && target.startsWith('#') && options.offset === undefined
+        ? { ...options, offset: 0 }
         : options
 
     const lenis = lenisRef.current
@@ -238,7 +235,8 @@ export default function App() {
     } else if (typeof target === 'string') {
       const el = document.querySelector(target)
       if (!el) return
-      const top = el.getBoundingClientRect().top + window.scrollY + mobileOffset
+      const offset = resolvedOptions.offset ?? 0
+      const top = el.getBoundingClientRect().top + window.scrollY + offset
       window.scrollTo({ top: Math.max(0, top), behavior: options.immediate ? 'instant' : 'smooth' })
     }
   }, [])
@@ -446,7 +444,7 @@ export default function App() {
         <SkillsSection />
       </main>
 
-      <div className="relative z-10">
+      <div className="relative z-20">
         <AboutFooter onScrollTo={scrollToTarget} />
       </div>
 

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ArrowUpRight, Layers } from 'lucide-react'
 import { PROJECTS } from '../data/portfolioData'
+import { usePushBack } from '../hooks/usePushBack'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import ProjectTurntable from './ProjectTurntable'
 import RollText from './RollText'
@@ -25,6 +26,8 @@ export default function ProjectIndex({
   const activeProject = PROJECTS[activeIdx] || PROJECTS[0]
 
   const sectionRef = useRef(null)
+  const frameRef = useRef(null)
+  const dimRef = useRef(null)
   const contentRefs = useRef([])
   const infoPanelRef = useRef(null)
   const inspectTimerRef = useRef(null)
@@ -41,6 +44,8 @@ export default function ProjectIndex({
     stagger: 0.1,
     yOffset: 16,
   })
+
+  usePushBack(sectionRef, frameRef, dimRef)
 
   useEffect(() => {
     return () => {
@@ -215,8 +220,15 @@ export default function ProjectIndex({
   const indicatorWidthPct = 100 / PROJECTS.length
 
   return (
-    <section id="work" ref={sectionRef} className="relative bg-transparent">
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+    <section
+      id="work"
+      ref={sectionRef}
+      className="velocity-grid pushback-sheet relative z-[2] flex min-h-svh flex-col justify-center overflow-hidden border-t border-[var(--hairline-strong)] bg-[var(--bg-canvas)]"
+    >
+      <div
+        ref={frameRef}
+        className="mx-auto w-full max-w-6xl px-5 py-20 will-change-transform sm:px-8 sm:py-24"
+      >
         <div className="border-b border-[var(--hairline-strong)] pb-6">
           <h2 className="font-display text-[length:var(--text-heading)] font-bold leading-none tracking-wide text-[var(--ink-primary)]">
             PROJECT INDEX
@@ -370,6 +382,12 @@ export default function ProjectIndex({
           </div>
         </div>
       </div>
+
+      <div
+        ref={dimRef}
+        aria-hidden="true"
+        className="pushback-dim pointer-events-none absolute inset-0 z-30 opacity-0"
+      />
     </section>
   )
 }

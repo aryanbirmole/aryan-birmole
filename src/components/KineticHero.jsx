@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { SkipForward } from 'lucide-react'
 import { PROFILE } from '../data/portfolioData'
+import { usePushBack } from '../hooks/usePushBack'
 import RollText from './RollText'
 import VelocityMedia from './VelocityMedia'
 
@@ -14,6 +15,8 @@ export default function KineticHero({
   onScrollTo,
 }) {
   const wrapperRef = useRef(null)
+  const frameRef = useRef(null)
+  const dimRef = useRef(null)
   const maskRef = useRef(null)
   const leftOuterRef = useRef(null)
   const rightOuterRef = useRef(null)
@@ -34,6 +37,8 @@ export default function KineticHero({
       ? skipIntro || window.matchMedia('(prefers-reduced-motion: reduce)').matches
       : skipIntro
   )
+
+  usePushBack(wrapperRef, frameRef, dimRef)
 
   useLayoutEffect(() => {
     const wrapper = wrapperRef.current
@@ -245,12 +250,13 @@ export default function KineticHero({
     <section
       id="hero"
       ref={wrapperRef}
-      className="relative h-svh min-h-[520px] w-full overflow-hidden bg-[var(--bg-canvas)] text-[var(--ink-primary)] sm:min-h-[620px]"
+      className="relative z-[1] h-svh min-h-[520px] w-full overflow-hidden bg-[var(--bg-canvas)] text-[var(--ink-primary)] sm:min-h-[620px]"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-between bg-[#E11D48] p-6 text-white sm:p-10"
-      >
+      <div ref={frameRef} className="relative h-full w-full will-change-transform">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-between bg-[#E11D48] p-6 text-white sm:p-10"
+        >
         <div
           ref={topOuterRef}
           className="flex items-center justify-between font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.18em]"
@@ -289,19 +295,6 @@ export default function KineticHero({
           </span>
         </div>
       </div>
-
-      {showSkip && (
-        <button
-          ref={skipBtnRef}
-          type="button"
-          onClick={handleSkipIntro}
-          className="fixed z-30 inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[2px] border border-white/25 bg-[#121316]/95 px-3.5 py-1 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.18em] text-[#F5F5F2] shadow-lg backdrop-blur-xs transition duration-150 hover:border-[#FACC15] hover:text-[#FACC15] active:scale-[0.96] sm:px-3.5 [bottom:max(1.5rem,env(safe-area-inset-bottom))] [right:max(1.5rem,env(safe-area-inset-right))] sm:[bottom:max(2.5rem,env(safe-area-inset-bottom))] sm:[right:max(2.5rem,env(safe-area-inset-right))]"
-          aria-label="Skip opening sequence"
-        >
-          <span>SKIP</span>
-          <SkipForward className="h-3 w-3 text-[#FACC15]" />
-        </button>
-      )}
 
       <div
         ref={maskRef}
@@ -368,6 +361,26 @@ export default function KineticHero({
           </div>
         </div>
       </div>
+      </div>
+
+      <div
+        ref={dimRef}
+        aria-hidden="true"
+        className="pushback-dim pointer-events-none absolute inset-0 z-25 opacity-0"
+      />
+
+      {showSkip && (
+        <button
+          ref={skipBtnRef}
+          type="button"
+          onClick={handleSkipIntro}
+          className="fixed z-30 inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[2px] border border-white/25 bg-[#121316]/95 px-3.5 py-1 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.18em] text-[#F5F5F2] shadow-lg backdrop-blur-xs transition duration-150 hover:border-[#FACC15] hover:text-[#FACC15] active:scale-[0.96] sm:px-3.5 [bottom:max(1.5rem,env(safe-area-inset-bottom))] [right:max(1.5rem,env(safe-area-inset-right))] sm:[bottom:max(2.5rem,env(safe-area-inset-bottom))] sm:[right:max(2.5rem,env(safe-area-inset-right))]"
+          aria-label="Skip opening sequence"
+        >
+          <span>SKIP</span>
+          <SkipForward className="h-3 w-3 text-[#FACC15]" />
+        </button>
+      )}
     </section>
   )
 }

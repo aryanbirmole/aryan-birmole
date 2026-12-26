@@ -38,9 +38,12 @@ export default function AboutFooter({ onScrollTo }) {
   }
 
   return (
-    <footer id="contact" className="scroll-mt-20 bg-transparent">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-        <div className="grid gap-10 border-t border-[var(--hairline-strong)] pt-12 lg:grid-cols-[1.618fr_1fr] lg:gap-14 lg:pt-14">
+    <footer
+      id="contact"
+      className="velocity-grid pushback-sheet flex min-h-dvh flex-col justify-between border-t border-[var(--hairline-strong)] bg-[var(--bg-canvas)]"
+    >
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between px-5 pt-24 pb-10 sm:px-8 sm:pt-32 sm:pb-14">
+        <div className="my-auto grid gap-10 py-6 lg:grid-cols-[1.618fr_1fr] lg:gap-14">
           <div className="min-w-0">
             <h2 className="font-display text-[length:var(--text-heading)] font-bold leading-[0.95] tracking-wide text-[var(--ink-primary)]">
               OPEN TO INTERNSHIPS &amp; WEB PROJECTS.
