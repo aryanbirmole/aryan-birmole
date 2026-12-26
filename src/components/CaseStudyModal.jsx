@@ -330,7 +330,7 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
                       }
                     }}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-[2px] border px-3.5 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.14em] transition duration-150 active:scale-[0.97] ${
+                    className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-[2px] border px-3.5 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.14em] active:scale-[0.98] ${
                       selected
                         ? 'border-[var(--crimson)] bg-[var(--bg-surface)] text-[var(--ink-primary)]'
                         : 'border-transparent bg-transparent text-[var(--ink-muted)] hover:border-[var(--hairline)] hover:text-[var(--ink-primary)]'
@@ -359,7 +359,7 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
                 role="tabpanel"
                 id="case-panel-overview"
                 aria-labelledby="case-tab-overview"
-                className="tab-panel-enter space-y-6"
+                className="space-y-6"
               >
                 <div className="overflow-hidden rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)]">
                   <div className="aspect-video w-full">
@@ -390,7 +390,6 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
                 role="tabpanel"
                 id="case-panel-highlights"
                 aria-labelledby="case-tab-highlights"
-                className="tab-panel-enter"
               >
                 <h3 className="font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.16em] text-[var(--signal-yellow)]">
                   KEY HIGHLIGHTS
@@ -409,7 +408,6 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
                 role="tabpanel"
                 id="case-panel-architecture"
                 aria-labelledby="case-tab-architecture"
-                className="tab-panel-enter"
               >
                 <h3 className="font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.16em] text-[var(--signal-yellow)]">
                   SYSTEM ARCHITECTURE
@@ -438,7 +436,7 @@ export default function CaseStudyModal({ project, initialTab = 'overview', onClo
                 role="tabpanel"
                 id="case-panel-modules"
                 aria-labelledby="case-tab-modules"
-                className="tab-panel-enter grid gap-8 lg:grid-cols-[1.618fr_1fr]"
+                className="grid gap-8 lg:grid-cols-[1.618fr_1fr]"
               >
                 <div>
                   <h3 className="font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.16em] text-[var(--crimson-ink)]">

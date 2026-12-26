@@ -157,7 +157,7 @@ export default function ProjectIndex({
         {
           x: 0,
           opacity: 1,
-          duration: 0.28,
+          duration: 0.22,
           ease: 'power3.out',
           overwrite: true,
           clearProps: 'transform,opacity',
@@ -305,7 +305,7 @@ export default function ProjectIndex({
                     e.preventDefault()
                     onUnlockCarousel?.()
                   }}
-                  className={`relative z-40 flex h-11 min-w-0 cursor-pointer items-center justify-center px-1.5 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.06em] transition duration-150 active:scale-[0.98] sm:px-4 sm:tracking-[0.14em] ${
+                  className={`relative z-40 flex h-11 min-w-0 cursor-pointer items-center justify-center px-1.5 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.06em] active:scale-[0.98] sm:px-4 sm:tracking-[0.14em] ${
                     isSelected
                       ? 'text-[#F5F5F2]'
                       : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'

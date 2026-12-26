@@ -425,7 +425,7 @@ export default function CommandPalette({
                     data-cursor="search"
                     onMouseEnter={() => setActiveIndex(idx)}
                     onClick={() => executeCommand(cmd)}
-                    className={`flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-4 px-4 py-3 text-left transition duration-150 active:scale-[0.99] ${
+                    className={`flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-4 px-4 py-3 text-left active:scale-[0.99] ${
                       isSelected
                         ? 'bg-[var(--bg-surface-hover)] text-[var(--ink-primary)]'
                         : 'bg-transparent text-[var(--ink-muted)] hover:bg-[var(--bg-surface)]'
