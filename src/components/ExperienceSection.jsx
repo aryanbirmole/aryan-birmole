@@ -26,7 +26,7 @@ export default function ExperienceSection() {
     >
       <div
         ref={frameRef}
-        className="mx-auto w-full max-w-6xl px-5 py-20 will-change-transform sm:px-8 sm:py-24"
+        className="mx-auto w-full max-w-6xl px-5 pt-24 pb-16 will-change-transform sm:px-8 sm:py-24"
       >
         <div className="border-b border-[var(--hairline-strong)] pb-6">
           <h2 className="font-display text-[length:var(--text-heading)] font-bold leading-none tracking-wide text-[var(--ink-primary)]">

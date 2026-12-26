@@ -339,7 +339,7 @@ export default function Navbar({
             <button
               type="button"
               onClick={handleToggleMobile}
-              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] transition-[border-color,transform] duration-150 hover:border-[var(--crimson)] active:scale-[0.96] md:hidden"
+              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border border-transparent text-[var(--ink-primary)] transition-[background-color,border-color,transform] duration-150 hover:border-[var(--hairline)] hover:bg-[var(--bg-surface)] active:scale-[0.96] md:hidden"
               aria-label="Toggle navigation menu"
               aria-expanded={mobileOpen}
             >

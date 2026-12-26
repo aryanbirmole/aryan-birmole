@@ -56,8 +56,6 @@ export default function App() {
       id: matched ? matched.id : PROJECTS[0].id,
       seq: 0,
       dir: 1,
-      mode: 'spin',
-      zoom: false,
     }
   })
   const [modalState, setModalState] = useState(() => {
@@ -68,36 +66,7 @@ export default function App() {
   })
   const [paletteOpen, setPaletteOpen] = useState(false)
 
-  const handleSelectProject = useCallback(
-    (nextId, explicitDir, mode = 'spin', zoom = true) => {
-      setProjectSelection((prev) => {
-        const prevIdx = PROJECTS.findIndex((p) => p.id === prev.id)
-        const nextIdx = PROJECTS.findIndex((p) => p.id === nextId)
-        const dir =
-          explicitDir !== undefined
-            ? explicitDir
-            : nextIdx >= prevIdx
-              ? 1
-              : -1
-        return {
-          id: nextId,
-          seq: prev.seq + 1,
-          dir,
-          mode,
-          zoom,
-        }
-      })
-    },
-    []
-  )
-
-  const handleUnlockCarousel = useCallback(() => {
-    setProjectSelection((prev) =>
-      prev.seq === 0 && !prev.zoom ? prev : { ...prev, seq: 0, zoom: false }
-    )
-  }, [])
-
-  const handlePeekProject = useCallback((nextId, explicitDir) => {
+  const handleSelectProject = useCallback((nextId, explicitDir) => {
     setProjectSelection((prev) => {
       const prevIdx = PROJECTS.findIndex((p) => p.id === prev.id)
       const nextIdx = PROJECTS.findIndex((p) => p.id === nextId)
@@ -109,10 +78,8 @@ export default function App() {
             : -1
       return {
         id: nextId,
-        seq: 0,
+        seq: prev.seq + 1,
         dir,
-        mode: 'direct',
-        zoom: false,
       }
     })
   }, [])
@@ -430,13 +397,8 @@ export default function App() {
           activeId={projectSelection.id}
           selectionSeq={projectSelection.seq}
           selectionDir={projectSelection.dir}
-          selectionMode={projectSelection.mode}
-          isZoomed={projectSelection.zoom}
           onSelectProject={handleSelectProject}
-          onPeekProject={handlePeekProject}
-          onUnlockCarousel={handleUnlockCarousel}
           onOpenProjectModal={openProjectModal}
-          onScrollTo={scrollToTarget}
         />
 
         <ExperienceSection />
@@ -449,20 +411,20 @@ export default function App() {
       </div>
 
       <CaseStudyModal
-        key={modalState ? `${modalState.project.id}-${modalState.tab}` : 'closed'}
+        key={modalState ? `case-${modalState.project.id}-${modalState.tab}` : 'case-closed'}
         project={modalState?.project ?? null}
         initialTab={modalState?.tab ?? 'overview'}
         onClose={closeProjectModal}
       />
 
       <CommandPalette
-        key={paletteOpen ? 'open' : 'closed'}
+        key={paletteOpen ? 'palette-open' : 'palette-closed'}
         open={paletteOpen}
         onClose={() => setPaletteOpen(false)}
         theme={theme}
         onToggleTheme={handleToggleTheme}
         onReplay={handleReplay}
-        onSelectProject={(id) => handleSelectProject(id, undefined, 'spin')}
+        onSelectProject={(id) => handleSelectProject(id)}
         onOpenCaseStudy={(proj) => openProjectModal(proj, 'architecture')}
         onScrollTo={scrollToTarget}
       />

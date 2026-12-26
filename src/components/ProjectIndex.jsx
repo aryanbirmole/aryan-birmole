@@ -11,13 +11,8 @@ export default function ProjectIndex({
   activeId,
   selectionSeq,
   selectionDir,
-  selectionMode,
-  isZoomed,
   onSelectProject,
-  onPeekProject,
-  onUnlockCarousel,
   onOpenProjectModal,
-  onScrollTo,
 }) {
   const activeIdx = Math.max(
     0,
@@ -29,14 +24,16 @@ export default function ProjectIndex({
   const frameRef = useRef(null)
   const dimRef = useRef(null)
   const contentRefs = useRef([])
-  const infoPanelRef = useRef(null)
-  const inspectTimerRef = useRef(null)
+  const titleLineRef = useRef(null)
+  const summaryLineRef = useRef(null)
+  const stackLineRef = useRef(null)
   const layer1Ref = useRef(null)
   const layer2Ref = useRef(null)
   const layer3Ref = useRef(null)
   const prevIdxRef = useRef(activeIdx)
   const handledSeqRef = useRef(0)
   const barTlRef = useRef(null)
+  const textTlRef = useRef(null)
 
   useScrollReveal(sectionRef, contentRefs, {
     direction: 'bottom',
@@ -47,48 +44,10 @@ export default function ProjectIndex({
 
   usePushBack(sectionRef, frameRef, dimRef)
 
-  useEffect(() => {
-    return () => {
-      if (inspectTimerRef.current) clearTimeout(inspectTimerRef.current)
-    }
-  }, [])
-
   useLayoutEffect(() => {
     const layers = [layer1Ref.current, layer2Ref.current, layer3Ref.current].filter(Boolean)
     gsap.set(layers, { xPercent: prevIdxRef.current * 100 })
   }, [])
-
-  useEffect(() => {
-    const section = sectionRef.current
-    if (!section) return
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) {
-          onUnlockCarousel?.()
-        }
-      },
-      { threshold: 0.05 }
-    )
-
-    observer.observe(section)
-    return () => observer.disconnect()
-  }, [onUnlockCarousel])
-
-  useEffect(() => {
-    const onDocumentClick = (e) => {
-      const target = e.target
-      if (!(target instanceof Element)) return
-      const clickable = target.closest('button, a')
-      if (!clickable) return
-      if (clickable.closest('[data-project-keep-lock="true"]')) return
-      if (clickable.closest('[role="dialog"]')) return
-      onUnlockCarousel?.()
-    }
-
-    document.addEventListener('click', onDocumentClick, true)
-    return () => document.removeEventListener('click', onDocumentClick, true)
-  }, [onUnlockCarousel])
 
   useLayoutEffect(() => {
     const prevIdx = prevIdxRef.current
@@ -102,6 +61,11 @@ export default function ProjectIndex({
     if (!idxChanged && !seqChanged) return
 
     const layers = [layer1Ref.current, layer2Ref.current, layer3Ref.current].filter(Boolean)
+    const textLines = [
+      titleLineRef.current,
+      summaryLineRef.current,
+      stackLineRef.current,
+    ].filter(Boolean)
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     if (prefersReduced) {
@@ -156,16 +120,17 @@ export default function ProjectIndex({
       }
     }
 
-    if ((idxChanged || seqChanged) && infoPanelRef.current) {
-      gsap.fromTo(
-        infoPanelRef.current,
-        { x: selectionDir * 20, opacity: 0 },
+    if (idxChanged && textLines.length) {
+      textTlRef.current?.kill()
+      textTlRef.current = gsap.fromTo(
+        textLines,
+        { yPercent: 105, opacity: 0 },
         {
-          x: 0,
+          yPercent: 0,
           opacity: 1,
-          duration: 0.22,
+          duration: 0.26,
+          stagger: 0.045,
           ease: 'power3.out',
-          overwrite: true,
           clearProps: 'transform,opacity',
         }
       )
@@ -173,7 +138,7 @@ export default function ProjectIndex({
   }, [activeIdx, selectionDir, selectionSeq])
 
   const handleBarPointerMove = (e) => {
-    if (e.pointerType !== 'mouse') return
+    if (e.pointerType && e.pointerType !== 'mouse') return
     const rect = e.currentTarget.getBoundingClientRect()
     if (!rect.width) return
 
@@ -195,27 +160,22 @@ export default function ProjectIndex({
 
     const targetProject = PROJECTS[hoverIdx]
     const dir = movingRight ? 1 : -1
-    onSelectProject?.(targetProject.id, dir, 'spin', true)
+    onSelectProject?.(targetProject.id, dir)
   }
 
-  const handleGoToInspect = useCallback(
+  const handleInspectActive = useCallback(
     (project) => {
-      if (inspectTimerRef.current) clearTimeout(inspectTimerRef.current)
-
-      if (onScrollTo) {
-        onScrollTo('#project-inspect-bar', { offset: -120 })
-      } else {
-        document
-          .getElementById('project-inspect-bar')
-          ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-      }
-
-      inspectTimerRef.current = setTimeout(() => {
-        onOpenProjectModal?.(project, 'overview')
-      }, 200)
+      onOpenProjectModal?.(project || activeProject, 'overview')
     },
-    [onOpenProjectModal, onScrollTo]
+    [activeProject, onOpenProjectModal]
   )
+
+  useEffect(() => {
+    return () => {
+      barTlRef.current?.kill()
+      textTlRef.current?.kill()
+    }
+  }, [])
 
   const indicatorWidthPct = 100 / PROJECTS.length
 
@@ -227,7 +187,7 @@ export default function ProjectIndex({
     >
       <div
         ref={frameRef}
-        className="mx-auto w-full max-w-6xl px-5 py-20 will-change-transform sm:px-8 sm:py-24"
+        className="mx-auto w-full max-w-6xl px-5 pt-24 pb-16 will-change-transform sm:px-8 sm:py-24"
       >
         <div className="border-b border-[var(--hairline-strong)] pb-6">
           <h2 className="font-display text-[length:var(--text-heading)] font-bold leading-none tracking-wide text-[var(--ink-primary)]">
@@ -246,18 +206,13 @@ export default function ProjectIndex({
             activeId={activeId}
             selectionSeq={selectionSeq}
             selectionDir={selectionDir}
-            selectionMode={selectionMode}
-            isZoomed={isZoomed}
             onSelectProject={onSelectProject}
-            onPeekProject={onPeekProject}
-            onUnlockCarousel={onUnlockCarousel}
-            onGoToInspect={handleGoToInspect}
+            onInspectProject={handleInspectActive}
           />
 
           <div
             role="tablist"
             aria-label="Select project"
-            data-project-keep-lock="true"
             onPointerMove={handleBarPointerMove}
             className="surface-bevel relative mt-6 grid h-11 w-full grid-cols-3 overflow-hidden rounded-[2px] border border-[var(--hairline)] bg-[var(--bg-surface)]"
           >
@@ -296,11 +251,11 @@ export default function ProjectIndex({
                     if (e.key === 'ArrowLeft') {
                       e.preventDefault()
                       const prevIdx = (idx - 1 + PROJECTS.length) % PROJECTS.length
-                      onSelectProject?.(PROJECTS[prevIdx].id, -1, 'spin', true)
+                      onSelectProject?.(PROJECTS[prevIdx].id, -1)
                     } else if (e.key === 'ArrowRight') {
                       e.preventDefault()
                       const nextIdx = (idx + 1) % PROJECTS.length
-                      onSelectProject?.(PROJECTS[nextIdx].id, 1, 'spin', true)
+                      onSelectProject?.(PROJECTS[nextIdx].id, 1)
                     }
                   }}
                   onClick={() => {
@@ -312,13 +267,9 @@ export default function ProjectIndex({
                           : idx >= activeIdx
                             ? 1
                             : -1
-                    onSelectProject?.(project.id, dir, 'spin', true)
+                    onSelectProject?.(project.id, dir)
                   }}
-                  onDoubleClick={(e) => {
-                    e.preventDefault()
-                    onUnlockCarousel?.()
-                  }}
-                  className={`relative z-40 flex h-11 min-w-0 cursor-pointer items-center justify-center px-1.5 font-mono text-[length:var(--text-micro)] font-semibold tracking-[0.06em] active:scale-[0.98] sm:px-4 sm:tracking-[0.14em] ${
+                  className={`relative z-40 flex h-11 min-w-0 cursor-pointer items-center justify-center px-1.5 font-mono text-[11px] font-semibold tracking-[0.02em] active:scale-[0.98] sm:px-4 sm:text-[length:var(--text-micro)] sm:tracking-[0.14em] ${
                     isSelected
                       ? 'text-[#F5F5F2]'
                       : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -334,25 +285,39 @@ export default function ProjectIndex({
             id="project-inspect-bar"
             className="mt-7 overflow-hidden border-t border-[var(--hairline)] pt-7"
           >
-            <div
-              ref={infoPanelRef}
-              className="flex flex-col justify-between gap-5 md:flex-row md:items-center"
-            >
+            <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center">
               <div className="min-w-0">
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <h3 className="text-[length:var(--text-body)] font-bold uppercase tracking-[0.06em] text-[var(--ink-primary)]">
-                    {activeProject.title}
-                  </h3>
-                  <span className="font-mono text-[length:var(--text-micro)] text-[var(--ink-muted)]">
-                    {activeProject.subtitle} ({activeProject.year})
-                  </span>
+                <div className="overflow-hidden">
+                  <div
+                    ref={titleLineRef}
+                    className="flex flex-wrap items-baseline gap-x-3 gap-y-1"
+                  >
+                    <h3 className="text-[length:var(--text-body)] font-bold uppercase tracking-[0.06em] text-[var(--ink-primary)]">
+                      {activeProject.title}
+                    </h3>
+                    <span className="font-mono text-[length:var(--text-micro)] text-[var(--ink-muted)]">
+                      {activeProject.subtitle} ({activeProject.year})
+                    </span>
+                  </div>
                 </div>
-                <p className="mt-2 max-w-2xl text-[length:var(--text-body)] leading-[1.618] text-[var(--ink-muted)]">
-                  {activeProject.summary}
-                </p>
-                <p className="mt-2.5 font-mono text-[length:var(--text-micro)] tracking-[0.12em] text-[var(--ink-muted)]">
-                  {activeProject.stack.join(' / ')}
-                </p>
+
+                <div className="mt-2 overflow-hidden">
+                  <p
+                    ref={summaryLineRef}
+                    className="max-w-2xl text-[length:var(--text-body)] leading-[1.618] text-[var(--ink-muted)]"
+                  >
+                    {activeProject.summary}
+                  </p>
+                </div>
+
+                <div className="mt-2.5 overflow-hidden">
+                  <p
+                    ref={stackLineRef}
+                    className="font-mono text-[length:var(--text-micro)] tracking-[0.12em] text-[var(--ink-muted)]"
+                  >
+                    {activeProject.stack.join(' / ')}
+                  </p>
+                </div>
               </div>
 
               <div className="flex w-full shrink-0 flex-col gap-2.5 sm:w-auto sm:flex-row">
