@@ -145,10 +145,10 @@ export const PROJECTS = [
     liveUrl: 'https://abprodigywd01.vercel.app/',
     repoUrl: 'https://github.com/aryanbirmole/PRODIGY_WD_01',
     accent: '#FACC15',
-    image: '/images/studio-nord.png',
-    previewFit: 'contain',
-    imageWidth: 1024,
-    imageHeight: 491,
+    image: '/images/studio-nord.jpg',
+    previewFit: 'cover',
+    imageWidth: 1600,
+    imageHeight: 900,
     caseStudy: {
       overview:
         'Built a static editorial multi-page showcase for crafted home goods using semantic HTML5, responsive CSS Grid/Flexbox, and scroll-reactive JavaScript navigation without external UI frameworks.',
@@ -184,9 +184,9 @@ export const PROJECTS = [
     repoUrl: 'https://github.com/aryanbirmole/PRODIGY_WD_03',
     accent: '#E11D48',
     image: '/images/tic-tac-toe.png',
-    previewFit: 'contain',
-    imageWidth: 1024,
-    imageHeight: 488,
+    previewFit: 'cover',
+    imageWidth: 1600,
+    imageHeight: 900,
     caseStudy: {
       overview:
         'Implemented clean game-state management for a dual-mode 3×3 grid game in vanilla JavaScript, pairing deterministic win/draw matrix evaluation with automatic round reset timers and persistent session counters.',
